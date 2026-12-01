@@ -1,0 +1,153 @@
+"""Basic autoregressive training loop and validation-loss calculation."""
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+from dataclasses import asdict, dataclass
+
+import torch
+from torch import Tensor, nn
+from torch.optim import Optimizer
+
+
+@dataclass(frozen=True)
+class EpochMetrics:
+    """Average token-level losses recorded for one epoch."""
+
+    epoch: int
+    train_loss: float
+    validation_loss: float
+
+
+class Trainer:
+    """Train a next-token language model and calculate validation loss.
+
+    Batches must be ``(input_ids, target_ids)`` tensors with matching shapes.
+    The model must return logits shaped ``(batch, sequence, vocabulary)``.
+    """
+
+    def __init__(
+        self,
+        model: nn.Module,
+        optimizer: Optimizer,
+        *,
+        device: str | torch.device = "auto",
+    ) -> None:
+        if str(device) == "auto":
+            device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.device = torch.device(device)
+        self.model = model.to(self.device)
+        self.optimizer = optimizer
+        self.loss_function = nn.CrossEntropyLoss()
+
+    def _batch_loss(self, input_ids: Tensor, target_ids: Tensor) -> Tensor:
+        if input_ids.shape != target_ids.shape:
+            raise ValueError(
+                "input_ids and target_ids must have matching batch and sequence shapes"
+            )
+        logits = self.model(input_ids)
+        if logits.ndim != 3 or logits.shape[:2] != target_ids.shape:
+            raise ValueError(
+                "model logits must have shape "
+                "(batch_size, sequence_length, vocab_size) matching the targets"
+            )
+        return self.loss_function(
+            logits.reshape(-1, logits.shape[-1]),
+            target_ids.reshape(-1),
+        )
+
+    def train_epoch(
+        self,
+        train_loader: Iterable[tuple[Tensor, Tensor]],
+        *,
+        max_steps: int | None = None,
+    ) -> float:
+        """Run optimizer updates over training batches and return mean loss."""
+        if max_steps is not None and max_steps <= 0:
+            raise ValueError("max_steps must be positive when provided")
+
+        self.model.train()
+        total_loss = 0.0
+        total_tokens = 0
+        steps = 0
+
+        for input_ids, target_ids in train_loader:
+            input_ids = input_ids.to(self.device, dtype=torch.long)
+            target_ids = target_ids.to(self.device, dtype=torch.long)
+
+            self.optimizer.zero_grad(set_to_none=True)
+            loss = self._batch_loss(input_ids, target_ids)
+            if not torch.isfinite(loss):
+                raise FloatingPointError(f"non-finite training loss at step {steps + 1}")
+            loss.backward()
+            self.optimizer.step()
+
+            token_count = target_ids.numel()
+            total_loss += loss.detach().item() * token_count
+            total_tokens += token_count
+            steps += 1
+            if max_steps is not None and steps >= max_steps:
+                break
+
+        if total_tokens == 0:
+            raise ValueError("training loader produced no batches")
+        return total_loss / total_tokens
+
+    @torch.no_grad()
+    def evaluate(self, validation_loader: Iterable[tuple[Tensor, Tensor]]) -> float:
+        """Calculate token-level cross-entropy without updating model weights."""
+        was_training = self.model.training
+        self.model.eval()
+        total_loss = 0.0
+        total_tokens = 0
+
+        try:
+            for input_ids, target_ids in validation_loader:
+                input_ids = input_ids.to(self.device, dtype=torch.long)
+                target_ids = target_ids.to(self.device, dtype=torch.long)
+                loss = self._batch_loss(input_ids, target_ids)
+                if not torch.isfinite(loss):
+                    raise FloatingPointError("non-finite validation loss")
+                token_count = target_ids.numel()
+                total_loss += loss.item() * token_count
+                total_tokens += token_count
+        finally:
+            if was_training:
+                self.model.train()
+
+        if total_tokens == 0:
+            raise ValueError("validation loader produced no batches")
+        return total_loss / total_tokens
+
+    def fit(
+        self,
+        train_loader: Iterable[tuple[Tensor, Tensor]],
+        validation_loader: Iterable[tuple[Tensor, Tensor]],
+        *,
+        epochs: int,
+        max_steps_per_epoch: int | None = None,
+    ) -> list[EpochMetrics]:
+        """Train for multiple epochs and evaluate on validation after each."""
+        if epochs <= 0:
+            raise ValueError("epochs must be positive")
+
+        history: list[EpochMetrics] = []
+        for epoch_index in range(epochs):
+            train_loss = self.train_epoch(
+                train_loader,
+                max_steps=max_steps_per_epoch,
+            )
+            validation_loss = self.evaluate(validation_loader)
+            history.append(
+                EpochMetrics(
+                    epoch=epoch_index + 1,
+                    train_loss=train_loss,
+                    validation_loss=validation_loss,
+                )
+            )
+        return history
+
+
+def metrics_as_dicts(history: Iterable[EpochMetrics]) -> list[dict[str, int | float]]:
+    """Convert epoch metrics to plain dictionaries for JSON/CSV logging."""
+    return [asdict(item) for item in history]

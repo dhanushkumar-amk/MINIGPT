@@ -152,6 +152,29 @@ input_ids, target_ids = next(iter(loader))
 ```
 
 Token files are memory-mapped, so the full token stream is not loaded into RAM. Prepare validation and test files separately by replacing `train` with the desired split; use `shuffle=False` when creating evaluation loaders.
+
+## Training loop
+
+`training.Trainer` runs next-token cross-entropy training and validation. Supply a shuffled training loader, an unshuffled validation loader, and a PyTorch optimizer:
+
+```python
+import torch
+from data.dataset import NextTokenDataset, create_dataloader
+from model import GPTConfig, GPTModel
+from training import Trainer, metrics_as_dicts
+
+config = GPTConfig.from_yaml("configs/debug.yaml")
+model = GPTModel(config)
+optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4)
+train_data = NextTokenDataset("data/tokenized/train.bin", config.context_length)
+validation_data = NextTokenDataset("data/tokenized/validation.bin", config.context_length)
+train_loader = create_dataloader(train_data, batch_size=4, shuffle=True)
+validation_loader = create_dataloader(validation_data, batch_size=4, shuffle=False)
+
+trainer = Trainer(model, optimizer, device="auto")
+history = trainer.fit(train_loader, validation_loader, epochs=1)
+print(metrics_as_dicts(history))
+```
 ## Data sources and licenses
 
 Dataset licenses apply to the data, not automatically to the MiniGPT code. Review the license and usage terms for each specific dataset configuration before downloading, using, or redistributing it. Keep the source, revision/configuration, license, and any required attribution with the recorded dataset metadata. See [`DATA_SOURCES.md`](DATA_SOURCES.md) for the current data-source register.
