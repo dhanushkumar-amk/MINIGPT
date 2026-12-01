@@ -1,0 +1,48 @@
+"""Position-wise feed-forward network used in each Transformer block."""
+
+from __future__ import annotations
+
+import torch
+from torch import Tensor, nn
+
+from model.config import GPTConfig
+
+
+class FeedForward(nn.Module):
+    """Apply a two-layer MLP independently to every sequence position.
+
+    The network maps ``hidden_size`` to ``intermediate_size``, applies the
+    configured activation and dropout, then maps back to ``hidden_size``.
+    Input and output shapes are ``(batch_size, sequence_length, hidden_size)``.
+    """
+
+    def __init__(self, config: GPTConfig) -> None:
+        super().__init__()
+        activation = config.activation.lower()
+        if activation == "gelu":
+            activation_layer: nn.Module = nn.GELU()
+        elif activation == "relu":
+            activation_layer = nn.ReLU()
+        elif activation == "silu":
+            activation_layer = nn.SiLU()
+        else:
+            raise ValueError(
+                f"unsupported feed-forward activation {config.activation!r}; "
+                "supported activations are gelu, relu, and silu"
+            )
+
+        self.network = nn.Sequential(
+            nn.Linear(config.hidden_size, config.intermediate_size, bias=config.bias),
+            activation_layer,
+            nn.Linear(config.intermediate_size, config.hidden_size, bias=config.bias),
+            nn.Dropout(config.dropout),
+        )
+
+    def forward(self, hidden_states: Tensor) -> Tensor:
+        """Transform hidden states position-wise without mixing positions."""
+        if hidden_states.ndim != 3:
+            raise ValueError(
+                "hidden_states must have shape "
+                "(batch_size, sequence_length, hidden_size)"
+            )
+        return self.network(hidden_states)

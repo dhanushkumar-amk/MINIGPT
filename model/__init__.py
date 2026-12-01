@@ -3,6 +3,7 @@
 from model.config import GPTConfig
 from model.attention import CausalSelfAttention, MultiHeadCausalSelfAttention
 from model.embeddings import LearnedPositionalEmbedding, TokenEmbedding
+from model.feedforward import FeedForward
 
 __all__ = [
     "GPTConfig",
@@ -10,4 +11,5 @@ __all__ = [
     "LearnedPositionalEmbedding",
     "CausalSelfAttention",
     "MultiHeadCausalSelfAttention",
+    "FeedForward",
 ]
