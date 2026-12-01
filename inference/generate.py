@@ -31,10 +31,19 @@ def main() -> None:
     parser.add_argument("prompt")
     parser.add_argument("--model-config", default="configs/medium.yaml")
     parser.add_argument("--max-new-tokens", type=int, default=64)
+    parser.add_argument("--temperature", type=float, default=0.0, help="0 selects greedy decoding")
+    parser.add_argument("--top-k", type=int, default=None)
+    parser.add_argument("--top-p", type=float, default=1.0)
+    parser.add_argument("--repetition-penalty", type=float, default=1.0)
+    parser.add_argument("--seed", type=int, default=None, help="Seed stochastic sampling")
     parser.add_argument("--device", default="auto")
     args = parser.parse_args()
     if args.max_new_tokens < 0:
         parser.error("--max-new-tokens must be nonnegative")
+    if args.temperature < 0 or (args.top_k is not None and args.top_k <= 0):
+        parser.error("temperature must be nonnegative and top-k must be positive")
+    if not 0 < args.top_p <= 1 or args.repetition_penalty <= 0:
+        parser.error("top-p must be in (0, 1] and repetition penalty must be positive")
 
     config = GPTConfig.from_yaml(args.model_config)
     tokenizer = BytePairTokenizer.load(args.tokenizer)
@@ -47,7 +56,22 @@ def main() -> None:
     if device == "auto":
         device = "cuda" if torch.cuda.is_available() else "cpu"
     model.to(device)
-    print(generate_text(model, tokenizer, args.prompt, max_new_tokens=args.max_new_tokens))
+    generator = None
+    if args.seed is not None:
+        generator = torch.Generator(device=device).manual_seed(args.seed)
+    print(
+        generate_text(
+            model,
+            tokenizer,
+            args.prompt,
+            max_new_tokens=args.max_new_tokens,
+            temperature=args.temperature,
+            top_k=args.top_k,
+            top_p=args.top_p,
+            repetition_penalty=args.repetition_penalty,
+            generator=generator,
+        )
+    )
 
 
 if __name__ == "__main__":

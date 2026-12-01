@@ -252,7 +252,13 @@ Generate a continuation from a saved checkpoint:
 .\.venv\Scripts\python.exe -m inference.generate experiments/medium_run/minigpt-medium_checkpoint.pt tokenizer/tokenizer.json "Once upon a time" --model-config configs/medium.yaml --max-new-tokens 64
 ```
 
-The checkpoint and tokenizer must use the same model configuration and vocabulary. This implementation recomputes the full context at every step; KV caching and sampling controls are separate follow-up steps.
+The checkpoint and tokenizer must use the same model configuration and vocabulary. Greedy decoding is the default. For stochastic sampling, set a positive temperature and optionally restrict candidates or discourage repeats:
+
+```powershell
+.\.venv\Scripts\python.exe -m inference.generate experiments/medium_run/minigpt-medium_checkpoint.pt tokenizer/tokenizer.json "Once upon a time" --max-new-tokens 64 --temperature 0.8 --top-k 40 --top-p 0.9 --repetition-penalty 1.1 --seed 42
+```
+
+Temperature `0` selects greedy decoding. `top-k` keeps the highest-scoring K choices; `top-p` keeps the smallest high-probability set whose cumulative probability reaches P; repetition penalty adjusts logits of tokens already present. The seed makes sampled output reproducible on the same device and software setup. Generation still recomputes the full context at every step; KV caching remains a follow-up step.
 
 ### Run a debug pretraining session
 
