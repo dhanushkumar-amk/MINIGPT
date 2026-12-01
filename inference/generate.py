@@ -41,6 +41,7 @@ def main() -> None:
     parser.add_argument("--top-p", type=float, default=1.0)
     parser.add_argument("--repetition-penalty", type=float, default=1.0)
     parser.add_argument("--seed", type=int, default=None, help="Seed stochastic sampling")
+    parser.add_argument("--no-kv-cache", action="store_true", help="Disable KV caching")
     parser.add_argument("--device", default="auto")
     args = parser.parse_args()
     if args.max_new_tokens < 0:
@@ -75,6 +76,7 @@ def main() -> None:
             top_p=args.top_p,
             repetition_penalty=args.repetition_penalty,
             generator=generator,
+            use_cache=not args.no_kv_cache,
         )
     )
 

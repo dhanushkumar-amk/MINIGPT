@@ -59,6 +59,7 @@ def generate_tokens(
     top_p: float = 1.0,
     repetition_penalty: float = 1.0,
     generator: torch.Generator | None = None,
+    use_cache: bool = True,
 ) -> Tensor:
     """Generate tokens with temperature, top-k/top-p and repetition controls.
 
@@ -85,13 +86,26 @@ def generate_tokens(
     was_training = model.training
     model.eval()
     generated = input_ids
+    past_key_values: tuple[tuple[Tensor, Tensor], ...] | None = None
     finished = torch.zeros(input_ids.shape[0], dtype=torch.bool, device=input_ids.device)
     try:
         # The new-token limit is independent of the prompt size, but the model
         # cannot process a sequence longer than its configured context window.
         steps = min(max_new_tokens, context_length - input_ids.shape[1])
         for _ in range(steps):
-            logits = model(generated[:, -context_length:])[:, -1, :]
+            if use_cache:
+                if past_key_values is None:
+                    model_output = model(generated, use_cache=True)
+                else:
+                    model_output = model(
+                        generated[:, -1:],
+                        past_key_values=past_key_values,
+                        use_cache=True,
+                    )
+                logits, past_key_values = model_output
+            else:
+                logits = model(generated[:, -context_length:])
+            logits = logits[:, -1, :]
             next_ids = _sample_next(
                 logits,
                 generated,
@@ -126,6 +140,7 @@ def generate_text(
     top_p: float = 1.0,
     repetition_penalty: float = 1.0,
     generator: torch.Generator | None = None,
+    use_cache: bool = True,
 ) -> str:
     """Encode a prompt, generate a continuation, and decode only new tokens."""
     device = next(model.parameters()).device
@@ -144,5 +159,6 @@ def generate_text(
         top_p=top_p,
         repetition_penalty=repetition_penalty,
         generator=generator,
+        use_cache=use_cache,
     )
     return tokenizer.decode(output_ids[0, len(prompt_ids) :].tolist(), skip_special_tokens=True)

@@ -55,15 +55,17 @@ class LearnedPositionalEmbedding(nn.Module):
             embedding_dim=config.hidden_size,
         )
 
-    def forward(self, token_ids: Tensor) -> Tensor:
-        """Return learned position vectors for a batch of token sequences."""
+    def forward(self, token_ids: Tensor, *, start_position: int = 0) -> Tensor:
+        """Return learned position vectors, optionally starting after a cache."""
         if token_ids.ndim != 2:
             raise ValueError("token_ids must have shape (batch_size, sequence_length)")
         sequence_length = token_ids.shape[1]
-        if sequence_length > self.context_length:
+        if start_position < 0 or start_position + sequence_length > self.context_length:
             raise ValueError(
-                f"sequence length {sequence_length} exceeds configured context length "
-                f"{self.context_length}"
+                f"positions {start_position}:{start_position + sequence_length} exceed "
+                f"configured context length {self.context_length}"
             )
-        positions = torch.arange(sequence_length, device=token_ids.device)
+        positions = torch.arange(
+            start_position, start_position + sequence_length, device=token_ids.device
+        )
         return self.embedding(positions).unsqueeze(0)

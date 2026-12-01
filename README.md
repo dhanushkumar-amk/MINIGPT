@@ -258,7 +258,9 @@ The checkpoint and tokenizer must use the same model configuration and vocabular
 .\.venv\Scripts\python.exe -m inference.generate experiments/medium_run/minigpt-medium_checkpoint.pt tokenizer/tokenizer.json "Once upon a time" --max-new-tokens 64 --temperature 0.8 --top-k 40 --top-p 0.9 --repetition-penalty 1.1 --seed 42
 ```
 
-Temperature `0` selects greedy decoding. `top-k` keeps the highest-scoring K choices; `top-p` keeps the smallest high-probability set whose cumulative probability reaches P; repetition penalty adjusts logits of tokens already present. The seed makes sampled output reproducible on the same device and software setup. Generation still recomputes the full context at every step; KV caching remains a follow-up step.
+Temperature `0` selects greedy decoding. `top-k` keeps the highest-scoring K choices; `top-p` keeps the smallest high-probability set whose cumulative probability reaches P; repetition penalty adjusts logits of tokens already present. The seed makes sampled output reproducible on the same device and software setup.
+
+KV caching is enabled by default: the prompt is processed once, then each decoding step reuses per-layer keys and values and processes only the newest token. Pass `--no-kv-cache` to use the full-context reference path. In a seven-run CPU comparison on the existing medium checkpoint, both paths returned the same eight generated token IDs; median time was 41.27 ms with caching and 54.23 ms without it. This short, machine-specific measurement is only a smoke benchmark; longer generations and GPU hardware may show different speedups.
 
 ### Run a debug pretraining session
 

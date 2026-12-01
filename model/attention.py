@@ -107,7 +107,13 @@ class MultiHeadCausalSelfAttention(nn.Module):
             persistent=False,
         )
 
-    def forward(self, hidden_states: Tensor) -> Tensor:
+    def forward(
+        self,
+        hidden_states: Tensor,
+        *,
+        past_key_value: tuple[Tensor, Tensor] | None = None,
+        use_cache: bool = False,
+    ) -> Tensor | tuple[Tensor, tuple[Tensor, Tensor]]:
         """Apply causal attention independently across all configured heads."""
         if hidden_states.ndim != 3:
             raise ValueError(
@@ -140,9 +146,23 @@ class MultiHeadCausalSelfAttention(nn.Module):
         query = split_heads(query)
         key = split_heads(key)
         value = split_heads(value)
+        past_length = 0
+        if past_key_value is not None:
+            past_key, past_value = past_key_value
+            if past_key.shape[:2] != (batch_size, self.num_heads):
+                raise ValueError("cached key batch/head dimensions do not match input")
+            if past_key.shape[-1] != self.head_size or past_value.shape != past_key.shape:
+                raise ValueError("cached key/value dimensions do not match attention")
+            past_length = past_key.shape[2]
+            key = torch.cat((past_key, key), dim=2)
+            value = torch.cat((past_value, value), dim=2)
+        if past_length + sequence_length > self.context_length:
+            raise ValueError("cached sequence exceeds configured context length")
 
         scores = query @ key.transpose(-2, -1) / math.sqrt(self.head_size)
-        mask = self.causal_mask[:sequence_length, :sequence_length]
+        query_positions = torch.arange(past_length, past_length + sequence_length, device=hidden_states.device)
+        key_positions = torch.arange(past_length + sequence_length, device=hidden_states.device)
+        mask = key_positions.unsqueeze(0) <= query_positions.unsqueeze(1)
         scores = scores.masked_fill(~mask, torch.finfo(scores.dtype).min)
         weights = torch.softmax(scores, dim=-1)
         weights = self.attention_dropout(weights)
@@ -153,4 +173,7 @@ class MultiHeadCausalSelfAttention(nn.Module):
             sequence_length,
             self.hidden_size,
         )
-        return self.residual_dropout(self.output(attended))
+        output = self.residual_dropout(self.output(attended))
+        if use_cache:
+            return output, (key, value)
+        return output

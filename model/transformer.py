@@ -24,9 +24,32 @@ class DecoderBlock(nn.Module):
         )
         self.feedforward = PreNormResidual(config, FeedForward(config))
 
-    def forward(self, hidden_states: Tensor) -> Tensor:
-        hidden_states = self.attention(hidden_states)
-        return self.feedforward(hidden_states)
+    def forward(
+        self,
+        hidden_states: Tensor,
+        *,
+        past_key_value: tuple[Tensor, Tensor] | None = None,
+        use_cache: bool = False,
+    ) -> Tensor | tuple[Tensor, tuple[Tensor, Tensor]]:
+        normalized = self.attention.norm(hidden_states)
+        if use_cache:
+            attended, present = self.attention.sublayer(
+                normalized,
+                past_key_value=past_key_value,
+                use_cache=True,
+            )
+        else:
+            attended = self.attention.sublayer(
+                normalized,
+                past_key_value=past_key_value,
+                use_cache=False,
+            )
+            present = None
+        hidden_states = hidden_states + attended
+        hidden_states = self.feedforward(hidden_states)
+        if use_cache:
+            return hidden_states, present
+        return hidden_states
 
 
 class GPTModel(nn.Module):
@@ -60,23 +83,54 @@ class GPTModel(nn.Module):
                 bias=config.bias,
             )
 
-    def forward(self, token_ids: Tensor) -> Tensor:
-        """Return next-token logits for each input position."""
+    def forward(
+        self,
+        token_ids: Tensor,
+        *,
+        past_key_values: tuple[tuple[Tensor, Tensor], ...] | None = None,
+        use_cache: bool = False,
+    ) -> Tensor | tuple[Tensor, tuple[tuple[Tensor, Tensor], ...]]:
+        """Return next-token logits and optionally per-layer attention caches."""
         if token_ids.ndim != 2:
             raise ValueError("token_ids must have shape (batch_size, sequence_length)")
         if token_ids.shape[1] == 0:
             raise ValueError("sequence_length must be greater than zero")
 
+        if past_key_values is not None and len(past_key_values) != len(self.blocks):
+            raise ValueError("past_key_values must contain one key/value pair per block")
+        start_position = 0
+        if past_key_values is not None:
+            start_position = past_key_values[0][0].shape[2]
         hidden_states = self.token_embedding(token_ids)
-        hidden_states = hidden_states + self.position_embedding(token_ids)
+        hidden_states = hidden_states + self.position_embedding(
+            token_ids, start_position=start_position
+        )
         hidden_states = self.embedding_dropout(hidden_states)
-        for block in self.blocks:
-            hidden_states = block(hidden_states)
+        presents: list[tuple[Tensor, Tensor]] = []
+        for index, block in enumerate(self.blocks):
+            past = None if past_key_values is None else past_key_values[index]
+            if use_cache:
+                hidden_states, present = block(
+                    hidden_states,
+                    past_key_value=past,
+                    use_cache=True,
+                )
+                presents.append(present)
+            else:
+                hidden_states = block(
+                    hidden_states,
+                    past_key_value=past,
+                    use_cache=False,
+                )
         hidden_states = self.final_norm(hidden_states)
 
         if self.output_head is None:
-            return F.linear(hidden_states, self.token_embedding.embedding.weight)
-        return self.output_head(hidden_states)
+            logits = F.linear(hidden_states, self.token_embedding.embedding.weight)
+        else:
+            logits = self.output_head(hidden_states)
+        if use_cache:
+            return logits, tuple(presents)
+        return logits
 
     def count_parameters(self, *, trainable_only: bool = False) -> int:
         """Count actual model parameters, optionally only trainable ones."""

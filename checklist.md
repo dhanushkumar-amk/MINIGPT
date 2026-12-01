@@ -67,7 +67,7 @@ Build and check the model one component at a time:
 - [x] Implement autoregressive generation.
 - [x] Add temperature, top-k, top-p, and repetition-penalty sampling.
 - [x] Support end-of-sequence stopping and maximum generation length.
-- [ ] Add KV caching to speed up token-by-token generation.
+- [x] Add KV caching to speed up token-by-token generation.
 - [ ] Measure generation latency, tokens per second, and memory use.
 
 ## Phase 8: Evaluate and Compare
