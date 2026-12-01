@@ -242,6 +242,18 @@ The SFT runner supports optional LoRA adapters on each decoder block's fused QKV
 
 The run writes an adapter-only checkpoint that references the base pretrained checkpoint, plus metrics and `run.json` with trainable and total parameter counts. On MiniGPT-M, rank 8 adapters add 110,592 trainable parameters out of 13,891,584 total (about 0.80% trainable). This is a parameter-count demonstration on the same tiny instruction dataset; it does not establish a quality improvement over full SFT.
 
+## Autoregressive generation
+
+`inference.generation.generate_tokens` repeatedly feeds the current context to the model, selects the highest-scoring next token, and appends it. It can stop at EOS and caps generation at the model context length. `generate_text` provides a tokenizer-aware helper; the current baseline uses greedy decoding.
+
+Generate a continuation from a saved checkpoint:
+
+```powershell
+.\.venv\Scripts\python.exe -m inference.generate experiments/medium_run/minigpt-medium_checkpoint.pt tokenizer/tokenizer.json "Once upon a time" --model-config configs/medium.yaml --max-new-tokens 64
+```
+
+The checkpoint and tokenizer must use the same model configuration and vocabulary. This implementation recomputes the full context at every step; KV caching and sampling controls are separate follow-up steps.
+
 ### Run a debug pretraining session
 
 Run a small reproducible end-to-end session before attempting longer training:

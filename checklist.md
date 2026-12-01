@@ -64,7 +64,7 @@ Build and check the model one component at a time:
 
 ## Phase 7: Build Text Generation
 
-- [ ] Implement autoregressive generation.
+- [x] Implement autoregressive generation.
 - [ ] Add temperature, top-k, top-p, and repetition-penalty sampling.
 - [ ] Support end-of-sequence stopping and maximum generation length.
 - [ ] Add KV caching to speed up token-by-token generation.
