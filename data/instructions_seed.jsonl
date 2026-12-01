@@ -1,0 +1,5 @@
+{"instruction":"Write a short story about a cat.","input":"Keep it to two sentences.","output":"Milo the cat followed a red leaf through the garden. At sunset, he curled up beside the warm kitchen window."}
+{"instruction":"Rewrite the sentence in simpler language.","input":"The child was exhausted after the lengthy journey.","output":"The child was very tired after the long trip."}
+{"instruction":"Complete the sentence with one short sentence.","input":"Rain tapped softly on the cabin roof, and then","output":"A little bird landed beside the door."}
+{"instruction":"Answer using only the supplied context.","input":"Context: The blue bus leaves at 8:15 in the morning. Question: When does the blue bus leave?","output":"The blue bus leaves at 8:15 in the morning."}
+{"instruction":"Format the items as a comma-separated list.","input":"apples\npears\nplums","output":"apples, pears, plums"}

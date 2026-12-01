@@ -204,6 +204,16 @@ Gradient accumulation combines eight micro-batches into one optimizer update and
 
 The logger appends training/validation loss, learning rate, tokens per second, training/epoch duration, and peak CUDA memory to JSONL and CSV. Peak GPU memory is `null` when running on CPU.
 
+## Instruction/response examples
+
+`data/instructions.py` validates source JSON or JSONL records with `instruction`, optional `input`, and `output` fields. It normalizes and deduplicates them, then writes JSONL records containing the separate `prompt` and `response` fields plus the full chat-formatted `text`:
+
+```powershell
+.\.venv\Scripts\python.exe -m data.instructions data/instructions_seed.jsonl data/instructions_prepared.jsonl
+```
+
+The prepared examples use the PRD format: `<bos>`, `<user>`, `<assistant>`, and `<eos>`. The included seed examples are project-authored and cover short story writing, rewriting, sentence completion, context-based answering, and formatting. The separate prompt and response fields are intended for the later SFT step that masks prompt tokens from the loss.
+
 ### Run a debug pretraining session
 
 Run a small reproducible end-to-end session before attempting longer training:
