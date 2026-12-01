@@ -76,8 +76,8 @@ Build and check the model one component at a time:
 - [x] Evaluate generated text for coherence, repetition, prompt relevance, and EOS behavior.
 - [x] Record model and generation settings for each evaluation.
 - [x] Benchmark training speed, inference speed, and GPU memory usage.
-- [ ] Compare experiments such as KV cache on/off, FP32/FP16, and full fine-tuning/LoRA.
-- [ ] Save results in JSON and CSV.
+- [x] Compare experiments such as KV cache on/off, FP32/FP16, and full fine-tuning/LoRA.
+- [x] Save results in JSON and CSV.
 
 ## Phase 9: Try Modern Transformer Options
 

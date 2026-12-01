@@ -1,0 +1,124 @@
+{
+  "model": "minigpt-medium",
+  "model_config": {
+    "name": "minigpt-medium",
+    "vocab_size": 8192,
+    "context_length": 256,
+    "hidden_size": 384,
+    "num_layers": 6,
+    "num_heads": 6,
+    "intermediate_size": 1536,
+    "dropout": 0.1,
+    "bias": true,
+    "tie_embeddings": true,
+    "activation": "gelu",
+    "normalization": "layernorm",
+    "positional_encoding": "learned"
+  },
+  "device": "cpu",
+  "cuda_available": false,
+  "sources": {
+    "performance_report": "evaluation/results/performance_benchmark.json",
+    "full_sft_run": "experiments/sft_run/run.json",
+    "lora_run": "experiments/lora_run/run.json"
+  },
+  "fine_tuning_settings": {
+    "sft_config_path": "configs/sft.yaml",
+    "shared_sft": {
+      "seed": 42,
+      "device": "auto",
+      "batch_size": 2,
+      "gradient_accumulation_steps": 1,
+      "epochs": 3,
+      "validation_fraction": 0.2,
+      "learning_rate": 3e-05,
+      "min_learning_rate": 3e-06,
+      "weight_decay": 0.01,
+      "warmup_steps": 2,
+      "max_grad_norm": 1.0,
+      "precision": "auto"
+    },
+    "lora_config_path": "configs/lora.yaml",
+    "lora": {
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.0
+    },
+    "training_examples": 4,
+    "validation_examples": 1,
+    "seed": 42,
+    "epochs": 3
+  },
+  "comparisons": {
+    "kv_cache_throughput_change_fraction": 0.46018260577064685,
+    "lora_trainable_parameter_reduction_fraction": 0.9920389208314905,
+    "full_sft_validation_loss": 72.0603256225586,
+    "lora_validation_loss": 81.72945404052734,
+    "lora_total_parameters_including_adapters": 14002176,
+    "full_sft_trainable_parameters": 13891584,
+    "lora_trainable_parameters": 110592
+  },
+  "precision_note": "FP16 unavailable because CUDA is not available in this environment.",
+  "results": [
+    {
+      "category": "kv_cache",
+      "variant": "disabled",
+      "status": "measured",
+      "latency_seconds_median": 0.22393009999359492,
+      "tokens_per_second": 142.90173585826693,
+      "trainable_parameters": null,
+      "validation_loss": null,
+      "notes": "Greedy 32-token MiniGPT-M generation on the benchmark prompt."
+    },
+    {
+      "category": "kv_cache",
+      "variant": "enabled",
+      "status": "measured",
+      "latency_seconds_median": 0.15335760000743903,
+      "tokens_per_second": 208.6626290346729,
+      "trainable_parameters": null,
+      "validation_loss": null,
+      "notes": "Same prompt/checkpoint/settings as cache-disabled result."
+    },
+    {
+      "category": "precision",
+      "variant": "fp32",
+      "status": "measured",
+      "latency_seconds_median": null,
+      "tokens_per_second": 1909.2410923293608,
+      "trainable_parameters": null,
+      "validation_loss": null,
+      "notes": "Training throughput measured in FP32; inference run uses FP32 model weights."
+    },
+    {
+      "category": "precision",
+      "variant": "fp16",
+      "status": "unavailable",
+      "latency_seconds_median": null,
+      "tokens_per_second": null,
+      "trainable_parameters": null,
+      "validation_loss": null,
+      "notes": "This environment has CPU-only PyTorch and no CUDA device; FP16 training/inference was not measured. Run the benchmark on CUDA to compare precision modes."
+    },
+    {
+      "category": "fine_tuning",
+      "variant": "full_sft",
+      "status": "measured",
+      "duration_seconds": 0.21788570001081098,
+      "tokens_per_second": 380.93367300323854,
+      "trainable_parameters": 13891584,
+      "validation_loss": 72.0603256225586,
+      "notes": "Final epoch from the seeded three-epoch SFT run (4 train, 1 validation examples)."
+    },
+    {
+      "category": "fine_tuning",
+      "variant": "lora_rank_8",
+      "status": "measured",
+      "duration_seconds": 0.10436280000430997,
+      "tokens_per_second": 795.3025407192243,
+      "trainable_parameters": 110592,
+      "validation_loss": 81.72945404052734,
+      "notes": "Final epoch; adapters target attention QKV/output projections."
+    }
+  ]
+}

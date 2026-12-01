@@ -1,0 +1,7 @@
+category,variant,status,latency_seconds_median,duration_seconds,tokens_per_second,trainable_parameters,validation_loss,notes
+kv_cache,disabled,measured,0.22393009999359492,,142.90173585826693,,,Greedy 32-token MiniGPT-M generation on the benchmark prompt.
+kv_cache,enabled,measured,0.15335760000743903,,208.6626290346729,,,Same prompt/checkpoint/settings as cache-disabled result.
+precision,fp32,measured,,,1909.2410923293608,,,Training throughput measured in FP32; inference run uses FP32 model weights.
+precision,fp16,unavailable,,,,,,This environment has CPU-only PyTorch and no CUDA device; FP16 training/inference was not measured. Run the benchmark on CUDA to compare precision modes.
+fine_tuning,full_sft,measured,,0.21788570001081098,380.93367300323854,13891584,72.0603256225586,"Final epoch from the seeded three-epoch SFT run (4 train, 1 validation examples)."
+fine_tuning,lora_rank_8,measured,,0.10436280000430997,795.3025407192243,110592,81.72945404052734,Final epoch; adapters target attention QKV/output projections.

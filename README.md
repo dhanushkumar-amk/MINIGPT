@@ -278,6 +278,14 @@ Run the combined training/inference benchmark on the saved medium checkpoint and
 
 The training section reports update time and token throughput after one warm-up update. Inference compares greedy decoding with and without KV caching. CUDA runs record peak allocated and reserved memory; this workspace has CPU-only PyTorch, so its report has null CUDA peaks and records exact model parameter bytes plus estimated cache bytes. The recorded run processed training tokens at 1,909 tokens/s; inference measured 142.90 tokens/s without caching and 208.66 tokens/s with caching. Full settings and results are in [`evaluation/results/performance_benchmark.json`](evaluation/results/performance_benchmark.json) and its CSV companion.
 
+Compare recorded performance and fine-tuning experiments in JSON and CSV:
+
+```powershell
+.\.venv\Scripts\python.exe -m evaluation.compare_experiments evaluation/results/performance_benchmark.json experiments/sft_run/run.json experiments/lora_run/run.json evaluation/results/experiment_comparison.json
+```
+
+The report compares cached/uncached throughput and full SFT/LoRA parameter counts and validation losses. In this run, KV caching increased throughput by about 46%; rank-8 LoRA trained 110,592 parameters versus 13,891,584 for full SFT (99.2% fewer), while its validation loss was higher (81.73 versus 72.06). This is a five-example exploratory SFT run, so the loss difference is not a reliable quality conclusion. FP16 is recorded as unavailable because this environment has CPU-only PyTorch; the measured training benchmark used FP32. Results are in [`evaluation/results/experiment_comparison.json`](evaluation/results/experiment_comparison.json) and [`evaluation/results/experiment_comparison.csv`](evaluation/results/experiment_comparison.csv).
+
 ### Calculate validation/test loss and perplexity
 
 Evaluate a reproducible sample from both saved splits and write JSON and CSV reports:
