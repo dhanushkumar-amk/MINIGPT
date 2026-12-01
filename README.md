@@ -163,6 +163,7 @@ from data.dataset import NextTokenDataset, create_dataloader
 from model import GPTConfig, GPTModel
 from training import (
     Trainer,
+    MetricsLogger,
     create_adamw,
     create_warmup_cosine_scheduler,
     metrics_as_dicts,
@@ -191,11 +192,17 @@ trainer = Trainer(
     precision="auto",
     device="auto",
 )
-history = trainer.fit(train_loader, validation_loader, epochs=1)
+logger = MetricsLogger(
+    "experiments/run_001/metrics.jsonl",
+    "experiments/run_001/metrics.csv",
+)
+history = trainer.fit(train_loader, validation_loader, epochs=1, logger=logger)
 print(metrics_as_dicts(history))
 ```
 
 Gradient accumulation combines eight micro-batches into one optimizer update and also handles a final incomplete group. `precision="auto"` selects CUDA BF16 when supported, otherwise CUDA FP16 with gradient scaling; it uses FP32 on CPU. You can request `"fp16"`, `"bf16"`, or `"fp32"` explicitly where supported.
+
+The logger appends training/validation loss, learning rate, tokens per second, training/epoch duration, and peak CUDA memory to JSONL and CSV. Peak GPU memory is `null` when running on CPU.
 ## Data sources and licenses
 
 Dataset licenses apply to the data, not automatically to the MiniGPT code. Review the license and usage terms for each specific dataset configuration before downloading, using, or redistributing it. Keep the source, revision/configuration, license, and any required attribution with the recorded dataset metadata. See [`DATA_SOURCES.md`](DATA_SOURCES.md) for the current data-source register.

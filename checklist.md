@@ -49,7 +49,7 @@ Build and check the model one component at a time:
 - [x] Implement the training loop and validation-loss calculation.
 - [x] Add the optimizer, learning-rate schedule, and gradient clipping.
 - [x] Add mixed-precision training and gradient accumulation.
-- [ ] Log losses, learning rate, throughput, and GPU memory usage.
+- [x] Log losses, learning rate, throughput, and GPU memory usage.
 - [ ] Train the debug model first.
 - [ ] Once the pipeline works, train the recommended MiniGPT-M configuration.
 - [ ] Save checkpoints so training can resume after interruption.

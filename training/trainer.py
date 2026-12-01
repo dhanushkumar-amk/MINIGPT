@@ -4,6 +4,10 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass
+import csv
+import json
+from pathlib import Path
+import time
 import warnings
 
 import torch
@@ -20,6 +24,34 @@ class EpochMetrics:
     epoch: int
     train_loss: float
     validation_loss: float
+    learning_rate: float
+    tokens_per_second: float
+    train_duration_seconds: float
+    epoch_duration_seconds: float
+    peak_gpu_memory_mb: float | None
+
+
+class MetricsLogger:
+    """Append epoch metrics to JSON Lines and CSV files."""
+
+    def __init__(self, jsonl_path: str | Path, csv_path: str | Path) -> None:
+        self.jsonl_path = Path(jsonl_path)
+        self.csv_path = Path(csv_path)
+        self.jsonl_path.parent.mkdir(parents=True, exist_ok=True)
+        self.csv_path.parent.mkdir(parents=True, exist_ok=True)
+
+    def log(self, metrics: EpochMetrics) -> None:
+        """Append one metrics record to both configured files."""
+        row = asdict(metrics)
+        with self.jsonl_path.open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(row) + "\n")
+
+        file_exists = self.csv_path.exists() and self.csv_path.stat().st_size > 0
+        with self.csv_path.open("a", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(row))
+            if not file_exists:
+                writer.writeheader()
+            writer.writerow(row)
 
 
 class Trainer:
@@ -58,6 +90,8 @@ class Trainer:
             enabled=self.device.type == "cuda" and self.precision == "fp16",
         )
         self.loss_function = nn.CrossEntropyLoss()
+        self._last_learning_rate = float(self.optimizer.param_groups[0]["lr"])
+        self._last_train_stats: dict[str, float | int | None] = {}
 
     def _resolve_precision(self, precision: str) -> str:
         precision = precision.lower()
@@ -90,6 +124,7 @@ class Trainer:
 
     def _optimizer_update(self, accumulated_tokens: int) -> None:
         """Normalize accumulated gradients, clip them, and update parameters."""
+        self._last_learning_rate = float(self.optimizer.param_groups[0]["lr"])
         self.scaler.unscale_(self.optimizer)
         scale = 1.0 / accumulated_tokens
         for parameter in self.model.parameters():
@@ -135,6 +170,10 @@ class Trainer:
             raise ValueError("max_steps must be positive when provided")
 
         self.model.train()
+        if self.device.type == "cuda":
+            torch.cuda.synchronize(self.device)
+            torch.cuda.reset_peak_memory_stats(self.device)
+        start_time = time.perf_counter()
         total_loss = 0.0
         total_tokens = 0
         micro_batches = 0
@@ -177,6 +216,20 @@ class Trainer:
 
         if total_tokens == 0:
             raise ValueError("training loader produced no batches")
+        if self.device.type == "cuda":
+            torch.cuda.synchronize(self.device)
+            peak_memory_mb: float | None = (
+                torch.cuda.max_memory_allocated(self.device) / (1024**2)
+            )
+        else:
+            peak_memory_mb = None
+        duration = time.perf_counter() - start_time
+        self._last_train_stats = {
+            "tokens": total_tokens,
+            "duration_seconds": duration,
+            "tokens_per_second": total_tokens / duration if duration else 0.0,
+            "peak_gpu_memory_mb": peak_memory_mb,
+        }
         return total_loss / total_tokens
 
     @torch.no_grad()
@@ -213,6 +266,7 @@ class Trainer:
         *,
         epochs: int,
         max_steps_per_epoch: int | None = None,
+        logger: MetricsLogger | None = None,
     ) -> list[EpochMetrics]:
         """Train for multiple epochs and evaluate on validation after each."""
         if epochs <= 0:
@@ -220,18 +274,25 @@ class Trainer:
 
         history: list[EpochMetrics] = []
         for epoch_index in range(epochs):
+            epoch_start = time.perf_counter()
             train_loss = self.train_epoch(
                 train_loader,
                 max_steps=max_steps_per_epoch,
             )
             validation_loss = self.evaluate(validation_loader)
-            history.append(
-                EpochMetrics(
-                    epoch=epoch_index + 1,
-                    train_loss=train_loss,
-                    validation_loss=validation_loss,
-                )
+            metrics = EpochMetrics(
+                epoch=epoch_index + 1,
+                train_loss=train_loss,
+                validation_loss=validation_loss,
+                learning_rate=self._last_learning_rate,
+                tokens_per_second=float(self._last_train_stats["tokens_per_second"]),
+                train_duration_seconds=float(self._last_train_stats["duration_seconds"]),
+                epoch_duration_seconds=time.perf_counter() - epoch_start,
+                peak_gpu_memory_mb=self._last_train_stats["peak_gpu_memory_mb"],
             )
+            history.append(metrics)
+            if logger is not None:
+                logger.log(metrics)
         return history
 
 
