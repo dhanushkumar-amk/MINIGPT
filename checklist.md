@@ -57,6 +57,7 @@ Build and check the model one component at a time:
 ## Phase 6: Fine-Tune the Model
 
 - [x] Prepare instruction and response examples in the planned chat format.
+- [x] Add a technical-support Q&A dataset with supporting documentation and fixed train/validation/test splits.
 - [x] Implement supervised fine-tuning (SFT).
 - [x] Mask loss on prompt tokens so the model learns from assistant responses.
 - [x] Compare fine-tuned results with the pretrained model.

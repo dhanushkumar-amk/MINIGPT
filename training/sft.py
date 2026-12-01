@@ -54,6 +54,11 @@ def _load_prepared_records(path: str | Path) -> list[dict[str, str]]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dataset", help="Prepared chat-format JSONL file")
+    parser.add_argument(
+        "--validation-dataset",
+        default=None,
+        help="Optional separate prepared JSONL validation split",
+    )
     parser.add_argument("tokenizer", help="Saved BPE tokenizer JSON")
     parser.add_argument("pretrained_checkpoint", help="Pretrained model checkpoint")
     parser.add_argument("--model-config", default="configs/medium.yaml")
@@ -77,12 +82,19 @@ def main() -> None:
 
     records = _load_prepared_records(args.dataset)
     random.Random(seed).shuffle(records)
-    validation_fraction = float(sft_config.get("validation_fraction", 0.2))
-    if not 0.0 < validation_fraction < 1.0:
-        parser.error("validation_fraction must be between zero and one")
-    validation_count = max(1, min(len(records) - 1, round(len(records) * validation_fraction)))
-    validation_records = records[:validation_count]
-    train_records = records[validation_count:]
+    if args.validation_dataset:
+        train_records = records
+        validation_records = _load_prepared_records(args.validation_dataset)
+        validation_fraction = None
+        split_method = "explicit train and validation JSONL files"
+    else:
+        validation_fraction = float(sft_config.get("validation_fraction", 0.2))
+        if not 0.0 < validation_fraction < 1.0:
+            parser.error("validation_fraction must be between zero and one")
+        validation_count = max(1, min(len(records) - 1, round(len(records) * validation_fraction)))
+        validation_records = records[:validation_count]
+        train_records = records[validation_count:]
+        split_method = "seeded shuffle with validation_fraction"
 
     tokenizer = BytePairTokenizer.load(args.tokenizer)
     config = GPTConfig.from_yaml(args.model_config)
@@ -258,7 +270,8 @@ def main() -> None:
         "tokenizer_path": args.tokenizer,
         "pretrained_checkpoint": args.pretrained_checkpoint,
         "seed": seed,
-        "split_method": "seeded shuffle with validation_fraction",
+        "validation_dataset_path": args.validation_dataset,
+        "split_method": split_method,
         "validation_fraction": validation_fraction,
         "training_examples": len(train_records),
         "validation_examples": len(validation_records),

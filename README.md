@@ -74,6 +74,31 @@ The GPU requirements use the official [PyTorch CUDA 12.8 wheel index](https://do
 
 Commands for these stages will be added as the corresponding modules are implemented.
 
+## Technical Q&A fine-tuning
+
+The project includes NVIDIA's [TechQA-RAG-Eval](https://huggingface.co/datasets/nvidia/TechQA-RAG-Eval) technical-support questions with their source documentation. Its dataset card declares Apache-2.0. The preparation script excludes unanswerable or incomplete rows, normalizes and deduplicates records, caps full prompts at 190 tokenizer tokens, then creates reproducible 80/10/10 train, validation, and test files with seed 42. The raw source and processed files are ignored by Git; the source and preparation details are recorded in [`DATA_SOURCES.md`](DATA_SOURCES.md).
+
+Prepare or refresh the dataset:
+
+```powershell
+.\.venv\Scripts\python.exe -m data.prepare_techqa --seed 42 --max-context-tokens 96 --prompt-token-limit 190
+```
+
+Fine-tune the TinyStories medium checkpoint on GPU when CUDA is available:
+
+```powershell
+.\.venv\Scripts\python.exe -m training.sft `
+  data/processed/techqa/train.jsonl `
+  tokenizer/tokenizer.json `
+  experiments/tinystories_medium_gpu_continuation/minigpt-medium_checkpoint.pt `
+  --validation-dataset data/processed/techqa/validation.jsonl `
+  --model-config configs/medium.yaml `
+  --sft-config configs/sft_techqa.yaml `
+  --output-dir experiments/techqa_medium_sft_v2
+```
+
+The 61-example test split was evaluated after fine-tuning. Validation loss fell from 4.78 to 4.37 over three epochs, but generated answers on the held-out set repeated fragments and were not usable. Results are in `experiments/techqa_medium_sft_v2/test_generation.json` (local experiment artifacts are ignored by Git). This shows that the dataset pipeline works; it does not make this small TinyStories model a reliable technical assistant. For accurate answers, the next step is retrieval over technical documents plus a model with stronger language pretraining.
+
 ## Run the FastAPI service
 
 Set the checkpoint, tokenizer, and model configuration paths, then launch Uvicorn from the repository root:
