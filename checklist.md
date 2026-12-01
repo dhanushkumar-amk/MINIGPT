@@ -84,7 +84,7 @@ Build and check the model one component at a time:
 After the baseline model works:
 
 - [x] Add configurable alternatives such as RoPE, RMSNorm, SwiGLU, and PyTorch SDPA.
-- [ ] Change one major component per experiment.
+- [x] Change one major component per experiment.
 - [ ] Keep the data split, tokenizer, and training token budget consistent when comparing.
 - [ ] Record each configuration and its quality and speed results.
 

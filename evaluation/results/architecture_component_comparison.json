@@ -1,0 +1,231 @@
+{
+  "dataset": "data/processed/tinystories/dataset",
+  "tokenizer": "tokenizer/tokenizer.json",
+  "base_config_path": "configs/debug.yaml",
+  "training_config_path": "configs/architecture_experiment_training.yaml",
+  "training_settings": {
+    "seed": 42,
+    "device": "auto",
+    "micro_batch_size": 2,
+    "gradient_accumulation_steps": 2,
+    "learning_rate": 0.0003,
+    "min_learning_rate": 0.0,
+    "weight_decay": 0.1,
+    "warmup_steps": 1,
+    "max_steps": 4,
+    "max_grad_norm": 1.0,
+    "precision": "fp32",
+    "checkpoint_interval": 100
+  },
+  "seed": 42,
+  "train_documents_requested": 128,
+  "validation_documents_requested": 16,
+  "max_micro_batches": 4,
+  "design": "Each variant changes one model field from the baseline; all other settings are shared.",
+  "note": "Short debug runs compare execution and recorded metrics; they are not converged quality experiments.",
+  "experiments": [
+    {
+      "variant": "baseline",
+      "changed_fields": {},
+      "model_config": {
+        "name": "minigpt-debug",
+        "vocab_size": 8192,
+        "context_length": 128,
+        "hidden_size": 128,
+        "num_layers": 2,
+        "num_heads": 4,
+        "intermediate_size": 512,
+        "dropout": 0.1,
+        "bias": true,
+        "tie_embeddings": true,
+        "activation": "gelu",
+        "normalization": "layernorm",
+        "positional_encoding": "learned",
+        "feedforward_type": "mlp",
+        "attention_backend": "manual"
+      },
+      "config_path": "experiments\\architecture_comparison\\configs\\baseline.yaml",
+      "run_directory": "experiments\\architecture_comparison\\baseline",
+      "parameters": 1461760,
+      "train_documents": 128,
+      "validation_documents": 16,
+      "micro_batches": 4,
+      "optimizer_updates": 2,
+      "metrics": {
+        "epoch": 1,
+        "train_loss": 92.66464042663574,
+        "validation_loss": 93.10815715789795,
+        "learning_rate": 0.0003,
+        "tokens_per_second": 10300.608781302535,
+        "train_duration_seconds": 0.09941160000744276,
+        "epoch_duration_seconds": 0.26185629999963567,
+        "peak_gpu_memory_mb": null
+      },
+      "validation_loss_delta_from_baseline": 0.0
+    },
+    {
+      "variant": "rope",
+      "changed_fields": {
+        "positional_encoding": "rope"
+      },
+      "model_config": {
+        "name": "minigpt-debug",
+        "vocab_size": 8192,
+        "context_length": 128,
+        "hidden_size": 128,
+        "num_layers": 2,
+        "num_heads": 4,
+        "intermediate_size": 512,
+        "dropout": 0.1,
+        "bias": true,
+        "tie_embeddings": true,
+        "activation": "gelu",
+        "normalization": "layernorm",
+        "positional_encoding": "rope",
+        "feedforward_type": "mlp",
+        "attention_backend": "manual"
+      },
+      "config_path": "experiments\\architecture_comparison\\configs\\rope.yaml",
+      "run_directory": "experiments\\architecture_comparison\\rope",
+      "parameters": 1445376,
+      "train_documents": 128,
+      "validation_documents": 16,
+      "micro_batches": 4,
+      "optimizer_updates": 2,
+      "metrics": {
+        "epoch": 1,
+        "train_loss": 121.18075180053711,
+        "validation_loss": 117.3337361017863,
+        "learning_rate": 0.0003,
+        "tokens_per_second": 9470.161131378969,
+        "train_duration_seconds": 0.10812910000095144,
+        "epoch_duration_seconds": 0.27459889999590814,
+        "peak_gpu_memory_mb": null
+      },
+      "validation_loss_delta_from_baseline": 24.22557894388835
+    },
+    {
+      "variant": "rmsnorm",
+      "changed_fields": {
+        "normalization": "rmsnorm"
+      },
+      "model_config": {
+        "name": "minigpt-debug",
+        "vocab_size": 8192,
+        "context_length": 128,
+        "hidden_size": 128,
+        "num_layers": 2,
+        "num_heads": 4,
+        "intermediate_size": 512,
+        "dropout": 0.1,
+        "bias": true,
+        "tie_embeddings": true,
+        "activation": "gelu",
+        "normalization": "rmsnorm",
+        "positional_encoding": "learned",
+        "feedforward_type": "mlp",
+        "attention_backend": "manual"
+      },
+      "config_path": "experiments\\architecture_comparison\\configs\\rmsnorm.yaml",
+      "run_directory": "experiments\\architecture_comparison\\rmsnorm",
+      "parameters": 1461120,
+      "train_documents": 128,
+      "validation_documents": 16,
+      "micro_batches": 4,
+      "optimizer_updates": 2,
+      "metrics": {
+        "epoch": 1,
+        "train_loss": 92.81462097167969,
+        "validation_loss": 93.2990493774414,
+        "learning_rate": 0.0003,
+        "tokens_per_second": 9486.611277472144,
+        "train_duration_seconds": 0.10794160001387354,
+        "epoch_duration_seconds": 0.2455952000018442,
+        "peak_gpu_memory_mb": null
+      },
+      "validation_loss_delta_from_baseline": 0.19089221954345703
+    },
+    {
+      "variant": "swiglu",
+      "changed_fields": {
+        "feedforward_type": "swiglu"
+      },
+      "model_config": {
+        "name": "minigpt-debug",
+        "vocab_size": 8192,
+        "context_length": 128,
+        "hidden_size": 128,
+        "num_layers": 2,
+        "num_heads": 4,
+        "intermediate_size": 512,
+        "dropout": 0.1,
+        "bias": true,
+        "tie_embeddings": true,
+        "activation": "gelu",
+        "normalization": "layernorm",
+        "positional_encoding": "learned",
+        "feedforward_type": "swiglu",
+        "attention_backend": "manual"
+      },
+      "config_path": "experiments\\architecture_comparison\\configs\\swiglu.yaml",
+      "run_directory": "experiments\\architecture_comparison\\swiglu",
+      "parameters": 1593856,
+      "train_documents": 128,
+      "validation_documents": 16,
+      "micro_batches": 4,
+      "optimizer_updates": 2,
+      "metrics": {
+        "epoch": 1,
+        "train_loss": 94.25965690612793,
+        "validation_loss": 97.04820855458577,
+        "learning_rate": 0.0003,
+        "tokens_per_second": 9076.13941403032,
+        "train_duration_seconds": 0.11282330000540242,
+        "epoch_duration_seconds": 0.2543584999948507,
+        "peak_gpu_memory_mb": null
+      },
+      "validation_loss_delta_from_baseline": 3.940051396687821
+    },
+    {
+      "variant": "sdpa",
+      "changed_fields": {
+        "attention_backend": "sdpa"
+      },
+      "model_config": {
+        "name": "minigpt-debug",
+        "vocab_size": 8192,
+        "context_length": 128,
+        "hidden_size": 128,
+        "num_layers": 2,
+        "num_heads": 4,
+        "intermediate_size": 512,
+        "dropout": 0.1,
+        "bias": true,
+        "tie_embeddings": true,
+        "activation": "gelu",
+        "normalization": "layernorm",
+        "positional_encoding": "learned",
+        "feedforward_type": "mlp",
+        "attention_backend": "sdpa"
+      },
+      "config_path": "experiments\\architecture_comparison\\configs\\sdpa.yaml",
+      "run_directory": "experiments\\architecture_comparison\\sdpa",
+      "parameters": 1461760,
+      "train_documents": 128,
+      "validation_documents": 16,
+      "micro_batches": 4,
+      "optimizer_updates": 2,
+      "metrics": {
+        "epoch": 1,
+        "train_loss": 92.66464424133301,
+        "validation_loss": 93.10815684000652,
+        "learning_rate": 0.0003,
+        "tokens_per_second": 11000.142873828496,
+        "train_duration_seconds": 0.09308969999256078,
+        "epoch_duration_seconds": 0.20149279999895953,
+        "peak_gpu_memory_mb": null
+      },
+      "validation_loss_delta_from_baseline": -3.1789143406513176e-07
+    }
+  ]
+}

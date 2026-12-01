@@ -288,6 +288,14 @@ Compare recorded performance and fine-tuning experiments in JSON and CSV:
 
 The report compares cached/uncached throughput and full SFT/LoRA parameter counts and validation losses. In this run, KV caching increased throughput by about 46%; rank-8 LoRA trained 110,592 parameters versus 13,891,584 for full SFT (99.2% fewer), while its validation loss was higher (81.73 versus 72.06). This is a five-example exploratory SFT run, so the loss difference is not a reliable quality conclusion. FP16 is recorded as unavailable because this environment has CPU-only PyTorch; the measured training benchmark used FP32. Results are in [`evaluation/results/experiment_comparison.json`](evaluation/results/experiment_comparison.json) and [`evaluation/results/experiment_comparison.csv`](evaluation/results/experiment_comparison.csv).
 
+Change one architecture component per experiment using the reproducible comparison runner:
+
+```powershell
+.\.venv\Scripts\python.exe -m evaluation.compare_architectures data/processed/tinystories/dataset tokenizer/tokenizer.json evaluation/results/architecture_component_comparison.json --base-config configs/debug.yaml --training-config configs/architecture_experiment_training.yaml --output-dir experiments/architecture_comparison --train-documents 128 --validation-documents 16 --max-steps 4 --seed 42
+```
+
+This runs a baseline and four variants, changing only one of `positional_encoding` (RoPE), `normalization` (RMSNorm), `feedforward_type` (SwiGLU), or `attention_backend` (SDPA). All runs use the same seeded data sample, debug model dimensions, optimizer, and two optimizer updates. The recorded validation-loss deltas were +24.23 (RoPE), +0.19 (RMSNorm), +3.94 (SwiGLU), and effectively 0 (SDPA) relative to the baseline. With only two optimizer updates these numbers are noisy pipeline comparisons, not conclusions about which architecture is better. The script saves complete settings and results in [`evaluation/results/architecture_component_comparison.json`](evaluation/results/architecture_component_comparison.json) and CSV.
+
 ### Calculate validation/test loss and perplexity
 
 Evaluate a reproducible sample from both saved splits and write JSON and CSV reports:
