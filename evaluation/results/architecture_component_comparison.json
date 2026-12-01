@@ -1,4 +1,6 @@
 {
+  "experiment_id": "20261201T162809Z-e753deaf25",
+  "output_dir": "experiments\\architecture_comparison\\20261201T162809Z-e753deaf25",
   "dataset": "data/processed/tinystories/dataset",
   "tokenizer": "tokenizer/tokenizer.json",
   "tokenizer_sha256": "afd99884d9a886c22edae5c74eaa0063822b4a7f5fad2fb8d54c8de8e71f0bd1",
@@ -39,6 +41,7 @@
   "experiments": [
     {
       "variant": "baseline",
+      "experiment_id": "20261201T162814Z-bc836d83aa",
       "changed_fields": {},
       "model_config": {
         "name": "minigpt-debug",
@@ -57,8 +60,8 @@
         "feedforward_type": "mlp",
         "attention_backend": "manual"
       },
-      "config_path": "experiments\\architecture_comparison\\configs\\baseline.yaml",
-      "run_directory": "experiments\\architecture_comparison\\baseline",
+      "config_path": "experiments\\architecture_comparison\\20261201T162809Z-e753deaf25\\configs\\baseline.yaml",
+      "run_directory": "experiments\\architecture_comparison\\20261201T162809Z-e753deaf25\\baseline",
       "parameters": 1461760,
       "train_documents": 128,
       "validation_documents": 16,
@@ -74,15 +77,16 @@
         "train_loss": 92.66464042663574,
         "validation_loss": 93.10815715789795,
         "learning_rate": 0.0003,
-        "tokens_per_second": 6784.350411590317,
-        "train_duration_seconds": 0.15093560000241268,
-        "epoch_duration_seconds": 0.2977898999961326,
+        "tokens_per_second": 9480.278890955935,
+        "train_duration_seconds": 0.10801369999535382,
+        "epoch_duration_seconds": 0.22904590000689495,
         "peak_gpu_memory_mb": null
       },
       "validation_loss_delta_from_baseline": 0.0
     },
     {
       "variant": "rope",
+      "experiment_id": "20261201T162819Z-0f45ad92f9",
       "changed_fields": {
         "positional_encoding": "rope"
       },
@@ -103,8 +107,8 @@
         "feedforward_type": "mlp",
         "attention_backend": "manual"
       },
-      "config_path": "experiments\\architecture_comparison\\configs\\rope.yaml",
-      "run_directory": "experiments\\architecture_comparison\\rope",
+      "config_path": "experiments\\architecture_comparison\\20261201T162809Z-e753deaf25\\configs\\rope.yaml",
+      "run_directory": "experiments\\architecture_comparison\\20261201T162809Z-e753deaf25\\rope",
       "parameters": 1445376,
       "train_documents": 128,
       "validation_documents": 16,
@@ -120,15 +124,16 @@
         "train_loss": 121.18075180053711,
         "validation_loss": 117.3337361017863,
         "learning_rate": 0.0003,
-        "tokens_per_second": 8645.377423802443,
-        "train_duration_seconds": 0.11844480001309421,
-        "epoch_duration_seconds": 0.2785416999977315,
+        "tokens_per_second": 9911.934782148895,
+        "train_duration_seconds": 0.10330980000435375,
+        "epoch_duration_seconds": 0.25328680001257453,
         "peak_gpu_memory_mb": null
       },
       "validation_loss_delta_from_baseline": 24.22557894388835
     },
     {
       "variant": "rmsnorm",
+      "experiment_id": "20261201T162825Z-0f304d0d29",
       "changed_fields": {
         "normalization": "rmsnorm"
       },
@@ -149,8 +154,8 @@
         "feedforward_type": "mlp",
         "attention_backend": "manual"
       },
-      "config_path": "experiments\\architecture_comparison\\configs\\rmsnorm.yaml",
-      "run_directory": "experiments\\architecture_comparison\\rmsnorm",
+      "config_path": "experiments\\architecture_comparison\\20261201T162809Z-e753deaf25\\configs\\rmsnorm.yaml",
+      "run_directory": "experiments\\architecture_comparison\\20261201T162809Z-e753deaf25\\rmsnorm",
       "parameters": 1461120,
       "train_documents": 128,
       "validation_documents": 16,
@@ -166,15 +171,16 @@
         "train_loss": 92.81462097167969,
         "validation_loss": 93.2990493774414,
         "learning_rate": 0.0003,
-        "tokens_per_second": 9564.944477981891,
-        "train_duration_seconds": 0.10705760000564624,
-        "epoch_duration_seconds": 0.27327220000734087,
+        "tokens_per_second": 9114.88583645642,
+        "train_duration_seconds": 0.11234370000602212,
+        "epoch_duration_seconds": 0.2614370999945095,
         "peak_gpu_memory_mb": null
       },
       "validation_loss_delta_from_baseline": 0.19089221954345703
     },
     {
       "variant": "swiglu",
+      "experiment_id": "20261201T162830Z-acd6a35a69",
       "changed_fields": {
         "feedforward_type": "swiglu"
       },
@@ -195,8 +201,8 @@
         "feedforward_type": "swiglu",
         "attention_backend": "manual"
       },
-      "config_path": "experiments\\architecture_comparison\\configs\\swiglu.yaml",
-      "run_directory": "experiments\\architecture_comparison\\swiglu",
+      "config_path": "experiments\\architecture_comparison\\20261201T162809Z-e753deaf25\\configs\\swiglu.yaml",
+      "run_directory": "experiments\\architecture_comparison\\20261201T162809Z-e753deaf25\\swiglu",
       "parameters": 1593856,
       "train_documents": 128,
       "validation_documents": 16,
@@ -212,15 +218,16 @@
         "train_loss": 94.25965690612793,
         "validation_loss": 97.04820855458577,
         "learning_rate": 0.0003,
-        "tokens_per_second": 9120.999319473687,
-        "train_duration_seconds": 0.11226840000017546,
-        "epoch_duration_seconds": 0.274888900006772,
+        "tokens_per_second": 9961.651532157462,
+        "train_duration_seconds": 0.10279420000733808,
+        "epoch_duration_seconds": 0.2418995000043651,
         "peak_gpu_memory_mb": null
       },
       "validation_loss_delta_from_baseline": 3.940051396687821
     },
     {
       "variant": "sdpa",
+      "experiment_id": "20261201T162836Z-da98092c54",
       "changed_fields": {
         "attention_backend": "sdpa"
       },
@@ -241,8 +248,8 @@
         "feedforward_type": "mlp",
         "attention_backend": "sdpa"
       },
-      "config_path": "experiments\\architecture_comparison\\configs\\sdpa.yaml",
-      "run_directory": "experiments\\architecture_comparison\\sdpa",
+      "config_path": "experiments\\architecture_comparison\\20261201T162809Z-e753deaf25\\configs\\sdpa.yaml",
+      "run_directory": "experiments\\architecture_comparison\\20261201T162809Z-e753deaf25\\sdpa",
       "parameters": 1461760,
       "train_documents": 128,
       "validation_documents": 16,
@@ -258,9 +265,9 @@
         "train_loss": 92.66464424133301,
         "validation_loss": 93.10815684000652,
         "learning_rate": 0.0003,
-        "tokens_per_second": 9154.733774516071,
-        "train_duration_seconds": 0.11185470000782516,
-        "epoch_duration_seconds": 0.2510899999906542,
+        "tokens_per_second": 9685.30330990942,
+        "train_duration_seconds": 0.10572719998890534,
+        "epoch_duration_seconds": 0.24050440000428353,
         "peak_gpu_memory_mb": null
       },
       "validation_loss_delta_from_baseline": -3.1789143406513176e-07

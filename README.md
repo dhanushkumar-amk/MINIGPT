@@ -343,6 +343,18 @@ The pretraining runner saves model, optimizer, scheduler, gradient-scaler, RNG, 
 ```
 
 If interrupted, rerun with the same arguments and add `--resume-from experiments/medium_run/minigpt-medium_checkpoint.pt`. The checkpoint is refreshed after optimizer updates and again after validation completes.
+
+## Track and compare experiment runs
+
+Pretraining and SFT/LoRA runs receive a timestamped unique experiment ID. Each output directory stores `run.json`, `model_config.json`, `training_config.json`, `dataset_config.json`, metrics in JSONL/CSV, a checkpoint or adapter, and a generated sample in `samples.json`. The training runners refuse to overwrite an output directory that already has a completed `run.json`; choose a new `--output-dir` for a new experiment. Resumed pretraining retains the ID saved in its checkpoint.
+
+Compare run manifests side by side:
+
+```powershell
+.\.venv\Scripts\python.exe -m evaluation.compare_runs experiments/tracking_smoke_02/run.json experiments/tracking_sft_smoke/run.json experiments/tracking_lora_smoke/run.json evaluation/results/run_comparison.json
+```
+
+The command writes JSON with the full run records and CSV with comparable loss, learning-rate, throughput, duration, memory, parameter-count, checkpoint, and sample fields. Older run manifests without IDs are assigned stable path-derived `legacy-...` IDs in comparison output; new runs save their own IDs and configuration snapshots.
 ## Data sources and licenses
 
 Dataset licenses apply to the data, not automatically to the MiniGPT code. Review the license and usage terms for each specific dataset configuration before downloading, using, or redistributing it. Keep the source, revision/configuration, license, and any required attribution with the recorded dataset metadata. See [`DATA_SOURCES.md`](DATA_SOURCES.md) for the current data-source register.

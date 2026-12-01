@@ -96,6 +96,7 @@ def save_lora_adapter(
     base_checkpoint: str,
     rank: int,
     alpha: float,
+    experiment_id: str | None = None,
 ) -> Path:
     """Save just LoRA matrices and their base-model reference."""
     adapters = {
@@ -115,6 +116,7 @@ def save_lora_adapter(
             "rank": rank,
             "alpha": alpha,
             "base_checkpoint": base_checkpoint,
+            "experiment_id": experiment_id,
             "adapters": adapters,
             "parameters": parameter_counts(model),
         },

@@ -90,11 +90,11 @@ After the baseline model works:
 
 ## Phase 10: Track Experiments
 
-- [ ] Give every run a unique experiment ID.
-- [ ] Save model, training, and dataset configuration with each run.
-- [ ] Track training and validation loss, learning rate, throughput, and memory.
-- [ ] Save checkpoints and sample generations.
-- [ ] Make it possible to compare runs.
+- [x] Give every run a unique experiment ID.
+- [x] Save model, training, and dataset configuration with each run.
+- [x] Track training and validation loss, learning rate, throughput, and memory.
+- [x] Save checkpoints and sample generations.
+- [x] Make it possible to compare runs.
 
 ## Phase 11: Create the API
 

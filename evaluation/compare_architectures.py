@@ -17,6 +17,7 @@ import yaml
 from datasets import load_from_disk
 
 from model import GPTConfig
+from training.experiment_tracking import create_experiment_id
 
 
 VARIANTS: dict[str, dict[str, str]] = {
@@ -75,7 +76,8 @@ def main() -> None:
     expected_optimizer_updates = math.ceil(
         args.max_steps / int(training_settings.get("gradient_accumulation_steps", 1))
     )
-    output_dir = Path(args.output_dir)
+    experiment_id = create_experiment_id()
+    output_dir = Path(args.output_dir) / experiment_id
     output_dir.mkdir(parents=True, exist_ok=True)
     experiment_results: list[dict[str, Any]] = []
 
@@ -129,6 +131,7 @@ def main() -> None:
         experiment_results.append(
             {
                 "variant": variant,
+                "experiment_id": run_info["experiment_id"],
                 "changed_fields": changes,
                 "model_config": config_values,
                 "config_path": str(config_path),
@@ -153,6 +156,8 @@ def main() -> None:
             result["metrics"]["validation_loss"] - baseline_validation_loss
         )
     report = {
+        "experiment_id": experiment_id,
+        "output_dir": str(output_dir),
         "dataset": args.dataset,
         "tokenizer": args.tokenizer,
         "tokenizer_sha256": tokenizer_sha256,
@@ -184,7 +189,7 @@ def main() -> None:
     output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     csv_path = output.with_suffix(".csv")
     fields = [
-        "variant", "changed_fields", "parameters", "train_documents", "validation_documents",
+        "experiment_id", "variant", "changed_fields", "parameters", "train_documents", "validation_documents",
         "micro_batches", "optimizer_updates", "train_loss", "validation_loss",
         "training_token_budget", "validation_loss_delta_from_baseline", "tokens_per_second",
         "train_duration_seconds", "peak_gpu_memory_mb", "training_token_budget",
@@ -197,6 +202,7 @@ def main() -> None:
             writer.writerow(
                 {
                     "variant": item["variant"],
+                    "experiment_id": item["experiment_id"],
                     "changed_fields": json.dumps(item["changed_fields"], sort_keys=True),
                     "parameters": item["parameters"],
                     "train_documents": item["train_documents"],

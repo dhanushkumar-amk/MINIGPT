@@ -14,9 +14,11 @@ import yaml
 from datasets import DatasetDict, load_from_disk
 
 from data.dataset import NextTokenDataset, create_dataloader, write_token_stream
+from inference.generation import generate_text
 from model import GPTConfig, GPTModel
 from tokenizer.bpe import BytePairTokenizer
 from training.checkpoint import load_checkpoint, save_checkpoint
+from training.experiment_tracking import create_experiment_id, write_experiment_record
 from training.optimization import create_adamw, create_warmup_cosine_scheduler
 from training.trainer import MetricsLogger, Trainer, metrics_as_dicts
 
@@ -40,6 +42,7 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--checkpoint-interval", type=int, default=None)
     parser.add_argument("--resume-from", default=None)
+    parser.add_argument("--experiment-id", default=None, help="Override the generated unique run ID")
     args = parser.parse_args()
     if min(args.train_documents, args.validation_documents, args.max_steps) <= 0:
         parser.error("document counts and max-steps must be positive")
@@ -68,6 +71,11 @@ def main() -> None:
         )
 
     output_dir = Path(args.output_dir)
+    if (output_dir / "run.json").exists() and not args.resume_from:
+        parser.error(
+            f"{output_dir} already contains a completed run; choose a new --output-dir "
+            "to preserve both experiment records"
+        )
     token_dir = output_dir / "tokens"
     token_dir.mkdir(parents=True, exist_ok=True)
     train_texts = _sample_split(saved_dataset["train"], args.train_documents, seed=seed)
@@ -78,8 +86,10 @@ def main() -> None:
     )
     train_token_path = token_dir / "train.bin"
     validation_token_path = token_dir / "validation.bin"
-    write_token_stream(train_texts, tokenizer, train_token_path)
-    write_token_stream(validation_texts, tokenizer, validation_token_path)
+    train_token_count = write_token_stream(train_texts, tokenizer, train_token_path)
+    validation_token_count = write_token_stream(
+        validation_texts, tokenizer, validation_token_path
+    )
 
     train_data = NextTokenDataset(
         train_token_path,
@@ -161,6 +171,11 @@ def main() -> None:
                     "checkpoint already reached --max-steps; increase --max-steps "
                     "to continue farther into the epoch"
                 )
+    experiment_id = (
+        args.experiment_id
+        or (resume_metadata or {}).get("extra", {}).get("experiment_id")
+        or create_experiment_id()
+    )
     steps_this_session = args.max_steps - resume_micro_batches
 
     def checkpoint_on_update(epoch: int, global_step: int, micro_batches: int) -> None:
@@ -180,6 +195,7 @@ def main() -> None:
             extra={
                 "checkpoint_interval": checkpoint_interval,
                 "max_steps": args.max_steps,
+                "experiment_id": experiment_id,
             },
         )
 
@@ -209,10 +225,69 @@ def main() -> None:
         extra={
             "checkpoint_interval": checkpoint_interval,
             "max_steps": args.max_steps,
+            "experiment_id": experiment_id,
         },
     )
+    sample_prompt = "Once upon a time"
+    sample_max_new_tokens = min(32, max(1, config.context_length - 1))
+    sample_generation = generate_text(
+        model,
+        tokenizer,
+        sample_prompt,
+        max_new_tokens=sample_max_new_tokens,
+        temperature=0.0,
+        use_cache=True,
+    )
+    sample_path = output_dir / "samples.json"
+    sample_path.write_text(
+        json.dumps(
+            {
+                "experiment_id": experiment_id,
+                "prompt": sample_prompt,
+                "generation": sample_generation,
+                "settings": {
+                    "method": "greedy",
+                    "temperature": 0.0,
+                    "max_new_tokens": sample_max_new_tokens,
+                    "kv_cache": True,
+                },
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    training_settings = {
+        **training_config,
+        "seed": seed,
+        "device": str(trainer.device),
+        "precision": trainer.precision,
+        "max_steps": args.max_steps,
+    }
+    dataset_settings = {
+        "dataset_path": args.dataset,
+        "train_split": "train",
+        "validation_split": "validation",
+        "tokenizer_path": args.tokenizer,
+        "seed": seed,
+        "train_documents_requested": args.train_documents,
+        "train_documents_used": len(train_texts),
+        "validation_documents_requested": args.validation_documents,
+        "validation_documents_used": len(validation_texts),
+        "train_token_ids": train_token_count,
+        "validation_token_ids": validation_token_count,
+        "train_token_stream": str(train_token_path),
+        "validation_token_stream": str(validation_token_path),
+    }
     run_info = {
+        "experiment_id": experiment_id,
+        "run_type": "pretraining",
+        "output_dir": str(output_dir),
         "model": config.name,
+        "model_config": config.to_dict(),
+        "training_config": training_settings,
+        "dataset_config": dataset_settings,
         "seed": seed,
         "train_documents": len(train_texts),
         "validation_documents": len(validation_texts),
@@ -223,10 +298,14 @@ def main() -> None:
         "parameters": model.count_parameters(),
         "metrics": metrics_as_dicts(history),
         "checkpoint": str(checkpoint_path),
+        "sample_generation": str(sample_path),
     }
-    (output_dir / "run.json").write_text(
-        json.dumps(run_info, indent=2) + "\n",
-        encoding="utf-8",
+    write_experiment_record(
+        output_dir,
+        run_info=run_info,
+        model_config=config.to_dict(),
+        training_config=training_settings,
+        dataset_config=dataset_settings,
     )
     print(json.dumps(run_info, indent=2))
 
