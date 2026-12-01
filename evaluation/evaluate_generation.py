@@ -201,11 +201,29 @@ def main() -> None:
 
     report = {
         "model": config.name,
+        "model_config_path": args.model_config,
+        "model_config": config.to_dict(),
         "checkpoint": args.checkpoint,
+        "tokenizer": args.tokenizer,
         "dataset": args.dataset,
         "device": str(device),
         "seed": args.seed,
-        "decoding": {"method": "greedy", "max_new_tokens": args.max_new_tokens, "kv_cache": True},
+        "decoding": {
+            "method": "greedy",
+            "temperature": 0.0,
+            "top_k": None,
+            "top_p": 1.0,
+            "repetition_penalty": 1.0,
+            "max_new_tokens": args.max_new_tokens,
+            "eos_token": "<eos>",
+            "eos_stopping": True,
+            "kv_cache": True,
+        },
+        "evaluation_settings": {
+            "max_examples": args.max_examples,
+            "selection": "seeded shuffle of prepared examples",
+            "seed": args.seed,
+        },
         "method_note": (
             "Repetition, overlap, character, punctuation, and EOS measures are transparent heuristics. "
             "They are not semantic judgments of coherence or answer quality; inspect per-example text."

@@ -81,9 +81,18 @@ def main() -> None:
 
     report: dict[str, Any] = {
         "tokenizer": str(args.tokenizer),
+        "tokenizer_settings": {
+            "type": "byte_level_bpe",
+            "format_version": tokenizer.FORMAT_VERSION,
+            "vocabulary_size": tokenizer.vocab_size,
+            "special_tokens": tokenizer.special_tokens,
+            "byte_offset": tokenizer.byte_offset,
+        },
+        "dataset": str(args.dataset),
         "vocabulary_size": tokenizer.vocab_size,
         "seed": args.seed,
         "max_documents_per_split": args.max_documents,
+        "sampling": "seeded random document sample per split",
         "splits": {},
     }
     for split_name in ("train", "validation", "test"):

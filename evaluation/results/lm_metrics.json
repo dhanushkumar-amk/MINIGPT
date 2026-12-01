@@ -1,12 +1,38 @@
 {
   "model": "minigpt-medium",
+  "model_config_path": "configs/medium.yaml",
+  "model_config": {
+    "name": "minigpt-medium",
+    "vocab_size": 8192,
+    "context_length": 256,
+    "hidden_size": 384,
+    "num_layers": 6,
+    "num_heads": 6,
+    "intermediate_size": 1536,
+    "dropout": 0.1,
+    "bias": true,
+    "tie_embeddings": true,
+    "activation": "gelu",
+    "normalization": "layernorm",
+    "positional_encoding": "learned"
+  },
   "checkpoint": "experiments/medium_run/minigpt-medium_checkpoint.pt",
+  "tokenizer": "tokenizer/tokenizer.json",
   "dataset": "data/processed/tinystories/dataset",
   "device": "cpu",
   "seed": 42,
   "max_documents_per_split": 256,
   "batch_size": 8,
   "context_length": 256,
+  "evaluation_settings": {
+    "metric": "token_weighted_next_token_cross_entropy_and_perplexity",
+    "splits": [
+      "validation",
+      "test"
+    ],
+    "text_field": "text",
+    "sampling": "seeded random document sample"
+  },
   "results": {
     "validation": {
       "documents_available": 89962,

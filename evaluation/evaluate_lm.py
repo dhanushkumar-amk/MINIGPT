@@ -164,13 +164,22 @@ def main() -> None:
         )
     report = {
         "model": config.name,
+        "model_config_path": args.model_config,
+        "model_config": config.to_dict(),
         "checkpoint": str(args.checkpoint),
+        "tokenizer": str(args.tokenizer),
         "dataset": str(args.dataset),
         "device": str(device),
         "seed": args.seed,
         "max_documents_per_split": args.max_documents,
         "batch_size": args.batch_size,
         "context_length": config.context_length,
+        "evaluation_settings": {
+            "metric": "token_weighted_next_token_cross_entropy_and_perplexity",
+            "splits": args.splits,
+            "text_field": args.text_field,
+            "sampling": "seeded random document sample" if args.max_documents else "full split",
+        },
         "results": results,
     }
     output = Path(args.output)

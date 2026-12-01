@@ -1,10 +1,35 @@
 {
   "model": "minigpt-medium",
+  "model_config_path": "configs/medium.yaml",
+  "model_config": {
+    "name": "minigpt-medium",
+    "vocab_size": 8192,
+    "context_length": 256,
+    "hidden_size": 384,
+    "num_layers": 6,
+    "num_heads": 6,
+    "intermediate_size": 1536,
+    "dropout": 0.1,
+    "bias": true,
+    "tie_embeddings": true,
+    "activation": "gelu",
+    "normalization": "layernorm",
+    "positional_encoding": "learned"
+  },
   "pretrained_checkpoint": "experiments/medium_run/minigpt-medium_checkpoint.pt",
   "sft_checkpoint": "experiments/sft_run/minigpt-medium_sft_checkpoint.pt",
+  "tokenizer": "tokenizer/tokenizer.json",
+  "device": "cpu",
   "decoding": {
     "method": "greedy",
-    "max_new_tokens": 16
+    "temperature": 0.0,
+    "top_k": null,
+    "top_p": 1.0,
+    "repetition_penalty": 1.0,
+    "max_new_tokens": 16,
+    "eos_token": "<eos>",
+    "eos_stopping": true,
+    "kv_cache": false
   },
   "seed": 42,
   "held_out_examples": 1,

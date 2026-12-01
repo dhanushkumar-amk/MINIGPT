@@ -155,13 +155,21 @@ def main() -> None:
     )
     report = {
         "model": config.name,
+        "model_config_path": args.model_config,
+        "model_config": config.to_dict(),
         "checkpoint": str(args.checkpoint),
+        "tokenizer": str(args.tokenizer),
         "device": str(device),
         "prompt": args.prompt,
         "prompt_tokens": prompt_ids.shape[1],
         "generation": {
             "max_new_tokens": args.max_new_tokens,
             "decoding": "greedy",
+            "temperature": 0.0,
+            "top_k": None,
+            "top_p": 1.0,
+            "repetition_penalty": 1.0,
+            "eos_stopping": False,
             "seed": args.seed,
             "warmup_runs_per_mode": 1,
         },

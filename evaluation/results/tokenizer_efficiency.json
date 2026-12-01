@@ -1,8 +1,25 @@
 {
   "tokenizer": "tokenizer/tokenizer.json",
+  "tokenizer_settings": {
+    "type": "byte_level_bpe",
+    "format_version": 1,
+    "vocabulary_size": 8192,
+    "special_tokens": [
+      "<bos>",
+      "<eos>",
+      "<pad>",
+      "<unk>",
+      "<user>",
+      "<assistant>",
+      "<system>"
+    ],
+    "byte_offset": 7
+  },
+  "dataset": "data/processed/tinystories/dataset",
   "vocabulary_size": 8192,
   "seed": 42,
   "max_documents_per_split": 1000,
+  "sampling": "seeded random document sample per split",
   "splits": {
     "train": {
       "documents_measured": 1000,
@@ -15,11 +32,11 @@
       "token_to_character_ratio": 0.40292263079681834,
       "exact_round_trip_documents": 1000,
       "round_trip_accuracy": 1.0,
-      "encoding_seconds": 1.064371199987363,
-      "encoding_documents_per_second": 939.521851034557,
-      "encoding_tokens_per_second": 335237.3683205975,
-      "decoding_seconds": 0.04542479998781346,
-      "decoding_tokens_per_second": 7855114.388962124
+      "encoding_seconds": 0.9945251999888569,
+      "encoding_documents_per_second": 1005.5049384482207,
+      "encoding_tokens_per_second": 358781.2556222788,
+      "decoding_seconds": 0.04476069999509491,
+      "decoding_tokens_per_second": 7971658.1742265355
     },
     "validation": {
       "documents_measured": 1000,
@@ -32,11 +49,11 @@
       "token_to_character_ratio": 0.40252390672834,
       "exact_round_trip_documents": 1000,
       "round_trip_accuracy": 1.0,
-      "encoding_seconds": 1.010849500002223,
-      "encoding_documents_per_second": 989.26694824284,
-      "encoding_tokens_per_second": 351328.26399896224,
-      "decoding_seconds": 0.04531089999363758,
-      "decoding_tokens_per_second": 7837849.172050604
+      "encoding_seconds": 1.060732800004189,
+      "encoding_documents_per_second": 942.7444875807092,
+      "encoding_tokens_per_second": 334806.2773194131,
+      "decoding_seconds": 0.04846879999968223,
+      "decoding_tokens_per_second": 7327187.79920956
     },
     "test": {
       "documents_measured": 1000,
@@ -49,11 +66,11 @@
       "token_to_character_ratio": 0.4030132282702001,
       "exact_round_trip_documents": 1000,
       "round_trip_accuracy": 1.0,
-      "encoding_seconds": 1.2244398000038927,
-      "encoding_documents_per_second": 816.7000125255818,
-      "encoding_tokens_per_second": 299077.1779868931,
-      "decoding_seconds": 0.04780860000755638,
-      "decoding_tokens_per_second": 7659751.591599002
+      "encoding_seconds": 1.037405299997772,
+      "encoding_documents_per_second": 963.9434076557616,
+      "encoding_tokens_per_second": 352998.0037703552,
+      "decoding_seconds": 0.046937399994931184,
+      "decoding_tokens_per_second": 7801923.413728637
     }
   }
 }

@@ -1,13 +1,41 @@
 {
   "model": "minigpt-medium",
+  "model_config_path": "configs/medium.yaml",
+  "model_config": {
+    "name": "minigpt-medium",
+    "vocab_size": 8192,
+    "context_length": 256,
+    "hidden_size": 384,
+    "num_layers": 6,
+    "num_heads": 6,
+    "intermediate_size": 1536,
+    "dropout": 0.1,
+    "bias": true,
+    "tie_embeddings": true,
+    "activation": "gelu",
+    "normalization": "layernorm",
+    "positional_encoding": "learned"
+  },
   "checkpoint": "experiments/medium_run/minigpt-medium_checkpoint.pt",
+  "tokenizer": "tokenizer/tokenizer.json",
   "dataset": "data/instructions_prepared.jsonl",
   "device": "cpu",
   "seed": 42,
   "decoding": {
     "method": "greedy",
+    "temperature": 0.0,
+    "top_k": null,
+    "top_p": 1.0,
+    "repetition_penalty": 1.0,
     "max_new_tokens": 16,
+    "eos_token": "<eos>",
+    "eos_stopping": true,
     "kv_cache": true
+  },
+  "evaluation_settings": {
+    "max_examples": null,
+    "selection": "seeded shuffle of prepared examples",
+    "seed": 42
   },
   "method_note": "Repetition, overlap, character, punctuation, and EOS measures are transparent heuristics. They are not semantic judgments of coherence or answer quality; inspect per-example text.",
   "aggregate": {

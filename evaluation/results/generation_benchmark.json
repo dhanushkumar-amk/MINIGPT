@@ -1,12 +1,34 @@
 {
   "model": "minigpt-medium",
+  "model_config_path": "configs/medium.yaml",
+  "model_config": {
+    "name": "minigpt-medium",
+    "vocab_size": 8192,
+    "context_length": 256,
+    "hidden_size": 384,
+    "num_layers": 6,
+    "num_heads": 6,
+    "intermediate_size": 1536,
+    "dropout": 0.1,
+    "bias": true,
+    "tie_embeddings": true,
+    "activation": "gelu",
+    "normalization": "layernorm",
+    "positional_encoding": "learned"
+  },
   "checkpoint": "experiments/medium_run/minigpt-medium_checkpoint.pt",
+  "tokenizer": "tokenizer/tokenizer.json",
   "device": "cpu",
   "prompt": "Once upon a time",
   "prompt_tokens": 7,
   "generation": {
     "max_new_tokens": 32,
     "decoding": "greedy",
+    "temperature": 0.0,
+    "top_k": null,
+    "top_p": 1.0,
+    "repetition_penalty": 1.0,
+    "eos_stopping": false,
     "seed": 42,
     "warmup_runs_per_mode": 1
   },
@@ -27,11 +49,11 @@
         32
       ],
       "latency_seconds": {
-        "median": 0.25921660001040436,
-        "min": 0.25513830001000315,
-        "max": 0.2946719000028679
+        "median": 0.22340299999632407,
+        "min": 0.20540419999451842,
+        "max": 0.25563169999804813
       },
-      "tokens_per_second": 123.4488840557109,
+      "tokens_per_second": 143.23890010665272,
       "peak_cuda_allocated_bytes": null,
       "peak_cuda_reserved_bytes": null
     },
@@ -46,11 +68,11 @@
         32
       ],
       "latency_seconds": {
-        "median": 0.1648189999978058,
-        "min": 0.16224039999360684,
-        "max": 0.18948629999067634
+        "median": 0.14392649999354035,
+        "min": 0.14274700000532903,
+        "max": 0.16098739999870304
       },
-      "tokens_per_second": 194.1523732119841,
+      "tokens_per_second": 222.33570608217536,
       "peak_cuda_allocated_bytes": null,
       "peak_cuda_reserved_bytes": null
     }
