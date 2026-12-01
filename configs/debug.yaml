@@ -1,0 +1,14 @@
+﻿model:
+  name: minigpt-debug
+  vocab_size: 8192
+  context_length: 128
+  hidden_size: 128
+  num_layers: 2
+  num_heads: 4
+  intermediate_size: 512
+  dropout: 0.1
+  bias: true
+  tie_embeddings: true
+  activation: gelu
+  normalization: layernorm
+  positional_encoding: learned

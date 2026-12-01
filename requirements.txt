@@ -1,0 +1,5 @@
+﻿numpy
+datasets
+fastapi
+pytest
+torch

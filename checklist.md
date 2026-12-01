@@ -1,0 +1,139 @@
+﻿# MiniGPT Project Checklist
+
+Based on `plan.md`, this checklist breaks the project into phases. Check off each item as you complete it.
+
+## Phase 1: Set Up the Project
+
+- [x] Create the project folders for `data`, `tokenizer`, `model`, `training`, `inference`, `evaluation`, `api`, and `frontend`.
+- [x] Set up Python 3.11 and install the core dependencies: PyTorch, NumPy, Hugging Face Datasets, FastAPI, and Pytest.
+- [x] Add configuration files for the debug, small, medium, and large models.
+- [ ] Add a README with setup instructions and an overview of the project.
+- [ ] Record the data sources and their licenses.
+
+## Phase 2: Prepare the Data
+
+- [ ] Download TinyStories as the initial dataset.
+- [ ] Support loading text, JSON, and JSONL files.
+- [ ] Normalize Unicode text and clean unnecessary whitespace.
+- [ ] Remove empty documents and duplicates.
+- [ ] Split the data into training, validation, and test sets.
+- [ ] Make the split reproducible with a fixed random seed.
+- [ ] Save the processed data and dataset statistics.
+
+## Phase 3: Build the Tokenizer
+
+- [ ] Implement a basic Byte Pair Encoding tokenizer.
+- [ ] Train it on the prepared text.
+- [ ] Add special tokens such as `<bos>`, `<eos>`, `<pad>`, `<user>`, and `<assistant>`.
+- [ ] Implement text encoding and decoding.
+- [ ] Save and reload the tokenizer configuration and vocabulary.
+- [ ] Measure how efficiently the tokenizer represents the dataset.
+
+## Phase 4: Implement the Model
+
+Build and check the model one component at a time:
+
+- [ ] Create the model configuration and parameter-count calculation.
+- [ ] Implement token embeddings.
+- [ ] Implement learned positional embeddings.
+- [ ] Implement causal self-attention.
+- [ ] Extend attention to multiple heads.
+- [ ] Implement the feed-forward network.
+- [ ] Add layer normalization and residual connections.
+- [ ] Combine the components into decoder blocks and a GPT model.
+- [ ] Start with the debug configuration and confirm that the model can produce next-token logits.
+
+## Phase 5: Pretrain the Model
+
+- [ ] Create the dataset loader that forms input and next-token target sequences.
+- [ ] Implement the training loop and validation-loss calculation.
+- [ ] Add the optimizer, learning-rate schedule, and gradient clipping.
+- [ ] Add mixed-precision training and gradient accumulation.
+- [ ] Log losses, learning rate, throughput, and GPU memory usage.
+- [ ] Train the debug model first.
+- [ ] Once the pipeline works, train the recommended MiniGPT-M configuration.
+- [ ] Save checkpoints so training can resume after interruption.
+
+## Phase 6: Fine-Tune the Model
+
+- [ ] Prepare instruction and response examples in the planned chat format.
+- [ ] Implement supervised fine-tuning (SFT).
+- [ ] Mask loss on prompt tokens so the model learns from assistant responses.
+- [ ] Compare fine-tuned results with the pretrained model.
+- [ ] Experiment with LoRA to reduce the number of trainable parameters.
+
+## Phase 7: Build Text Generation
+
+- [ ] Implement autoregressive generation.
+- [ ] Add temperature, top-k, top-p, and repetition-penalty sampling.
+- [ ] Support end-of-sequence stopping and maximum generation length.
+- [ ] Add KV caching to speed up token-by-token generation.
+- [ ] Measure generation latency, tokens per second, and memory use.
+
+## Phase 8: Evaluate and Compare
+
+- [ ] Calculate validation and test loss and perplexity.
+- [ ] Evaluate generated text for coherence, repetition, prompt relevance, and EOS behavior.
+- [ ] Record model and generation settings for each evaluation.
+- [ ] Benchmark training speed, inference speed, and GPU memory usage.
+- [ ] Compare experiments such as KV cache on/off, FP32/FP16, and full fine-tuning/LoRA.
+- [ ] Save results in JSON and CSV.
+
+## Phase 9: Try Modern Transformer Options
+
+After the baseline model works:
+
+- [ ] Add configurable alternatives such as RoPE, RMSNorm, SwiGLU, and PyTorch SDPA.
+- [ ] Change one major component per experiment.
+- [ ] Keep the data split, tokenizer, and training token budget consistent when comparing.
+- [ ] Record each configuration and its quality and speed results.
+
+## Phase 10: Track Experiments
+
+- [ ] Give every run a unique experiment ID.
+- [ ] Save model, training, and dataset configuration with each run.
+- [ ] Track training and validation loss, learning rate, throughput, and memory.
+- [ ] Save checkpoints and sample generations.
+- [ ] Make it possible to compare runs.
+
+## Phase 11: Create the API
+
+- [ ] Build a FastAPI server that loads the model at startup.
+- [ ] Add endpoints for health, model information, generation, chat, and tokenization.
+- [ ] Validate inputs and enforce context and generation limits.
+- [ ] Support streaming generation.
+- [ ] Return structured errors and generation metrics.
+
+## Phase 12: Create the Playground
+
+Build the frontend after training and inference work:
+
+- [ ] Add a model playground for prompts and generation settings.
+- [ ] Add streaming output, stop, regenerate, and copy controls.
+- [ ] Add a tokenizer visualizer showing token IDs and boundaries.
+- [ ] Add training and benchmark dashboards.
+- [ ] Add a model information page with configuration, data, and limitations.
+
+## Phase 13: Package and Document
+
+- [ ] Document how to prepare data, train, fine-tune, evaluate, and run the API.
+- [ ] Include reproducible configurations and experiment results.
+- [ ] Add automated tests and code-quality checks.
+- [ ] Optionally package the project with Docker.
+- [ ] Publish the code and any shareable model artifacts.
+
+## Suggested Starting Order
+
+For a manageable first milestone, focus on the early pipeline:
+
+1. Set up the project and configuration.
+2. Prepare a small TinyStories dataset sample.
+3. Train and save the tokenizer.
+4. Implement the debug model.
+5. Run one short pretraining session.
+6. Generate a sample and calculate validation loss.
+
+Then expand to MiniGPT-M, fine-tuning, evaluation, and deployment.
+
+
+

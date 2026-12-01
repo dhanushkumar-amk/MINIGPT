@@ -1,0 +1,50 @@
+﻿# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Test and coverage output
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Type checker and linter caches
+.mypy_cache/
+.pyre/
+.ruff_cache/
+
+# Packaging and build output
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Local environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Experiment outputs and model artifacts
+experiments/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Downloaded and generated datasets
+# Keep data scripts and empty directory placeholders tracked if needed.
+data/raw/
+data/processed/
+data/tokenized/
