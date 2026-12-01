@@ -1,7 +1,7 @@
 """MiniGPT model configuration and architecture components."""
 
 from model.config import GPTConfig
-from model.attention import CausalSelfAttention
+from model.attention import CausalSelfAttention, MultiHeadCausalSelfAttention
 from model.embeddings import LearnedPositionalEmbedding, TokenEmbedding
 
 __all__ = [
@@ -9,4 +9,5 @@ __all__ = [
     "TokenEmbedding",
     "LearnedPositionalEmbedding",
     "CausalSelfAttention",
+    "MultiHeadCausalSelfAttention",
 ]
