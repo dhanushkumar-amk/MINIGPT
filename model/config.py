@@ -75,7 +75,7 @@ class GPTConfig:
 
         attention_per_layer = 4 * d * d
         feedforward_per_layer = 2 * d * intermediate
-        normalization_per_layer = 4 * d
+        normalization_per_layer = (4 if self.bias else 2) * d
         if self.bias:
             attention_per_layer += 4 * d
             feedforward_per_layer += intermediate + d
@@ -92,7 +92,7 @@ class GPTConfig:
             "attention": layers * attention_per_layer,
             "feedforward": layers * feedforward_per_layer,
             "block_normalization": layers * normalization_per_layer,
-            "final_normalization": 2 * d,
+            "final_normalization": (2 if self.bias else 1) * d,
             "output_head": output_head,
         }
         breakdown["total"] = sum(breakdown.values())
