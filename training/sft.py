@@ -18,6 +18,7 @@ from data.sft_dataset import InstructionSFTDataset, collate_sft_batch
 from model import GPTConfig, GPTModel
 from tokenizer.bpe import BytePairTokenizer
 from training.checkpoint import save_checkpoint
+from training.lora import apply_lora, parameter_counts, save_lora_adapter
 from training.optimization import create_adamw, create_warmup_cosine_scheduler
 from training.trainer import MetricsLogger, Trainer, metrics_as_dicts
 
@@ -57,6 +58,9 @@ def main() -> None:
     parser.add_argument("--sft-config", default="configs/sft.yaml")
     parser.add_argument("--output-dir", default="experiments/sft_run")
     parser.add_argument("--max-steps", type=int, default=None)
+    parser.add_argument("--lora-rank", type=int, default=None, help="Enable LoRA with this rank")
+    parser.add_argument("--lora-alpha", type=float, default=16.0)
+    parser.add_argument("--lora-dropout", type=float, default=0.0)
     args = parser.parse_args()
 
     with Path(args.sft_config).open("r", encoding="utf-8-sig") as stream:
@@ -96,6 +100,13 @@ def main() -> None:
 
     model = GPTModel(config)
     model.load_state_dict(pretrained["model_state_dict"])
+    if args.lora_rank is not None:
+        apply_lora(
+            model,
+            rank=args.lora_rank,
+            alpha=args.lora_alpha,
+            dropout=args.lora_dropout,
+        )
     train_data = InstructionSFTDataset(
         train_records,
         tokenizer,
@@ -129,6 +140,7 @@ def main() -> None:
     if device == "auto":
         device = "cuda" if torch.cuda.is_available() else "cpu"
     model.to(device)
+    counts = parameter_counts(model)
     optimizer = create_adamw(
         model,
         learning_rate=float(sft_config.get("learning_rate", 3e-5)),
@@ -166,21 +178,31 @@ def main() -> None:
         max_steps_per_epoch=args.max_steps,
         logger=logger,
     )
-    checkpoint_path = output_dir / f"{config.name}_sft_checkpoint.pt"
-    save_checkpoint(
-        checkpoint_path,
-        model=model,
-        optimizer=optimizer,
-        scheduler=scheduler,
-        scaler=trainer.scaler,
-        epoch=epochs,
-        global_step=trainer.global_step,
-        micro_batches=0,
-        in_epoch=False,
-        model_config=config.to_dict(),
-        metrics=metrics_as_dicts(history),
-        extra={"stage": "sft", "pretrained_checkpoint": args.pretrained_checkpoint},
-    )
+    if args.lora_rank is not None:
+        checkpoint_path = output_dir / f"{config.name}_lora_adapter.pt"
+        save_lora_adapter(
+            checkpoint_path,
+            model,
+            base_checkpoint=args.pretrained_checkpoint,
+            rank=args.lora_rank,
+            alpha=args.lora_alpha,
+        )
+    else:
+        checkpoint_path = output_dir / f"{config.name}_sft_checkpoint.pt"
+        save_checkpoint(
+            checkpoint_path,
+            model=model,
+            optimizer=optimizer,
+            scheduler=scheduler,
+            scaler=trainer.scaler,
+            epoch=epochs,
+            global_step=trainer.global_step,
+            micro_batches=0,
+            in_epoch=False,
+            model_config=config.to_dict(),
+            metrics=metrics_as_dicts(history),
+            extra={"stage": "sft", "pretrained_checkpoint": args.pretrained_checkpoint},
+        )
     run_info = {
         "stage": "sft",
         "model": config.name,
@@ -188,6 +210,10 @@ def main() -> None:
         "training_examples": len(train_records),
         "validation_examples": len(validation_records),
         "prompt_loss_masking": True,
+        "fine_tuning_method": "lora" if args.lora_rank is not None else "full_sft",
+        "lora_rank": args.lora_rank,
+        "lora_alpha": args.lora_alpha if args.lora_rank is not None else None,
+        "parameter_counts": counts,
         "pretrained_checkpoint": args.pretrained_checkpoint,
         "metrics": metrics_as_dicts(history),
         "checkpoint": str(checkpoint_path),

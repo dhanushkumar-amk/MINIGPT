@@ -232,6 +232,16 @@ Compare the pretrained and SFT checkpoints on the same held-out prompt with gree
 
 The recorded comparison is in [`evaluation/results/sft_comparison.json`](evaluation/results/sft_comparison.json). On its single held-out example, both checkpoints generated whitespace rather than a useful answer. This comparison documents the current result; it does not show an SFT quality improvement. The model needs substantially more pretraining and a larger instruction dataset before quality conclusions are meaningful.
 
+#### LoRA parameter-efficient fine-tuning
+
+The SFT runner supports optional LoRA adapters on each decoder block's fused QKV and output attention projections. The pretrained weights are frozen; only the low-rank adapter matrices are optimized. Use the defaults in [`configs/lora.yaml`](configs/lora.yaml):
+
+```powershell
+.\.venv\Scripts\python.exe -m training.sft data/instructions_prepared.jsonl tokenizer/tokenizer.json experiments/medium_run/minigpt-medium_checkpoint.pt --model-config configs/medium.yaml --sft-config configs/sft.yaml --output-dir experiments/lora_run --lora-rank 8 --lora-alpha 16
+```
+
+The run writes an adapter-only checkpoint that references the base pretrained checkpoint, plus metrics and `run.json` with trainable and total parameter counts. On MiniGPT-M, rank 8 adapters add 110,592 trainable parameters out of 13,891,584 total (about 0.80% trainable). This is a parameter-count demonstration on the same tiny instruction dataset; it does not establish a quality improvement over full SFT.
+
 ### Run a debug pretraining session
 
 Run a small reproducible end-to-end session before attempting longer training:

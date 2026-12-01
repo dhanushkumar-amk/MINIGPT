@@ -60,7 +60,7 @@ Build and check the model one component at a time:
 - [x] Implement supervised fine-tuning (SFT).
 - [x] Mask loss on prompt tokens so the model learns from assistant responses.
 - [x] Compare fine-tuned results with the pretrained model.
-- [ ] Experiment with LoRA to reduce the number of trainable parameters.
+- [x] Experiment with LoRA to reduce the number of trainable parameters.
 
 ## Phase 7: Build Text Generation
 
