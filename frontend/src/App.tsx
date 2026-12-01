@@ -22,6 +22,7 @@ function App() {
   const [dashboard, setDashboard] = useState<Dashboard>(null)
   const [health, setHealth] = useState<'loading' | 'ready' | 'offline'>('loading')
   const [refresh, setRefresh] = useState(0)
+  const healthRef = useRef<'loading' | 'ready' | 'offline'>('loading')
   const loadData = useCallback(async () => {
     try {
       const [healthResponse, modelResponse, dashboardResponse] = await Promise.all([
@@ -32,7 +33,24 @@ function App() {
       if (dashboardResponse.ok) setDashboard(await dashboardResponse.json())
     } catch { setHealth('offline') }
   }, [])
-  useEffect(() => { void loadData() }, [loadData, refresh])
+  useEffect(() => { healthRef.current = health }, [health])
+  useEffect(() => {
+    void loadData()
+    const timer = window.setInterval(async () => {
+      try {
+        const response = await fetch('/api/health')
+        const status = response.ok && (await response.json()).model_loaded ? 'ready' : 'offline'
+        const wasOffline = healthRef.current !== 'ready'
+        healthRef.current = status
+        setHealth(status)
+        if (status === 'ready' && wasOffline) void loadData()
+      } catch {
+        healthRef.current = 'offline'
+        setHealth('offline')
+      }
+    }, 4000)
+    return () => window.clearInterval(timer)
+  }, [loadData, refresh])
 
   const activePage = page
   return <div className="app-shell min-h-screen bg-[#090e17] text-ink">
