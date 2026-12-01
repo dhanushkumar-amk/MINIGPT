@@ -1,6 +1,6 @@
 """MiniGPT model configuration and architecture components."""
 
 from model.config import GPTConfig
-from model.embeddings import TokenEmbedding
+from model.embeddings import LearnedPositionalEmbedding, TokenEmbedding
 
-__all__ = ["GPTConfig", "TokenEmbedding"]
+__all__ = ["GPTConfig", "TokenEmbedding", "LearnedPositionalEmbedding"]
