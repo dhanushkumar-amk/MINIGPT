@@ -187,11 +187,15 @@ trainer = Trainer(
     optimizer,
     scheduler=scheduler,
     max_grad_norm=1.0,
+    gradient_accumulation_steps=8,
+    precision="auto",
     device="auto",
 )
 history = trainer.fit(train_loader, validation_loader, epochs=1)
 print(metrics_as_dicts(history))
 ```
+
+Gradient accumulation combines eight micro-batches into one optimizer update and also handles a final incomplete group. `precision="auto"` selects CUDA BF16 when supported, otherwise CUDA FP16 with gradient scaling; it uses FP32 on CPU. You can request `"fp16"`, `"bf16"`, or `"fp32"` explicitly where supported.
 ## Data sources and licenses
 
 Dataset licenses apply to the data, not automatically to the MiniGPT code. Review the license and usage terms for each specific dataset configuration before downloading, using, or redistributing it. Keep the source, revision/configuration, license, and any required attribution with the recorded dataset metadata. See [`DATA_SOURCES.md`](DATA_SOURCES.md) for the current data-source register.
