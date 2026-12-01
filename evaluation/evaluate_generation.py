@@ -46,7 +46,7 @@ def _load_model(path: str | Path, config: GPTConfig, device: torch.device) -> GP
     except TypeError:
         checkpoint = torch.load(path, map_location="cpu")
     saved_config = checkpoint.get("model_config")
-    if saved_config is not None and saved_config != config.to_dict():
+    if saved_config is not None and not config.matches_saved_dict(saved_config):
         raise ValueError(f"model config does not match checkpoint {path}")
     model = GPTModel(config)
     model.load_state_dict(checkpoint["model_state_dict"])

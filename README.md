@@ -17,7 +17,9 @@ This repository is in active development. The data loader supports local text, J
 | [`configs/medium.yaml`](configs/medium.yaml) | 6 | 384 | 6 | 256 | 13.9M |
 | [`configs/large.yaml`](configs/large.yaml) | 8 | 512 | 8 | 512 | 29.7M |
 
-All configurations currently use an 8,192-token vocabulary, four-times-width feed-forward layers, learned positional embeddings, GELU, LayerNorm, and tied input/output embeddings.
+The debug, small, medium, and large baseline configurations use an 8,192-token vocabulary, four-times-width feed-forward layers, learned positional embeddings, GELU, LayerNorm, and tied input/output embeddings.
+
+The model YAMLs expose four swappable architecture choices: `positional_encoding` (`learned` or `rope`), `normalization` (`layernorm` or `rmsnorm`), `feedforward_type` (`mlp` or `swiglu`), and `attention_backend` (`manual` or `sdpa`). Defaults preserve the original architecture and checkpoint weights. [`configs/experimental.yaml`](configs/experimental.yaml) is a small debug-sized example that enables RoPE, RMSNorm, SwiGLU, and PyTorch scaled dot-product attention together. For useful comparisons, change one option at a time and train a checkpoint using that config; configurations that change parameter shapes cannot load checkpoints from a different architecture.
 
 ## Requirements
 

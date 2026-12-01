@@ -31,12 +31,23 @@ class FeedForward(nn.Module):
                 "supported activations are gelu, relu, and silu"
             )
 
-        self.network = nn.Sequential(
-            nn.Linear(config.hidden_size, config.intermediate_size, bias=config.bias),
-            activation_layer,
-            nn.Linear(config.intermediate_size, config.hidden_size, bias=config.bias),
-            nn.Dropout(config.dropout),
-        )
+        self.network: nn.Sequential | None = None
+        self.gate: nn.Linear | None = None
+        self.value: nn.Linear | None = None
+        self.output: nn.Linear | None = None
+        self.dropout: nn.Dropout | None = None
+        if config.feedforward_type.lower() == "mlp":
+            self.network = nn.Sequential(
+                nn.Linear(config.hidden_size, config.intermediate_size, bias=config.bias),
+                activation_layer,
+                nn.Linear(config.intermediate_size, config.hidden_size, bias=config.bias),
+                nn.Dropout(config.dropout),
+            )
+        else:
+            self.gate = nn.Linear(config.hidden_size, config.intermediate_size, bias=config.bias)
+            self.value = nn.Linear(config.hidden_size, config.intermediate_size, bias=config.bias)
+            self.output = nn.Linear(config.intermediate_size, config.hidden_size, bias=config.bias)
+            self.dropout = nn.Dropout(config.dropout)
 
     def forward(self, hidden_states: Tensor) -> Tensor:
         """Transform hidden states position-wise without mixing positions."""
@@ -45,4 +56,9 @@ class FeedForward(nn.Module):
                 "hidden_states must have shape "
                 "(batch_size, sequence_length, hidden_size)"
             )
-        return self.network(hidden_states)
+        if self.network is not None:
+            return self.network(hidden_states)
+        assert self.gate is not None and self.value is not None
+        assert self.output is not None and self.dropout is not None
+        gated = torch.nn.functional.silu(self.gate(hidden_states)) * self.value(hidden_states)
+        return self.dropout(self.output(gated))

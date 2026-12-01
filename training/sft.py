@@ -95,7 +95,7 @@ def main() -> None:
     except TypeError:
         pretrained = torch.load(args.pretrained_checkpoint, map_location="cpu")
     saved_config = pretrained.get("model_config")
-    if saved_config is not None and saved_config != config.to_dict():
+    if saved_config is not None and not config.matches_saved_dict(saved_config):
         raise ValueError("pretrained checkpoint model configuration does not match")
 
     model = GPTModel(config)

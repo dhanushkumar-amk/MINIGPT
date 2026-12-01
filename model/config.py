@@ -26,6 +26,8 @@ class GPTConfig:
     activation: str = "gelu"
     normalization: str = "layernorm"
     positional_encoding: str = "learned"
+    feedforward_type: str = "mlp"
+    attention_backend: str = "manual"
 
     def __post_init__(self) -> None:
         for field_name in (
@@ -42,6 +44,16 @@ class GPTConfig:
             raise ValueError("hidden_size must be divisible by num_heads")
         if not 0.0 <= self.dropout < 1.0:
             raise ValueError("dropout must be in the range [0, 1)")
+        if self.positional_encoding.lower() not in {"learned", "rope"}:
+            raise ValueError("positional_encoding must be 'learned' or 'rope'")
+        if self.positional_encoding.lower() == "rope" and (self.hidden_size // self.num_heads) % 2:
+            raise ValueError("RoPE requires an even attention head size")
+        if self.normalization.lower() not in {"layernorm", "rmsnorm"}:
+            raise ValueError("normalization must be 'layernorm' or 'rmsnorm'")
+        if self.feedforward_type.lower() not in {"mlp", "swiglu"}:
+            raise ValueError("feedforward_type must be 'mlp' or 'swiglu'")
+        if self.attention_backend.lower() not in {"manual", "sdpa"}:
+            raise ValueError("attention_backend must be 'manual' or 'sdpa'")
 
     @classmethod
     def from_dict(cls, values: dict[str, Any]) -> "GPTConfig":
@@ -74,11 +86,19 @@ class GPTConfig:
         layers = self.num_layers
 
         attention_per_layer = 4 * d * d
-        feedforward_per_layer = 2 * d * intermediate
-        normalization_per_layer = (4 if self.bias else 2) * d
+        if self.feedforward_type.lower() == "swiglu":
+            feedforward_per_layer = 3 * d * intermediate
+            if self.bias:
+                feedforward_per_layer += 2 * intermediate + d
+        else:
+            feedforward_per_layer = 2 * d * intermediate
+            if self.bias:
+                feedforward_per_layer += intermediate + d
+        normalization_per_layer = (
+            2 * d if self.normalization.lower() == "rmsnorm" else (4 if self.bias else 2) * d
+        )
         if self.bias:
             attention_per_layer += 4 * d
-            feedforward_per_layer += intermediate + d
 
         output_head = 0 if self.tie_embeddings else self.vocab_size * d
         if not self.tie_embeddings and self.bias:
@@ -87,12 +107,14 @@ class GPTConfig:
         breakdown = {
             "token_embeddings": self.vocab_size * d,
             "position_embeddings": (
-                self.context_length * d if self.positional_encoding == "learned" else 0
+                self.context_length * d if self.positional_encoding.lower() == "learned" else 0
             ),
             "attention": layers * attention_per_layer,
             "feedforward": layers * feedforward_per_layer,
             "block_normalization": layers * normalization_per_layer,
-            "final_normalization": (2 if self.bias else 1) * d,
+            "final_normalization": (
+                d if self.normalization.lower() == "rmsnorm" else (2 if self.bias else 1) * d
+            ),
             "output_head": output_head,
         }
         breakdown["total"] = sum(breakdown.values())
@@ -106,3 +128,10 @@ class GPTConfig:
     def to_dict(self) -> dict[str, Any]:
         """Return a plain dictionary representation."""
         return asdict(self)
+
+    def matches_saved_dict(self, values: dict[str, Any]) -> bool:
+        """Compare configs while defaulting fields absent in older checkpoints."""
+        try:
+            return GPTConfig.from_dict(values).to_dict() == self.to_dict()
+        except (TypeError, ValueError):
+            return False

@@ -12,3 +12,5 @@
   activation: gelu
   normalization: layernorm
   positional_encoding: learned
+  feedforward_type: mlp
+  attention_backend: manual

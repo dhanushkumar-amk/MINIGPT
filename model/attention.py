@@ -6,6 +6,7 @@ import math
 
 import torch
 from torch import Tensor, nn
+from torch.nn import functional as F
 
 from model.config import GPTConfig
 
@@ -86,6 +87,8 @@ class MultiHeadCausalSelfAttention(nn.Module):
         self.num_heads = config.num_heads
         self.head_size = config.hidden_size // config.num_heads
         self.context_length = config.context_length
+        self.positional_encoding = config.positional_encoding.lower()
+        self.attention_backend = config.attention_backend.lower()
 
         self.qkv = nn.Linear(
             self.hidden_size,
@@ -154,20 +157,32 @@ class MultiHeadCausalSelfAttention(nn.Module):
             if past_key.shape[-1] != self.head_size or past_value.shape != past_key.shape:
                 raise ValueError("cached key/value dimensions do not match attention")
             past_length = past_key.shape[2]
+        if self.positional_encoding == "rope":
+            query, key = self._apply_rope(query, key, start_position=past_length)
+        if past_key_value is not None:
+            past_key, past_value = past_key_value
             key = torch.cat((past_key, key), dim=2)
             value = torch.cat((past_value, value), dim=2)
         if past_length + sequence_length > self.context_length:
             raise ValueError("cached sequence exceeds configured context length")
 
-        scores = query @ key.transpose(-2, -1) / math.sqrt(self.head_size)
         query_positions = torch.arange(past_length, past_length + sequence_length, device=hidden_states.device)
         key_positions = torch.arange(past_length + sequence_length, device=hidden_states.device)
         mask = key_positions.unsqueeze(0) <= query_positions.unsqueeze(1)
-        scores = scores.masked_fill(~mask, torch.finfo(scores.dtype).min)
-        weights = torch.softmax(scores, dim=-1)
-        weights = self.attention_dropout(weights)
-
-        attended = weights @ value
+        if self.attention_backend == "sdpa":
+            attended = F.scaled_dot_product_attention(
+                query,
+                key,
+                value,
+                attn_mask=mask,
+                dropout_p=self.attention_dropout.p if self.training else 0.0,
+            )
+        else:
+            scores = query @ key.transpose(-2, -1) / math.sqrt(self.head_size)
+            scores = scores.masked_fill(~mask, torch.finfo(scores.dtype).min)
+            weights = torch.softmax(scores, dim=-1)
+            weights = self.attention_dropout(weights)
+            attended = weights @ value
         attended = attended.transpose(1, 2).contiguous().view(
             batch_size,
             sequence_length,
@@ -177,3 +192,34 @@ class MultiHeadCausalSelfAttention(nn.Module):
         if use_cache:
             return output, (key, value)
         return output
+
+    def _apply_rope(
+        self,
+        query: Tensor,
+        key: Tensor,
+        *,
+        start_position: int,
+    ) -> tuple[Tensor, Tensor]:
+        """Rotate query/key feature pairs using absolute sequence positions."""
+        positions = torch.arange(
+            start_position,
+            start_position + query.shape[2],
+            device=query.device,
+            dtype=torch.float32,
+        )
+        frequencies = torch.arange(
+            0, self.head_size, 2, device=query.device, dtype=torch.float32
+        ) / self.head_size
+        inverse_frequencies = 1.0 / (10000.0**frequencies)
+        angles = positions[:, None] * inverse_frequencies[None, :]
+        cosine = angles.cos().to(dtype=query.dtype)[None, None, :, :]
+        sine = angles.sin().to(dtype=query.dtype)[None, None, :, :]
+
+        def rotate(tensor: Tensor) -> Tensor:
+            even = tensor[..., 0::2]
+            odd = tensor[..., 1::2]
+            return torch.stack(
+                (even * cosine - odd * sine, even * sine + odd * cosine), dim=-1
+            ).flatten(-2)
+
+        return rotate(query), rotate(key)

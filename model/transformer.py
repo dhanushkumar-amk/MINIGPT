@@ -10,7 +10,7 @@ from model.attention import MultiHeadCausalSelfAttention
 from model.config import GPTConfig
 from model.embeddings import LearnedPositionalEmbedding, TokenEmbedding
 from model.feedforward import FeedForward
-from model.normalization import LayerNorm, PreNormResidual
+from model.normalization import PreNormResidual, build_normalization
 
 
 class DecoderBlock(nn.Module):
@@ -62,17 +62,18 @@ class GPTModel(nn.Module):
 
     def __init__(self, config: GPTConfig) -> None:
         super().__init__()
-        if config.positional_encoding.lower() != "learned":
-            raise ValueError("GPTModel currently supports learned positional embeddings only")
-
         self.config = config
         self.token_embedding = TokenEmbedding(config)
-        self.position_embedding = LearnedPositionalEmbedding(config)
+        self.position_embedding = (
+            LearnedPositionalEmbedding(config)
+            if config.positional_encoding.lower() == "learned"
+            else None
+        )
         self.embedding_dropout = nn.Dropout(config.dropout)
         self.blocks = nn.ModuleList(
             DecoderBlock(config) for _ in range(config.num_layers)
         )
-        self.final_norm = LayerNorm(config)
+        self.final_norm = build_normalization(config)
 
         if config.tie_embeddings:
             self.output_head: nn.Linear | None = None
@@ -102,9 +103,10 @@ class GPTModel(nn.Module):
         if past_key_values is not None:
             start_position = past_key_values[0][0].shape[2]
         hidden_states = self.token_embedding(token_ids)
-        hidden_states = hidden_states + self.position_embedding(
-            token_ids, start_position=start_position
-        )
+        if self.position_embedding is not None:
+            hidden_states = hidden_states + self.position_embedding(
+                token_ids, start_position=start_position
+            )
         hidden_states = self.embedding_dropout(hidden_states)
         presents: list[tuple[Tensor, Tensor]] = []
         for index, block in enumerate(self.blocks):

@@ -4,7 +4,7 @@ from model.config import GPTConfig
 from model.attention import CausalSelfAttention, MultiHeadCausalSelfAttention
 from model.embeddings import LearnedPositionalEmbedding, TokenEmbedding
 from model.feedforward import FeedForward
-from model.normalization import LayerNorm, PreNormResidual
+from model.normalization import LayerNorm, PreNormResidual, RMSNorm
 from model.transformer import DecoderBlock, GPTModel
 
 __all__ = [
@@ -15,6 +15,7 @@ __all__ = [
     "MultiHeadCausalSelfAttention",
     "FeedForward",
     "LayerNorm",
+    "RMSNorm",
     "PreNormResidual",
     "DecoderBlock",
     "GPTModel",

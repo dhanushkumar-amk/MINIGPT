@@ -151,7 +151,7 @@ def main() -> None:
             map_location=trainer.device,
         )
         saved_config = resume_metadata.get("model_config")
-        if saved_config is not None and saved_config != config.to_dict():
+        if saved_config is not None and not config.matches_saved_dict(saved_config):
             raise ValueError("checkpoint model configuration does not match the selected config")
         trainer.global_step = resume_metadata["global_step"]
         if resume_metadata["in_epoch"]:
