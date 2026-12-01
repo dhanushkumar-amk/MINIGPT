@@ -14,6 +14,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
+from fastapi.middleware.cors import CORSMiddleware
 
 from inference.generation import generate_tokens
 from model import GPTConfig, GPTModel
@@ -124,6 +125,13 @@ def create_app(
         del app.state.model
 
     app = FastAPI(title="MiniGPT API", version="1.0.0", lifespan=lifespan)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+        allow_credentials=True,
+        allow_methods=["GET", "POST"],
+        allow_headers=["*"],
+    )
 
     @app.exception_handler(ValueError)
     async def value_error_handler(request: Request, exc: ValueError) -> Any:
@@ -209,6 +217,32 @@ def create_app(
             "checkpoint": request.app.state.checkpoint,
             "checkpoint_metadata": request.app.state.model_info,
         }
+
+    @app.get("/dashboard/data")
+    async def dashboard_data() -> dict[str, Any]:
+        """Read the project's saved evaluation reports for the frontend dashboards."""
+        root = Path("evaluation/results")
+        files = {
+            "runs": "run_comparison.json",
+            "language_model": "lm_metrics.json",
+            "benchmarks": "performance_benchmark.json",
+            "generation": "generation_benchmark.json",
+            "quality": "generation_quality.json",
+            "tokenizer": "tokenizer_efficiency.json",
+            "architecture": "architecture_component_comparison.json",
+        }
+        payload: dict[str, Any] = {}
+        for key, filename in files.items():
+            path = root / filename
+            try:
+                payload[key] = json.loads(path.read_text(encoding="utf-8"))
+            except FileNotFoundError:
+                payload[key] = None
+            except json.JSONDecodeError as exc:
+                raise HTTPException(status_code=500, detail={
+                    "code": "invalid_report_json", "message": f"Could not parse {filename}: {exc.msg}"
+                }) from exc
+        return payload
 
     @app.post("/tokenize")
     async def tokenize(body: TokenizeRequest, request: Request) -> dict[str, Any]:

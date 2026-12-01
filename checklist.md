@@ -108,11 +108,11 @@ After the baseline model works:
 
 Build the frontend after training and inference work:
 
-- [ ] Add a model playground for prompts and generation settings.
-- [ ] Add streaming output, stop, regenerate, and copy controls.
-- [ ] Add a tokenizer visualizer showing token IDs and boundaries.
-- [ ] Add training and benchmark dashboards.
-- [ ] Add a model information page with configuration, data, and limitations.
+- [x] Add a model playground for prompts and generation settings.
+- [x] Add streaming output, stop, regenerate, and copy controls.
+- [x] Add a tokenizer visualizer showing token IDs and boundaries.
+- [x] Add training and benchmark dashboards.
+- [x] Add a model information page with configuration, data, and limitations.
 
 ## Phase 13: Package and Document
 

@@ -6,7 +6,7 @@ The initial target is a model of about 14 million parameters. The project plan t
 
 ## Project status
 
-This repository is in active development. The data loader supports local text, JSON, and JSONL files, plus the downloaded TinyStories dataset; it normalizes text and removes blank and duplicate documents by default. Model, training, inference, evaluation, API, and frontend modules are still planned. See [`plan.md`](plan.md) for the full product requirements and [`checklist.md`](checklist.md) for tracked milestones.
+This repository is in active development. The data loader supports local text, JSON, and JSONL files, plus the downloaded TinyStories dataset; it normalizes text and removes blank and duplicate documents by default. Model training, evaluation, a FastAPI inference service, and a React playground are implemented. See [`plan.md`](plan.md) for the full product requirements and [`checklist.md`](checklist.md) for tracked milestones.
 
 ## Model configurations
 
@@ -79,6 +79,18 @@ python -m uvicorn api.server:app --host 127.0.0.1 --port 8000
 ```
 
 The model and tokenizer load once during startup. Available endpoints are `GET /health`, `GET /model`, `POST /generate`, `POST /chat`, `POST /tokenize`, and `POST /generate/stream` (Server-Sent Events). Requests are bounded by the configured model context and generation limits; generation responses include prompt/generated token counts, elapsed time, throughput, and finish reason. Set `MINIGPT_CHECKPOINT`, `MINIGPT_TOKENIZER`, and optionally `MINIGPT_MODEL_CONFIG` to serve another compatible checkpoint. Full SFT checkpoints can be served; LoRA adapter-only files need to be merged into a full model checkpoint first.
+
+## Run the React playground
+
+Start the FastAPI service first using the steps above. In another PowerShell terminal:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open the Vite address shown in the terminal (normally `http://127.0.0.1:5173`). The frontend uses React, TypeScript, Tailwind CSS, shadcn/ui-compatible configuration and components, Lucide icons, and Recharts. The Vite development server proxies `/api` requests to FastAPI on port 8000. The workspace contains a streaming model playground, a token ID visualizer, training and benchmark reports, and a model information page. Build static production assets with `npm run build` from `frontend/`.
 
 
 ## Loading local documents
