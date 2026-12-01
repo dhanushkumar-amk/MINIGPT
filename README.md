@@ -46,8 +46,8 @@ If PowerShell blocks activation, run the environment's Python directly instead:
 To check the interpreter and PyTorch device support:
 
 ```powershell
-python --version
-python -c "import torch; print(torch.__version__); print('CUDA available:', torch.cuda.is_available())"
+.\.venv\Scripts\python.exe --version
+.\.venv\Scripts\python.exe -c "import torch; print(torch.__version__); print('CUDA available:', torch.cuda.is_available())"
 ```
 
 The current development environment was installed with Python 3.11.9 and PyTorch 2.15.0 CPU-only. For GPU training, install a PyTorch build compatible with your installed NVIDIA driver and CUDA support, following the official PyTorch installation selector.
@@ -97,6 +97,26 @@ python -m data.split_dataset data/raw/tinystories data/processed/tinystories --h
 ```
 
 The command saves a Hugging Face dataset with `train`, `validation`, and `test` splits under `data/processed/tinystories/dataset/`, plus `statistics.json`. It removes empty and duplicate text and excludes training documents that also occur in the source validation split. For local `.txt`, `.json`, or `.jsonl` inputs, omit `--huggingface-dataset`; add `--recursive` to scan subfolders. Change `--seed` to reproduce a different shuffle.
+
+### Train the educational BPE tokenizer
+
+The tokenizer uses UTF-8 bytes as its base vocabulary, so it can represent any Unicode text. It learns frequent adjacent-byte merges and treats configured special tokens atomically. Train it using only the prepared training split:
+
+```powershell
+.\.venv\Scripts\python.exe -m tokenizer.train data/processed/tinystories/dataset tokenizer/tokenizer.json --vocab-size 8192 --min-frequency 2 --max-documents 50000 --seed 42
+```
+
+The seeded command selects up to 50,000 documents from the training split for this educational implementation. The full prepared dataset remains available for model training. Load and use the saved tokenizer with:
+
+```python
+from tokenizer import BytePairTokenizer
+
+tokenizer = BytePairTokenizer.load("tokenizer/tokenizer.json")
+token_ids = tokenizer.encode("Hello, MiniGPT!", add_bos=True, add_eos=True)
+text = tokenizer.decode(token_ids)
+```
+
+The tokenizer implementation and defaults are in [`tokenizer/bpe.py`](tokenizer/bpe.py) and [`configs/tokenizer.yaml`](configs/tokenizer.yaml).
 ## Data sources and licenses
 
 Dataset licenses apply to the data, not automatically to the MiniGPT code. Review the license and usage terms for each specific dataset configuration before downloading, using, or redistributing it. Keep the source, revision/configuration, license, and any required attribution with the recorded dataset metadata. See [`DATA_SOURCES.md`](DATA_SOURCES.md) for the current data-source register.
@@ -104,6 +124,7 @@ Dataset licenses apply to the data, not automatically to the MiniGPT code. Revie
 ## License
 
 The MiniGPT project plan specifies MIT for original project code. A `LICENSE` file should be added before distributing the repository. Dataset and third-party component terms remain separate and must be followed independently.
+
 
 
 

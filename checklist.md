@@ -18,15 +18,15 @@ Based on `plan.md`, this checklist breaks the project into phases. Check off eac
 - [x] Remove empty documents and duplicates.
 - [x] Split the data into training, validation, and test sets.
 - [x] Make the split reproducible with a fixed random seed.
-- [ ] Save the processed data and dataset statistics.
+- [x] Save the processed data and dataset statistics.
 
 ## Phase 3: Build the Tokenizer
 
-- [ ] Implement a basic Byte Pair Encoding tokenizer.
-- [ ] Train it on the prepared text.
-- [ ] Add special tokens such as `<bos>`, `<eos>`, `<pad>`, `<user>`, and `<assistant>`.
-- [ ] Implement text encoding and decoding.
-- [ ] Save and reload the tokenizer configuration and vocabulary.
+- [x] Implement a basic Byte Pair Encoding tokenizer.
+- [x] Train it on the prepared text.
+- [x] Add special tokens such as `<bos>`, `<eos>`, `<pad>`, `<user>`, and `<assistant>`.
+- [x] Implement text encoding and decoding.
+- [x] Save and reload the tokenizer configuration and vocabulary.
 - [ ] Measure how efficiently the tokenizer represents the dataset.
 
 ## Phase 4: Implement the Model
@@ -134,6 +134,8 @@ For a manageable first milestone, focus on the early pipeline:
 6. Generate a sample and calculate validation loss.
 
 Then expand to MiniGPT-M, fine-tuning, evaluation, and deployment.
+
+
 
 
 

@@ -1,0 +1,6 @@
+tokenizer:
+  type: byte_level_bpe
+  vocab_size: 8192
+  min_frequency: 2
+  max_training_documents: 50000
+  seed: 42
