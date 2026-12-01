@@ -7,7 +7,9 @@ from dataclasses import asdict, dataclass
 
 import torch
 from torch import Tensor, nn
+from torch.nn.utils import clip_grad_norm_
 from torch.optim import Optimizer
+from torch.optim.lr_scheduler import LRScheduler
 
 
 @dataclass(frozen=True)
@@ -32,12 +34,18 @@ class Trainer:
         optimizer: Optimizer,
         *,
         device: str | torch.device = "auto",
+        scheduler: LRScheduler | None = None,
+        max_grad_norm: float | None = 1.0,
     ) -> None:
+        if max_grad_norm is not None and max_grad_norm <= 0:
+            raise ValueError("max_grad_norm must be positive or None")
         if str(device) == "auto":
             device = "cuda" if torch.cuda.is_available() else "cpu"
         self.device = torch.device(device)
         self.model = model.to(self.device)
         self.optimizer = optimizer
+        self.scheduler = scheduler
+        self.max_grad_norm = max_grad_norm
         self.loss_function = nn.CrossEntropyLoss()
 
     def _batch_loss(self, input_ids: Tensor, target_ids: Tensor) -> Tensor:
@@ -80,7 +88,11 @@ class Trainer:
             if not torch.isfinite(loss):
                 raise FloatingPointError(f"non-finite training loss at step {steps + 1}")
             loss.backward()
+            if self.max_grad_norm is not None:
+                clip_grad_norm_(self.model.parameters(), self.max_grad_norm)
             self.optimizer.step()
+            if self.scheduler is not None:
+                self.scheduler.step()
 
             token_count = target_ids.numel()
             total_loss += loss.detach().item() * token_count

@@ -161,17 +161,34 @@ Token files are memory-mapped, so the full token stream is not loaded into RAM. 
 import torch
 from data.dataset import NextTokenDataset, create_dataloader
 from model import GPTConfig, GPTModel
-from training import Trainer, metrics_as_dicts
+from training import (
+    Trainer,
+    create_adamw,
+    create_warmup_cosine_scheduler,
+    metrics_as_dicts,
+)
 
 config = GPTConfig.from_yaml("configs/debug.yaml")
 model = GPTModel(config)
-optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4)
 train_data = NextTokenDataset("data/tokenized/train.bin", config.context_length)
 validation_data = NextTokenDataset("data/tokenized/validation.bin", config.context_length)
 train_loader = create_dataloader(train_data, batch_size=4, shuffle=True)
 validation_loader = create_dataloader(validation_data, batch_size=4, shuffle=False)
+optimizer = create_adamw(model, learning_rate=3e-4, weight_decay=0.1)
+scheduler = create_warmup_cosine_scheduler(
+    optimizer,
+    warmup_steps=100,
+    total_steps=1000,
+    min_learning_rate=3e-5,
+)
 
-trainer = Trainer(model, optimizer, device="auto")
+trainer = Trainer(
+    model,
+    optimizer,
+    scheduler=scheduler,
+    max_grad_norm=1.0,
+    device="auto",
+)
 history = trainer.fit(train_loader, validation_loader, epochs=1)
 print(metrics_as_dicts(history))
 ```

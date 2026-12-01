@@ -47,7 +47,7 @@ Build and check the model one component at a time:
 
 - [x] Create the dataset loader that forms input and next-token target sequences.
 - [x] Implement the training loop and validation-loss calculation.
-- [ ] Add the optimizer, learning-rate schedule, and gradient clipping.
+- [x] Add the optimizer, learning-rate schedule, and gradient clipping.
 - [ ] Add mixed-precision training and gradient accumulation.
 - [ ] Log losses, learning rate, throughput, and GPU memory usage.
 - [ ] Train the debug model first.
