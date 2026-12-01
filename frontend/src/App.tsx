@@ -105,7 +105,7 @@ function Playground({ model, online }: { model: Record<string, any> | null; onli
     try {
       const response = await fetch('/api/generate/stream', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
-        body: JSON.stringify({ prompt, max_new_tokens: maxTokens, temperature, top_p: topP, top_k: topK ? Number(topK) : null, repetition_penalty: repetition, seed }),
+        body: JSON.stringify({ prompt: `<bos>\n<user>\n${prompt.trim()}\n<assistant>\n`, max_new_tokens: maxTokens, temperature, top_p: topP, top_k: topK ? Number(topK) : null, repetition_penalty: repetition, seed }),
       })
       if (!response.ok || !response.body) throw new Error(await errorMessage(response))
       const reader = response.body.getReader(); const decoder = new TextDecoder(); let buffer = ''
