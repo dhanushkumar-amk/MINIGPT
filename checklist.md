@@ -36,7 +36,7 @@ Build and check the model one component at a time:
 - [x] Create the model configuration and parameter-count calculation.
 - [x] Implement token embeddings.
 - [x] Implement learned positional embeddings.
-- [ ] Implement causal self-attention.
+- [x] Implement causal self-attention.
 - [ ] Extend attention to multiple heads.
 - [ ] Implement the feed-forward network.
 - [ ] Add layer normalization and residual connections.
@@ -134,6 +134,7 @@ For a manageable first milestone, focus on the early pipeline:
 6. Generate a sample and calculate validation loss.
 
 Then expand to MiniGPT-M, fine-tuning, evaluation, and deployment.
+
 
 
 
