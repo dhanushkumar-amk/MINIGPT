@@ -79,9 +79,9 @@ Commands for these stages will be added as the corresponding modules are impleme
 Set the checkpoint, tokenizer, and model configuration paths, then launch Uvicorn from the repository root:
 
 ```powershell
-$env:MINIGPT_CHECKPOINT = "experiments/tracking_smoke_02/minigpt-debug_checkpoint.pt"
+$env:MINIGPT_CHECKPOINT = "experiments/tinystories_medium_gpu_continuation/minigpt-medium_checkpoint.pt"
 $env:MINIGPT_TOKENIZER = "tokenizer/tokenizer.json"
-$env:MINIGPT_MODEL_CONFIG = "configs/debug.yaml"
+$env:MINIGPT_MODEL_CONFIG = "configs/medium.yaml"
 python -m uvicorn api.server:app --host 127.0.0.1 --port 8000
 ```
 
