@@ -135,7 +135,7 @@ def main() -> None:
         logger=logger,
     )
 
-    checkpoint_path = output_dir / "debug_checkpoint.pt"
+    checkpoint_path = output_dir / f"{config.name}_checkpoint.pt"
     torch.save(
         {
             "model_state_dict": model.state_dict(),

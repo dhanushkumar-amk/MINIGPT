@@ -51,7 +51,7 @@ Build and check the model one component at a time:
 - [x] Add mixed-precision training and gradient accumulation.
 - [x] Log losses, learning rate, throughput, and GPU memory usage.
 - [x] Train the debug model first.
-- [ ] Once the pipeline works, train the recommended MiniGPT-M configuration.
+- [x] Once the pipeline works, train the recommended MiniGPT-M configuration.
 - [ ] Save checkpoints so training can resume after interruption.
 
 ## Phase 6: Fine-Tune the Model

@@ -213,6 +213,14 @@ Run a small reproducible end-to-end session before attempting longer training:
 ```
 
 This samples only from the prepared train and validation splits, uses the configured debug model, and writes token streams, a checkpoint, run metadata, and JSONL/CSV metrics under `experiments/debug_run/`. The recorded CPU run had train loss 93.48 and validation loss 95.88 after eight micro-batches; this short run checks that the pipeline executes, not that training has converged.
+
+Run a bounded MiniGPT-M session with the recommended medium configuration:
+
+```powershell
+.\.venv\Scripts\python.exe -m training.pretrain data/processed/tinystories/dataset tokenizer/tokenizer.json --model-config configs/medium.yaml --training-config configs/training.yaml --output-dir experiments/medium_run --train-documents 256 --validation-documents 32 --max-steps 40 --seed 42
+```
+
+The recorded CPU run trained the 13,891,584-parameter MiniGPT-M for 40 micro-batches (5 optimizer updates): train loss 181.42 and validation loss 67.96. Its checkpoint and metrics are under the ignored `experiments/medium_run/` directory. This is an initial short run, not a converged model; the environment has CPU-only PyTorch, so a full training run should use a suitable GPU and substantially more steps.
 ## Data sources and licenses
 
 Dataset licenses apply to the data, not automatically to the MiniGPT code. Review the license and usage terms for each specific dataset configuration before downloading, using, or redistributing it. Keep the source, revision/configuration, license, and any required attribution with the recorded dataset metadata. See [`DATA_SOURCES.md`](DATA_SOURCES.md) for the current data-source register.
