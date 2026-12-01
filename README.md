@@ -203,6 +203,16 @@ print(metrics_as_dicts(history))
 Gradient accumulation combines eight micro-batches into one optimizer update and also handles a final incomplete group. `precision="auto"` selects CUDA BF16 when supported, otherwise CUDA FP16 with gradient scaling; it uses FP32 on CPU. You can request `"fp16"`, `"bf16"`, or `"fp32"` explicitly where supported.
 
 The logger appends training/validation loss, learning rate, tokens per second, training/epoch duration, and peak CUDA memory to JSONL and CSV. Peak GPU memory is `null` when running on CPU.
+
+### Run a debug pretraining session
+
+Run a small reproducible end-to-end session before attempting longer training:
+
+```powershell
+.\.venv\Scripts\python.exe -m training.pretrain data/processed/tinystories/dataset tokenizer/tokenizer.json --model-config configs/debug.yaml --training-config configs/training.yaml --output-dir experiments/debug_run --train-documents 128 --validation-documents 16 --max-steps 8 --seed 42
+```
+
+This samples only from the prepared train and validation splits, uses the configured debug model, and writes token streams, a checkpoint, run metadata, and JSONL/CSV metrics under `experiments/debug_run/`. The recorded CPU run had train loss 93.48 and validation loss 95.88 after eight micro-batches; this short run checks that the pipeline executes, not that training has converged.
 ## Data sources and licenses
 
 Dataset licenses apply to the data, not automatically to the MiniGPT code. Review the license and usage terms for each specific dataset configuration before downloading, using, or redistributing it. Keep the source, revision/configuration, license, and any required attribution with the recorded dataset metadata. See [`DATA_SOURCES.md`](DATA_SOURCES.md) for the current data-source register.
