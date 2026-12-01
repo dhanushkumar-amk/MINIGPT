@@ -1,0 +1,13 @@
+sft:
+  seed: 42
+  device: auto
+  batch_size: 2
+  gradient_accumulation_steps: 1
+  epochs: 3
+  validation_fraction: 0.2
+  learning_rate: 0.00003
+  min_learning_rate: 0.000003
+  weight_decay: 0.01
+  warmup_steps: 2
+  max_grad_norm: 1.0
+  precision: auto

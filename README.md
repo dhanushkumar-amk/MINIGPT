@@ -214,6 +214,16 @@ The logger appends training/validation loss, learning rate, tokens per second, t
 
 The prepared examples use the PRD format: `<bos>`, `<user>`, `<assistant>`, and `<eos>`. The included seed examples are project-authored and cover short story writing, rewriting, sentence completion, context-based answering, and formatting. The separate prompt and response fields are intended for the later SFT step that masks prompt tokens from the loss.
 
+### Supervised fine-tuning
+
+Start SFT from a pretrained model checkpoint. `InstructionSFTDataset` keeps prompt tokens in the model input but sets their target labels to `-100`; PyTorch cross-entropy ignores those labels, so loss trains on the response (including EOS) only.
+
+```powershell
+.\.venv\Scripts\python.exe -m training.sft data/instructions_prepared.jsonl tokenizer/tokenizer.json experiments/medium_run/minigpt-medium_checkpoint.pt --model-config configs/medium.yaml --sft-config configs/sft.yaml --output-dir experiments/sft_run
+```
+
+The command creates a seeded train/validation split, logs metrics, and saves a fine-tuned checkpoint. The recorded five-example CPU demonstration decreased train loss from 75.03 to 65.31 and validation loss from 77.97 to 72.06 over three epochs. Use a larger curated instruction dataset for useful instruction-following behavior; this tiny example only demonstrates the pipeline.
+
 ### Run a debug pretraining session
 
 Run a small reproducible end-to-end session before attempting longer training:

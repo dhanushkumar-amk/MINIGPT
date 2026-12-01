@@ -202,7 +202,9 @@ class Trainer:
                     f"non-finite training loss at micro-batch {micro_batches + 1}"
                 )
 
-            token_count = target_ids.numel()
+            token_count = int(target_ids.ne(-100).sum().item())
+            if token_count == 0:
+                raise ValueError("training batch contains no supervised target tokens")
             self.scaler.scale(loss * token_count).backward()
             accumulated_tokens += token_count
             accumulated_micro_batches += 1
@@ -268,7 +270,9 @@ class Trainer:
                     loss = self._batch_loss(input_ids, target_ids)
                 if not torch.isfinite(loss):
                     raise FloatingPointError("non-finite validation loss")
-                token_count = target_ids.numel()
+                token_count = int(target_ids.ne(-100).sum().item())
+                if token_count == 0:
+                    continue
                 total_loss += loss.item() * token_count
                 total_tokens += token_count
         finally:

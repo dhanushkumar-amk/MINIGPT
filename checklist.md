@@ -57,7 +57,7 @@ Build and check the model one component at a time:
 ## Phase 6: Fine-Tune the Model
 
 - [x] Prepare instruction and response examples in the planned chat format.
-- [ ] Implement supervised fine-tuning (SFT).
+- [x] Implement supervised fine-tuning (SFT).
 - [ ] Mask loss on prompt tokens so the model learns from assistant responses.
 - [ ] Compare fine-tuned results with the pretrained model.
 - [ ] Experiment with LoRA to reduce the number of trainable parameters.

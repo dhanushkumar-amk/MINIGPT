@@ -1,0 +1,203 @@
+"""Supervised fine-tuning runner for prepared MiniGPT chat examples."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import random
+from functools import partial
+from pathlib import Path
+
+import numpy as np
+import torch
+import yaml
+from torch.utils.data import DataLoader
+
+from data.sft_dataset import InstructionSFTDataset, collate_sft_batch
+from model import GPTConfig, GPTModel
+from tokenizer.bpe import BytePairTokenizer
+from training.checkpoint import save_checkpoint
+from training.optimization import create_adamw, create_warmup_cosine_scheduler
+from training.trainer import MetricsLogger, Trainer, metrics_as_dicts
+
+
+def _load_prepared_records(path: str | Path) -> list[dict[str, str]]:
+    records: list[dict[str, str]] = []
+    with Path(path).open("r", encoding="utf-8-sig") as stream:
+        for line_number, line in enumerate(stream, start=1):
+            if not line.strip():
+                continue
+            try:
+                record = json.loads(line)
+            except json.JSONDecodeError as error:
+                raise ValueError(
+                    f"Invalid prepared SFT JSONL at line {line_number}: {error.msg}"
+                ) from error
+            if not isinstance(record, dict):
+                raise ValueError(f"Expected a prepared SFT object at line {line_number}")
+            if not isinstance(record.get("prompt"), str) or not isinstance(
+                record.get("response"), str
+            ):
+                raise ValueError(
+                    f"Prepared SFT record at line {line_number} needs prompt and response"
+                )
+            records.append(record)
+    if len(records) < 2:
+        raise ValueError("SFT needs at least two examples for train/validation splits")
+    return records
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("dataset", help="Prepared chat-format JSONL file")
+    parser.add_argument("tokenizer", help="Saved BPE tokenizer JSON")
+    parser.add_argument("pretrained_checkpoint", help="Pretrained model checkpoint")
+    parser.add_argument("--model-config", default="configs/medium.yaml")
+    parser.add_argument("--sft-config", default="configs/sft.yaml")
+    parser.add_argument("--output-dir", default="experiments/sft_run")
+    parser.add_argument("--max-steps", type=int, default=None)
+    args = parser.parse_args()
+
+    with Path(args.sft_config).open("r", encoding="utf-8-sig") as stream:
+        sft_config = yaml.safe_load(stream)["sft"]
+    seed = int(sft_config.get("seed", 42))
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+
+    records = _load_prepared_records(args.dataset)
+    random.Random(seed).shuffle(records)
+    validation_fraction = float(sft_config.get("validation_fraction", 0.2))
+    if not 0.0 < validation_fraction < 1.0:
+        parser.error("validation_fraction must be between zero and one")
+    validation_count = max(1, min(len(records) - 1, round(len(records) * validation_fraction)))
+    validation_records = records[:validation_count]
+    train_records = records[validation_count:]
+
+    tokenizer = BytePairTokenizer.load(args.tokenizer)
+    config = GPTConfig.from_yaml(args.model_config)
+    if tokenizer.vocab_size != config.vocab_size:
+        raise ValueError("tokenizer vocabulary size does not match model configuration")
+
+    try:
+        pretrained = torch.load(
+            args.pretrained_checkpoint,
+            map_location="cpu",
+            weights_only=False,
+        )
+    except TypeError:
+        pretrained = torch.load(args.pretrained_checkpoint, map_location="cpu")
+    saved_config = pretrained.get("model_config")
+    if saved_config is not None and saved_config != config.to_dict():
+        raise ValueError("pretrained checkpoint model configuration does not match")
+
+    model = GPTModel(config)
+    model.load_state_dict(pretrained["model_state_dict"])
+    train_data = InstructionSFTDataset(
+        train_records,
+        tokenizer,
+        context_length=config.context_length,
+    )
+    validation_data = InstructionSFTDataset(
+        validation_records,
+        tokenizer,
+        context_length=config.context_length,
+    )
+    pad_id = tokenizer.special_to_id["<pad>"]
+    collate = partial(collate_sft_batch, pad_id=pad_id)
+    batch_size = int(sft_config.get("batch_size", 2))
+    train_loader = DataLoader(
+        train_data,
+        batch_size=batch_size,
+        shuffle=True,
+        collate_fn=collate,
+    )
+    validation_loader = DataLoader(
+        validation_data,
+        batch_size=batch_size,
+        shuffle=False,
+        collate_fn=collate,
+    )
+
+    epochs = int(sft_config.get("epochs", 3))
+    if epochs <= 0 or batch_size <= 0:
+        parser.error("epochs and batch_size must be positive")
+    device = str(sft_config.get("device", "auto"))
+    if device == "auto":
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+    model.to(device)
+    optimizer = create_adamw(
+        model,
+        learning_rate=float(sft_config.get("learning_rate", 3e-5)),
+        weight_decay=float(sft_config.get("weight_decay", 0.01)),
+    )
+    accumulation_steps = int(sft_config.get("gradient_accumulation_steps", 1))
+    micro_batches_per_epoch = min(len(train_loader), args.max_steps or len(train_loader))
+    total_updates = max(
+        1,
+        math.ceil(micro_batches_per_epoch * epochs / accumulation_steps),
+    )
+    warmup_steps = min(int(sft_config.get("warmup_steps", 0)), total_updates - 1)
+    scheduler = create_warmup_cosine_scheduler(
+        optimizer,
+        warmup_steps=warmup_steps,
+        total_steps=total_updates,
+        min_learning_rate=float(sft_config.get("min_learning_rate", 0.0)),
+    )
+    trainer = Trainer(
+        model,
+        optimizer,
+        scheduler=scheduler,
+        max_grad_norm=float(sft_config.get("max_grad_norm", 1.0)),
+        gradient_accumulation_steps=accumulation_steps,
+        precision=str(sft_config.get("precision", "auto")),
+        device=device,
+    )
+
+    output_dir = Path(args.output_dir)
+    logger = MetricsLogger(output_dir / "metrics.jsonl", output_dir / "metrics.csv")
+    history = trainer.fit(
+        train_loader,
+        validation_loader,
+        epochs=epochs,
+        max_steps_per_epoch=args.max_steps,
+        logger=logger,
+    )
+    checkpoint_path = output_dir / f"{config.name}_sft_checkpoint.pt"
+    save_checkpoint(
+        checkpoint_path,
+        model=model,
+        optimizer=optimizer,
+        scheduler=scheduler,
+        scaler=trainer.scaler,
+        epoch=epochs,
+        global_step=trainer.global_step,
+        micro_batches=0,
+        in_epoch=False,
+        model_config=config.to_dict(),
+        metrics=metrics_as_dicts(history),
+        extra={"stage": "sft", "pretrained_checkpoint": args.pretrained_checkpoint},
+    )
+    run_info = {
+        "stage": "sft",
+        "model": config.name,
+        "seed": seed,
+        "training_examples": len(train_records),
+        "validation_examples": len(validation_records),
+        "prompt_loss_masking": True,
+        "pretrained_checkpoint": args.pretrained_checkpoint,
+        "metrics": metrics_as_dicts(history),
+        "checkpoint": str(checkpoint_path),
+    }
+    (output_dir / "run.json").write_text(
+        json.dumps(run_info, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(json.dumps(run_info, indent=2))
+
+
+if __name__ == "__main__":
+    main()
