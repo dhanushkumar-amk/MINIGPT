@@ -39,7 +39,7 @@ Build and check the model one component at a time:
 - [x] Implement causal self-attention.
 - [x] Extend attention to multiple heads.
 - [x] Implement the feed-forward network.
-- [ ] Add layer normalization and residual connections.
+- [x] Add layer normalization and residual connections.
 - [ ] Combine the components into decoder blocks and a GPT model.
 - [ ] Start with the debug configuration and confirm that the model can produce next-token logits.
 
