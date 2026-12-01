@@ -98,11 +98,11 @@ After the baseline model works:
 
 ## Phase 11: Create the API
 
-- [ ] Build a FastAPI server that loads the model at startup.
-- [ ] Add endpoints for health, model information, generation, chat, and tokenization.
-- [ ] Validate inputs and enforce context and generation limits.
-- [ ] Support streaming generation.
-- [ ] Return structured errors and generation metrics.
+- [x] Build a FastAPI server that loads the model at startup.
+- [x] Add endpoints for health, model information, generation, chat, and tokenization.
+- [x] Validate inputs and enforce context and generation limits.
+- [x] Support streaming generation.
+- [x] Return structured errors and generation metrics.
 
 ## Phase 12: Create the Playground
 

@@ -63,9 +63,22 @@ The current development environment was installed with Python 3.11.9 and PyTorch
 5. Pretrain, save checkpoints, and track experiments.
 6. Add supervised fine-tuning and optional LoRA experiments.
 7. Implement generation, evaluation, and KV caching.
-8. Add the FastAPI service and frontend after the training and inference pipelines work.
+8. Serve generation through the FastAPI service, then build the frontend playground.
 
 Commands for these stages will be added as the corresponding modules are implemented.
+
+## Run the FastAPI service
+
+Set the checkpoint, tokenizer, and model configuration paths, then launch Uvicorn from the repository root:
+
+```powershell
+$env:MINIGPT_CHECKPOINT = "experiments/tracking_smoke_02/minigpt-debug_checkpoint.pt"
+$env:MINIGPT_TOKENIZER = "tokenizer/tokenizer.json"
+$env:MINIGPT_MODEL_CONFIG = "configs/debug.yaml"
+python -m uvicorn api.server:app --host 127.0.0.1 --port 8000
+```
+
+The model and tokenizer load once during startup. Available endpoints are `GET /health`, `GET /model`, `POST /generate`, `POST /chat`, `POST /tokenize`, and `POST /generate/stream` (Server-Sent Events). Requests are bounded by the configured model context and generation limits; generation responses include prompt/generated token counts, elapsed time, throughput, and finish reason. Set `MINIGPT_CHECKPOINT`, `MINIGPT_TOKENIZER`, and optionally `MINIGPT_MODEL_CONFIG` to serve another compatible checkpoint. Full SFT checkpoints can be served; LoRA adapter-only files need to be merged into a full model checkpoint first.
 
 
 ## Loading local documents
