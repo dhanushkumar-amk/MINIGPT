@@ -224,6 +224,14 @@ Start SFT from a pretrained model checkpoint. `InstructionSFTDataset` keeps prom
 
 The command creates a seeded train/validation split, logs metrics, and saves a fine-tuned checkpoint. The recorded five-example CPU demonstration decreased train loss from 75.03 to 65.31 and validation loss from 77.97 to 72.06 over three epochs. Use a larger curated instruction dataset for useful instruction-following behavior; this tiny example only demonstrates the pipeline.
 
+Compare the pretrained and SFT checkpoints on the same held-out prompt with greedy decoding:
+
+```powershell
+.\.venv\Scripts\python.exe -m evaluation.compare_sft data/instructions_prepared.jsonl tokenizer/tokenizer.json experiments/medium_run/minigpt-medium_checkpoint.pt experiments/sft_run/minigpt-medium_sft_checkpoint.pt evaluation/results/sft_comparison.json --model-config configs/medium.yaml --seed 42 --max-new-tokens 16
+```
+
+The recorded comparison is in [`evaluation/results/sft_comparison.json`](evaluation/results/sft_comparison.json). On its single held-out example, both checkpoints generated whitespace rather than a useful answer. This comparison documents the current result; it does not show an SFT quality improvement. The model needs substantially more pretraining and a larger instruction dataset before quality conclusions are meaningful.
+
 ### Run a debug pretraining session
 
 Run a small reproducible end-to-end session before attempting longer training:

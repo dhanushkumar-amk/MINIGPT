@@ -1,0 +1,20 @@
+{
+  "model": "minigpt-medium",
+  "pretrained_checkpoint": "experiments/medium_run/minigpt-medium_checkpoint.pt",
+  "sft_checkpoint": "experiments/sft_run/minigpt-medium_sft_checkpoint.pt",
+  "decoding": {
+    "method": "greedy",
+    "max_new_tokens": 16
+  },
+  "seed": 42,
+  "held_out_examples": 1,
+  "note": "Qualitative comparison on a tiny instruction dataset; not a quality benchmark.",
+  "comparisons": [
+    {
+      "prompt": "<bos>\n<user>\nAnswer using only the supplied context.\n\nContext: The blue bus leaves at 8:15 in the morning. Question: When does the blue bus leave?\n<assistant>\n",
+      "reference_response": "The blue bus leaves at 8:15 in the morning.",
+      "pretrained_generation": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+      "sft_generation": "\n               "
+    }
+  ]
+}

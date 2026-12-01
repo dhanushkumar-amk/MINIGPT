@@ -59,7 +59,7 @@ Build and check the model one component at a time:
 - [x] Prepare instruction and response examples in the planned chat format.
 - [x] Implement supervised fine-tuning (SFT).
 - [x] Mask loss on prompt tokens so the model learns from assistant responses.
-- [ ] Compare fine-tuned results with the pretrained model.
+- [x] Compare fine-tuned results with the pretrained model.
 - [ ] Experiment with LoRA to reduce the number of trainable parameters.
 
 ## Phase 7: Build Text Generation
