@@ -52,7 +52,14 @@ To check the interpreter and PyTorch device support:
 .\.venv\Scripts\python.exe -c "import torch; print(torch.__version__); print('CUDA available:', torch.cuda.is_available())"
 ```
 
-The current development environment was installed with Python 3.11.9 and PyTorch 2.15.0 CPU-only. For GPU training, install a PyTorch build compatible with your installed NVIDIA driver and CUDA support, following the official PyTorch installation selector.
+For NVIDIA GPU training on Windows with CUDA 12.8, install the GPU build after the core dependencies:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-gpu.txt
+.\.venv\Scripts\python.exe -c "import torch; print(torch.__version__); print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'No CUDA GPU detected')"
+```
+
+The GPU requirements use the official [PyTorch CUDA 12.8 wheel index](https://download.pytorch.org/whl/cu128). Confirm `torch.cuda.is_available()` prints `True` before starting a long training run.
 
 ## Planned workflow
 

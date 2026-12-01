@@ -84,6 +84,28 @@ class GPTModel(nn.Module):
                 bias=config.bias,
             )
 
+        self.apply(self._initialize_weights)
+        # These projections feed directly into residual streams. Scaling them
+        # by depth keeps activation magnitudes stable as decoder blocks stack.
+        residual_std = 0.02 / (2 * config.num_layers) ** 0.5
+        for block in self.blocks:
+            nn.init.normal_(block.attention.sublayer.output.weight, mean=0.0, std=residual_std)
+            feedforward = block.feedforward.sublayer
+            if feedforward.network is not None:
+                output_projection = feedforward.network[2]
+            else:
+                output_projection = feedforward.output
+            assert isinstance(output_projection, nn.Linear)
+            nn.init.normal_(output_projection.weight, mean=0.0, std=residual_std)
+
+    @staticmethod
+    def _initialize_weights(module: nn.Module) -> None:
+        """Initialize GPT embeddings and linear layers with a stable small scale."""
+        if isinstance(module, (nn.Linear, nn.Embedding)):
+            nn.init.normal_(module.weight, mean=0.0, std=0.02)
+            if isinstance(module, nn.Linear) and module.bias is not None:
+                nn.init.zeros_(module.bias)
+
     def forward(
         self,
         token_ids: Tensor,

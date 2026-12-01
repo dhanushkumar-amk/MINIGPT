@@ -86,7 +86,11 @@ def load_checkpoint(
     if rng_state.get("torch") is not None:
         torch.set_rng_state(rng_state["torch"].cpu())
     if torch.cuda.is_available() and rng_state.get("cuda") is not None:
-        torch.cuda.set_rng_state_all(rng_state["cuda"])
+        # Checkpoints may be loaded with map_location=cuda; CUDA generator
+        # states themselves must still be restored from CPU byte tensors.
+        torch.cuda.set_rng_state_all(
+            [state.cpu() for state in rng_state["cuda"]]
+        )
 
     return {
         "epoch": int(checkpoint.get("epoch", 0)),
