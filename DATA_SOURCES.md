@@ -4,7 +4,7 @@ This register records planned sources. Confirm the license and terms for the exa
 
 | Source | Planned use | License / terms status | Notes |
 |---|---|---|---|
-| [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories) | Initial pretraining and pipeline experiments | CDLA Sharing 1.0 (`cdla-sharing-1.0`), as listed on the dataset card; review its sharing and attribution conditions before redistribution. | Downloaded 2026-12-01 with Hugging Face Datasets. Saved training split (2,119,719 rows) to `data/raw/tinystories/` and validation split (21,990 rows) to `data/raw/tinystories_validation/`. Dataset card currently describes English text and a `text` column. |
+| [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories) | Initial pretraining and pipeline experiments | CDLA Sharing 1.0 (`cdla-sharing-1.0`), as listed on the dataset card; review its sharing and attribution conditions before redistribution. | Downloaded 2026-12-01 with Hugging Face Datasets. Saved training split (2,119,719 rows) to `data/raw/tinystories/` and validation split (21,990 rows) to `data/raw/tinystories_validation/`. Dataset card currently describes English text and a `text` column. Processed splits saved under `data/processed/tinystories/dataset/` using seed 42: train 1,619,323; validation 89,962; test 89,963. Cleaning removed 230 empty rows and 320,241 exact duplicates/overlaps. Counts are in `data/processed/tinystories/statistics.json`. |
 | [WikiText](https://huggingface.co/datasets/Salesforce/wikitext) | Optional language-modeling experiments | Verify the dataset card and source text terms for the selected configuration and revision. | Optional source; not selected or downloaded. |
 | Public-domain books | Optional text experiments | Check public-domain status in the relevant jurisdiction and verify source edition and hosting terms. | Record title, author, edition, source, and status for each work. |
 | Domain-specific text | Optional experiments | Depends on the source and permissions for the particular collection. | Obtain and record permission or applicable license before use. |
@@ -24,4 +24,5 @@ For every dataset added, record:
 - Train, validation, and test split method and random seed
 
 Do not infer that a dataset is MIT-licensed because the MiniGPT source code is planned to use the MIT license.
+
 

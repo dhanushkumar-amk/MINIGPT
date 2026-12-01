@@ -6,7 +6,7 @@ The initial target is a model of about 14 million parameters. The project plan t
 
 ## Project status
 
-This repository is at the setup and planning stage. The model, data, training, inference, evaluation, API, and frontend modules are planned; they are not yet implemented. See [`plan.md`](plan.md) for the full product requirements and [`checklist.md`](checklist.md) for tracked milestones.
+This repository is in active development. The data loader supports local text, JSON, and JSONL files, plus the downloaded TinyStories dataset; it normalizes text and removes blank and duplicate documents by default. Model, training, inference, evaluation, API, and frontend modules are still planned. See [`plan.md`](plan.md) for the full product requirements and [`checklist.md`](checklist.md) for tracked milestones.
 
 ## Model configurations
 
@@ -68,17 +68,35 @@ Commands for these stages will be added as the corresponding modules are impleme
 
 ## Loading local documents
 
-`data/load_documents.py` loads UTF-8 `.txt`, `.json`, and `.jsonl` files into a list of text documents. A text file is one document. JSON can contain one record, a list, or a `{"data": [...]}` object; records can be strings or objects with a `text` field. JSONL accepts one string or object per nonblank line. Use `text_field` when your JSON uses a different key.
+`data/load_documents.py` loads UTF-8 `.txt`, `.json`, and `.jsonl` files, plus Hugging Face datasets saved with `save_to_disk`, into a list of text documents. A text file is one document. JSON can contain one record, a list, or a `{"data": [...]}` object; records can be strings or objects with a `text` field. JSONL accepts one string or object per nonblank line. Use `text_field` when your JSON or dataset uses a different key.
+
+Loaded documents are normalized to Unicode NFC by default. Repeated whitespace, including tabs and newlines, is collapsed to single spaces, and leading/trailing whitespace is removed. Blank documents and exact duplicates (after normalization) are removed by default; the first copy is kept. Set `remove_duplicates=False` to preserve repeats. To get removal counts, call `clean_documents` directly.
 
 ```python
-from data.load_documents import load_documents
+from data.load_documents import clean_documents, load_documents
 
 # Load one file, or all supported files from a directory.
 documents = load_documents("data/raw/my_corpus")
 
 # Recursively include subdirectories and use a custom JSON field.
 documents = load_documents("data/raw/my_corpus", recursive=True, text_field="content")
+
+# Load the downloaded TinyStories training split; text is normalized by default.
+stories = load_documents("data/raw/tinystories")
+
+# If you already have documents and want cleaning counts:
+unique_stories, stats = clean_documents(stories)
 ```
+
+### Create train, validation, and test splits
+
+For the downloaded TinyStories dataset, keep its published validation split and create train/test splits from its published training split:
+
+```powershell
+python -m data.split_dataset data/raw/tinystories data/processed/tinystories --huggingface-dataset --seed 42
+```
+
+The command saves a Hugging Face dataset with `train`, `validation`, and `test` splits under `data/processed/tinystories/dataset/`, plus `statistics.json`. It removes empty and duplicate text and excludes training documents that also occur in the source validation split. For local `.txt`, `.json`, or `.jsonl` inputs, omit `--huggingface-dataset`; add `--recursive` to scan subfolders. Change `--seed` to reproduce a different shuffle.
 ## Data sources and licenses
 
 Dataset licenses apply to the data, not automatically to the MiniGPT code. Review the license and usage terms for each specific dataset configuration before downloading, using, or redistributing it. Keep the source, revision/configuration, license, and any required attribution with the recorded dataset metadata. See [`DATA_SOURCES.md`](DATA_SOURCES.md) for the current data-source register.
@@ -86,4 +104,6 @@ Dataset licenses apply to the data, not automatically to the MiniGPT code. Revie
 ## License
 
 The MiniGPT project plan specifies MIT for original project code. A `LICENSE` file should be added before distributing the repository. Dataset and third-party component terms remain separate and must be followed independently.
+
+
 

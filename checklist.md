@@ -14,10 +14,10 @@ Based on `plan.md`, this checklist breaks the project into phases. Check off eac
 
 - [x] Download TinyStories as the initial dataset.
 - [x] Support loading text, JSON, and JSONL files.
-- [ ] Normalize Unicode text and clean unnecessary whitespace.
-- [ ] Remove empty documents and duplicates.
-- [ ] Split the data into training, validation, and test sets.
-- [ ] Make the split reproducible with a fixed random seed.
+- [x] Normalize Unicode text and clean unnecessary whitespace.
+- [x] Remove empty documents and duplicates.
+- [x] Split the data into training, validation, and test sets.
+- [x] Make the split reproducible with a fixed random seed.
 - [ ] Save the processed data and dataset statistics.
 
 ## Phase 3: Build the Tokenizer
@@ -134,6 +134,9 @@ For a manageable first milestone, focus on the early pipeline:
 6. Generate a sample and calculate validation loss.
 
 Then expand to MiniGPT-M, fine-tuning, evaluation, and deployment.
+
+
+
 
 
 
