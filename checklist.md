@@ -52,7 +52,7 @@ Build and check the model one component at a time:
 - [x] Log losses, learning rate, throughput, and GPU memory usage.
 - [x] Train the debug model first.
 - [x] Once the pipeline works, train the recommended MiniGPT-M configuration.
-- [ ] Save checkpoints so training can resume after interruption.
+- [x] Save checkpoints so training can resume after interruption.
 
 ## Phase 6: Fine-Tune the Model
 

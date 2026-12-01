@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import asdict, dataclass
 import csv
 import json
@@ -92,6 +92,7 @@ class Trainer:
         self.loss_function = nn.CrossEntropyLoss()
         self._last_learning_rate = float(self.optimizer.param_groups[0]["lr"])
         self._last_train_stats: dict[str, float | int | None] = {}
+        self.global_step = 0
 
     def _resolve_precision(self, precision: str) -> str:
         precision = precision.lower()
@@ -138,9 +139,12 @@ class Trainer:
         self.scaler.update()
         # A reduced scale means GradScaler skipped the optimizer step due to
         # non-finite gradients; keep the scheduler in sync with real updates.
-        if self.scheduler is not None and (
+        step_succeeded = (
             not self.scaler.is_enabled() or self.scaler.get_scale() >= old_scale
-        ):
+        )
+        if step_succeeded:
+            self.global_step += 1
+        if self.scheduler is not None and step_succeeded:
             self.scheduler.step()
 
     def _batch_loss(self, input_ids: Tensor, target_ids: Tensor) -> Tensor:
@@ -164,10 +168,14 @@ class Trainer:
         train_loader: Iterable[tuple[Tensor, Tensor]],
         *,
         max_steps: int | None = None,
+        resume_micro_batches: int = 0,
+        checkpoint_callback: Callable[[int, int], None] | None = None,
     ) -> float:
         """Run optimizer updates over training batches and return mean loss."""
         if max_steps is not None and max_steps <= 0:
             raise ValueError("max_steps must be positive when provided")
+        if resume_micro_batches < 0:
+            raise ValueError("resume_micro_batches cannot be negative")
 
         self.model.train()
         if self.device.type == "cuda":
@@ -181,7 +189,9 @@ class Trainer:
         accumulated_tokens = 0
         self.optimizer.zero_grad(set_to_none=True)
 
-        for input_ids, target_ids in train_loader:
+        for batch_index, (input_ids, target_ids) in enumerate(train_loader):
+            if batch_index < resume_micro_batches:
+                continue
             input_ids = input_ids.to(self.device, dtype=torch.long)
             target_ids = target_ids.to(self.device, dtype=torch.long)
 
@@ -206,6 +216,11 @@ class Trainer:
                 self.optimizer.zero_grad(set_to_none=True)
                 accumulated_micro_batches = 0
                 accumulated_tokens = 0
+                if checkpoint_callback is not None:
+                    checkpoint_callback(
+                        self.global_step,
+                        resume_micro_batches + micro_batches,
+                    )
             if max_steps is not None and micro_batches >= max_steps:
                 break
 
@@ -213,6 +228,11 @@ class Trainer:
         if accumulated_micro_batches:
             self._optimizer_update(accumulated_tokens)
             self.optimizer.zero_grad(set_to_none=True)
+            if checkpoint_callback is not None:
+                checkpoint_callback(
+                    self.global_step,
+                    resume_micro_batches + micro_batches,
+                )
 
         if total_tokens == 0:
             raise ValueError("training loader produced no batches")
@@ -267,6 +287,8 @@ class Trainer:
         epochs: int,
         max_steps_per_epoch: int | None = None,
         logger: MetricsLogger | None = None,
+        resume_micro_batches: int = 0,
+        checkpoint_callback: Callable[[int, int, int], None] | None = None,
     ) -> list[EpochMetrics]:
         """Train for multiple epochs and evaluate on validation after each."""
         if epochs <= 0:
@@ -278,6 +300,12 @@ class Trainer:
             train_loss = self.train_epoch(
                 train_loader,
                 max_steps=max_steps_per_epoch,
+                resume_micro_batches=resume_micro_batches if epoch_index == 0 else 0,
+                checkpoint_callback=(
+                    (lambda step, micro: checkpoint_callback(epoch_index + 1, step, micro))
+                    if checkpoint_callback is not None
+                    else None
+                ),
             )
             validation_loss = self.evaluate(validation_loader)
             metrics = EpochMetrics(

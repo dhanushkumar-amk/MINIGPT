@@ -16,6 +16,7 @@ from datasets import DatasetDict, load_from_disk
 from data.dataset import NextTokenDataset, create_dataloader, write_token_stream
 from model import GPTConfig, GPTModel
 from tokenizer.bpe import BytePairTokenizer
+from training.checkpoint import load_checkpoint, save_checkpoint
 from training.optimization import create_adamw, create_warmup_cosine_scheduler
 from training.trainer import MetricsLogger, Trainer, metrics_as_dicts
 
@@ -37,6 +38,8 @@ def main() -> None:
     parser.add_argument("--validation-documents", type=int, default=16)
     parser.add_argument("--max-steps", type=int, default=8)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--checkpoint-interval", type=int, default=None)
+    parser.add_argument("--resume-from", default=None)
     args = parser.parse_args()
     if min(args.train_documents, args.validation_documents, args.max_steps) <= 0:
         parser.error("document counts and max-steps must be positive")
@@ -92,7 +95,8 @@ def main() -> None:
     train_loader = create_dataloader(
         train_data,
         batch_size=batch_size,
-        shuffle=True,
+        # Fixed order lets a resumed run skip the batches already completed.
+        shuffle=False,
         drop_last=False,
     )
     validation_loader = create_dataloader(
@@ -126,26 +130,86 @@ def main() -> None:
         precision=str(training_config.get("precision", "auto")),
         device=str(training_config.get("device", "auto")),
     )
+    checkpoint_path = output_dir / f"{config.name}_checkpoint.pt"
+    checkpoint_interval = (
+        args.checkpoint_interval
+        if args.checkpoint_interval is not None
+        else int(training_config.get("checkpoint_interval", 500))
+    )
+    if checkpoint_interval <= 0:
+        parser.error("--checkpoint-interval must be positive")
+
+    resume_micro_batches = 0
+    resume_metadata = None
+    if args.resume_from:
+        resume_metadata = load_checkpoint(
+            args.resume_from,
+            model=model,
+            optimizer=optimizer,
+            scheduler=scheduler,
+            scaler=trainer.scaler,
+            map_location=trainer.device,
+        )
+        saved_config = resume_metadata.get("model_config")
+        if saved_config is not None and saved_config != config.to_dict():
+            raise ValueError("checkpoint model configuration does not match the selected config")
+        trainer.global_step = resume_metadata["global_step"]
+        if resume_metadata["in_epoch"]:
+            resume_micro_batches = resume_metadata["micro_batches"]
+            if resume_micro_batches >= args.max_steps:
+                parser.error(
+                    "checkpoint already reached --max-steps; increase --max-steps "
+                    "to continue farther into the epoch"
+                )
+    steps_this_session = args.max_steps - resume_micro_batches
+
+    def checkpoint_on_update(epoch: int, global_step: int, micro_batches: int) -> None:
+        if global_step == 0 or global_step % checkpoint_interval:
+            return
+        save_checkpoint(
+            checkpoint_path,
+            model=model,
+            optimizer=optimizer,
+            scheduler=scheduler,
+            scaler=trainer.scaler,
+            epoch=epoch,
+            global_step=global_step,
+            micro_batches=micro_batches,
+            in_epoch=True,
+            model_config=config.to_dict(),
+            extra={
+                "checkpoint_interval": checkpoint_interval,
+                "max_steps": args.max_steps,
+            },
+        )
+
     logger = MetricsLogger(output_dir / "metrics.jsonl", output_dir / "metrics.csv")
     history = trainer.fit(
         train_loader,
         validation_loader,
         epochs=1,
-        max_steps_per_epoch=args.max_steps,
+        max_steps_per_epoch=steps_this_session,
         logger=logger,
+        resume_micro_batches=resume_micro_batches,
+        checkpoint_callback=checkpoint_on_update,
     )
 
-    checkpoint_path = output_dir / f"{config.name}_checkpoint.pt"
-    torch.save(
-        {
-            "model_state_dict": model.state_dict(),
-            "optimizer_state_dict": optimizer.state_dict(),
-            "scheduler_state_dict": scheduler.state_dict(),
-            "model_config": config.to_dict(),
-            "metrics": metrics_as_dicts(history),
-            "seed": seed,
-        },
+    save_checkpoint(
         checkpoint_path,
+        model=model,
+        optimizer=optimizer,
+        scheduler=scheduler,
+        scaler=trainer.scaler,
+        epoch=1,
+        global_step=trainer.global_step,
+        micro_batches=0,
+        in_epoch=False,
+        model_config=config.to_dict(),
+        metrics=metrics_as_dicts(history),
+        extra={
+            "checkpoint_interval": checkpoint_interval,
+            "max_steps": args.max_steps,
+        },
     )
     run_info = {
         "model": config.name,
@@ -154,6 +218,8 @@ def main() -> None:
         "validation_documents": len(validation_texts),
         "training_micro_batches": min(len(train_loader), args.max_steps),
         "optimizer_updates": optimizer_updates,
+        "resumed_from": args.resume_from,
+        "resumed_micro_batches": resume_micro_batches,
         "parameters": model.count_parameters(),
         "metrics": metrics_as_dicts(history),
         "checkpoint": str(checkpoint_path),

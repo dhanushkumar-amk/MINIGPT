@@ -221,6 +221,16 @@ Run a bounded MiniGPT-M session with the recommended medium configuration:
 ```
 
 The recorded CPU run trained the 13,891,584-parameter MiniGPT-M for 40 micro-batches (5 optimizer updates): train loss 181.42 and validation loss 67.96. Its checkpoint and metrics are under the ignored `experiments/medium_run/` directory. This is an initial short run, not a converged model; the environment has CPU-only PyTorch, so a full training run should use a suitable GPU and substantially more steps.
+
+### Resume training from a checkpoint
+
+The pretraining runner saves model, optimizer, scheduler, gradient-scaler, RNG, and batch-position state at each configured checkpoint interval. The training loader uses a fixed order so completed micro-batches can be skipped on resume. For frequent checkpoints during a short run, pass `--checkpoint-interval 1`:
+
+```powershell
+.\.venv\Scripts\python.exe -m training.pretrain data/processed/tinystories/dataset tokenizer/tokenizer.json --model-config configs/medium.yaml --training-config configs/training.yaml --output-dir experiments/medium_run --train-documents 256 --validation-documents 32 --max-steps 40 --checkpoint-interval 1 --seed 42
+```
+
+If interrupted, rerun with the same arguments and add `--resume-from experiments/medium_run/minigpt-medium_checkpoint.pt`. The checkpoint is refreshed after optimizer updates and again after validation completes.
 ## Data sources and licenses
 
 Dataset licenses apply to the data, not automatically to the MiniGPT code. Review the license and usage terms for each specific dataset configuration before downloading, using, or redistributing it. Keep the source, revision/configuration, license, and any required attribution with the recorded dataset metadata. See [`DATA_SOURCES.md`](DATA_SOURCES.md) for the current data-source register.
