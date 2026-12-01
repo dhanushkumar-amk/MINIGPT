@@ -270,6 +270,16 @@ Benchmark latency, throughput, and memory on a saved checkpoint with:
 
 The report stores per-mode median/min/max latency and tokens per second. CUDA runs also record measured peak allocated and reserved memory. On CPU, it records exact model parameter bytes and an estimated KV-cache tensor size because PyTorch does not provide a portable CPU tensor allocator peak. The recorded five-run CPU benchmark generated 32 tokens at a median 123.45 tokens/s without caching and 194.15 tokens/s with caching; the estimated cache was 700,416 bytes. See [`evaluation/results/generation_benchmark.json`](evaluation/results/generation_benchmark.json); benchmark results are machine-specific.
 
+### Calculate validation/test loss and perplexity
+
+Evaluate a reproducible sample from both saved splits and write JSON and CSV reports:
+
+```powershell
+.\.venv\Scripts\python.exe -m evaluation.evaluate_lm data/processed/tinystories/dataset tokenizer/tokenizer.json experiments/medium_run/minigpt-medium_checkpoint.pt evaluation/results/lm_metrics.json --model-config configs/medium.yaml --max-documents 256 --batch-size 8 --seed 42
+```
+
+Omit `--max-documents` to evaluate every document in both splits. Loss is token-weighted cross-entropy; perplexity is `exp(loss)`. The recorded seeded 256-document-per-split CPU sample scored validation loss 66.20 (perplexity `5.64e28`) and test loss 66.21 (perplexity `5.71e28`). These very high values reflect the model's short, exploratory pretraining run and do not indicate useful language-model quality. Results and token counts are in [`evaluation/results/lm_metrics.json`](evaluation/results/lm_metrics.json) and [`evaluation/results/lm_metrics.csv`](evaluation/results/lm_metrics.csv).
+
 ### Run a debug pretraining session
 
 Run a small reproducible end-to-end session before attempting longer training:

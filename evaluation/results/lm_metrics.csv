@@ -1,0 +1,3 @@
+split,documents_available,documents_evaluated,tokens_evaluated,loss,perplexity
+validation,89962,256,91486,66.20286418055085,5.643370970206814e+28
+test,89963,256,94500,66.21497143683862,5.712112001811629e+28

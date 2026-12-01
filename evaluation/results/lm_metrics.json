@@ -1,0 +1,26 @@
+{
+  "model": "minigpt-medium",
+  "checkpoint": "experiments/medium_run/minigpt-medium_checkpoint.pt",
+  "dataset": "data/processed/tinystories/dataset",
+  "device": "cpu",
+  "seed": 42,
+  "max_documents_per_split": 256,
+  "batch_size": 8,
+  "context_length": 256,
+  "results": {
+    "validation": {
+      "documents_available": 89962,
+      "documents_evaluated": 256,
+      "tokens_evaluated": 91486,
+      "loss": 66.20286418055085,
+      "perplexity": 5.643370970206814e+28
+    },
+    "test": {
+      "documents_available": 89963,
+      "documents_evaluated": 256,
+      "tokens_evaluated": 94500,
+      "loss": 66.21497143683862,
+      "perplexity": 5.712112001811629e+28
+    }
+  }
+}
