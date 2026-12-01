@@ -1,0 +1,58 @@
+{
+  "model": "minigpt-medium",
+  "checkpoint": "experiments/medium_run/minigpt-medium_checkpoint.pt",
+  "device": "cpu",
+  "prompt": "Once upon a time",
+  "prompt_tokens": 7,
+  "generation": {
+    "max_new_tokens": 32,
+    "decoding": "greedy",
+    "seed": 42,
+    "warmup_runs_per_mode": 1
+  },
+  "memory": {
+    "model_parameter_bytes": 55566336,
+    "kv_cache_bytes_estimate": 700416,
+    "note": "CUDA peak allocation is measured per mode. On CPU, allocator peak is unavailable; parameter and KV-cache tensor sizes are reported instead."
+  },
+  "results": [
+    {
+      "use_kv_cache": false,
+      "runs": 5,
+      "generated_tokens_per_run": [
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "latency_seconds": {
+        "median": 0.25921660001040436,
+        "min": 0.25513830001000315,
+        "max": 0.2946719000028679
+      },
+      "tokens_per_second": 123.4488840557109,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null
+    },
+    {
+      "use_kv_cache": true,
+      "runs": 5,
+      "generated_tokens_per_run": [
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "latency_seconds": {
+        "median": 0.1648189999978058,
+        "min": 0.16224039999360684,
+        "max": 0.18948629999067634
+      },
+      "tokens_per_second": 194.1523732119841,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null
+    }
+  ]
+}

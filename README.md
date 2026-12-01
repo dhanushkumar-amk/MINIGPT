@@ -262,6 +262,14 @@ Temperature `0` selects greedy decoding. `top-k` keeps the highest-scoring K cho
 
 KV caching is enabled by default: the prompt is processed once, then each decoding step reuses per-layer keys and values and processes only the newest token. Pass `--no-kv-cache` to use the full-context reference path. In a seven-run CPU comparison on the existing medium checkpoint, both paths returned the same eight generated token IDs; median time was 41.27 ms with caching and 54.23 ms without it. This short, machine-specific measurement is only a smoke benchmark; longer generations and GPU hardware may show different speedups.
 
+Benchmark latency, throughput, and memory on a saved checkpoint with:
+
+```powershell
+.\.venv\Scripts\python.exe -m evaluation.benchmark_generation experiments/medium_run/minigpt-medium_checkpoint.pt tokenizer/tokenizer.json evaluation/results/generation_benchmark.json --model-config configs/medium.yaml --prompt "Once upon a time" --max-new-tokens 32 --repeats 5 --seed 42
+```
+
+The report stores per-mode median/min/max latency and tokens per second. CUDA runs also record measured peak allocated and reserved memory. On CPU, it records exact model parameter bytes and an estimated KV-cache tensor size because PyTorch does not provide a portable CPU tensor allocator peak. The recorded five-run CPU benchmark generated 32 tokens at a median 123.45 tokens/s without caching and 194.15 tokens/s with caching; the estimated cache was 700,416 bytes. See [`evaluation/results/generation_benchmark.json`](evaluation/results/generation_benchmark.json); benchmark results are machine-specific.
+
 ### Run a debug pretraining session
 
 Run a small reproducible end-to-end session before attempting longer training:
