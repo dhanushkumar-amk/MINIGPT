@@ -4,13 +4,17 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
+import math
+import random
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
 import yaml
+from datasets import load_from_disk
 
 from model import GPTConfig
 
@@ -43,6 +47,34 @@ def main() -> None:
     base_config = GPTConfig.from_yaml(args.base_config)
     with Path(args.training_config).open("r", encoding="utf-8-sig") as stream:
         training_settings = yaml.safe_load(stream)["training"]
+    saved_dataset = load_from_disk(args.dataset)
+    train_split = saved_dataset["train"]
+    validation_split = saved_dataset["validation"]
+
+    def sample_fingerprints(split, sample_seed: int, requested: int) -> tuple[str, str]:
+        selected_count = min(len(split), requested)
+        indices = random.Random(sample_seed).sample(range(len(split)), selected_count)
+        index_hash = hashlib.sha256(
+            json.dumps(indices, separators=(",", ":")).encode()
+        ).hexdigest()
+        selected_texts = list(split.select(indices)["text"])
+        text_hash = hashlib.sha256(
+            json.dumps(selected_texts, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        ).hexdigest()
+        return index_hash, text_hash
+
+    train_index_hash, train_text_hash = sample_fingerprints(
+        train_split, args.seed, args.train_documents
+    )
+    validation_index_hash, validation_text_hash = sample_fingerprints(
+        validation_split, args.seed + 1, args.validation_documents
+    )
+    tokenizer_sha256 = hashlib.sha256(Path(args.tokenizer).read_bytes()).hexdigest()
+    training_batch_size = int(training_settings.get("micro_batch_size", 2))
+    token_budget = args.max_steps * training_batch_size * base_config.context_length
+    expected_optimizer_updates = math.ceil(
+        args.max_steps / int(training_settings.get("gradient_accumulation_steps", 1))
+    )
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     experiment_results: list[dict[str, Any]] = []
@@ -50,6 +82,11 @@ def main() -> None:
     for variant, changes in VARIANTS.items():
         config_values = base_config.to_dict()
         config_values.update(changes)
+        changed_keys = {
+            key for key, value in config_values.items() if value != base_config.to_dict()[key]
+        }
+        if changed_keys != set(changes):
+            raise ValueError(f"{variant} changes unexpected model fields: {sorted(changed_keys)}")
         config_path = output_dir / "configs" / f"{variant}.yaml"
         config_path.parent.mkdir(parents=True, exist_ok=True)
         config_path.write_text(
@@ -80,6 +117,14 @@ def main() -> None:
         ]
         subprocess.run(command, check=True)
         run_info = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
+        if run_info["train_documents"] != min(len(train_split), args.train_documents):
+            raise ValueError(f"{variant} did not use the requested training documents")
+        if run_info["validation_documents"] != min(len(validation_split), args.validation_documents):
+            raise ValueError(f"{variant} did not use the requested validation documents")
+        if run_info["training_micro_batches"] != args.max_steps:
+            raise ValueError(f"{variant} did not complete the shared micro-batch budget")
+        if run_info["optimizer_updates"] != expected_optimizer_updates:
+            raise ValueError(f"{variant} did not complete the shared optimizer-update budget")
         metrics = run_info["metrics"][-1]
         experiment_results.append(
             {
@@ -93,6 +138,11 @@ def main() -> None:
                 "validation_documents": run_info["validation_documents"],
                 "micro_batches": run_info["training_micro_batches"],
                 "optimizer_updates": run_info["optimizer_updates"],
+                "training_token_budget": token_budget,
+                "train_sample_indices_sha256": train_index_hash,
+                "train_sample_text_sha256": train_text_hash,
+                "validation_sample_indices_sha256": validation_index_hash,
+                "validation_sample_text_sha256": validation_text_hash,
                 "metrics": metrics,
             }
         )
@@ -105,6 +155,7 @@ def main() -> None:
     report = {
         "dataset": args.dataset,
         "tokenizer": args.tokenizer,
+        "tokenizer_sha256": tokenizer_sha256,
         "base_config_path": args.base_config,
         "training_config_path": args.training_config,
         "training_settings": training_settings,
@@ -112,6 +163,18 @@ def main() -> None:
         "train_documents_requested": args.train_documents,
         "validation_documents_requested": args.validation_documents,
         "max_micro_batches": args.max_steps,
+        "training_token_budget_per_variant": token_budget,
+        "train_sample_indices_sha256": train_index_hash,
+        "train_sample_text_sha256": train_text_hash,
+        "validation_sample_indices_sha256": validation_index_hash,
+        "validation_sample_text_sha256": validation_text_hash,
+        "data_sampling": {
+            "train_split_documents": len(train_split),
+            "validation_split_documents": len(validation_split),
+            "training_indices": "random.Random(seed).sample(range(split_size), train_documents)",
+            "validation_indices": "random.Random(seed + 1).sample(range(split_size), validation_documents)",
+            "shuffle": "fixed deterministic index sample for every variant",
+        },
         "design": "Each variant changes one model field from the baseline; all other settings are shared.",
         "note": "Short debug runs compare execution and recorded metrics; they are not converged quality experiments.",
         "experiments": experiment_results,
@@ -123,8 +186,8 @@ def main() -> None:
     fields = [
         "variant", "changed_fields", "parameters", "train_documents", "validation_documents",
         "micro_batches", "optimizer_updates", "train_loss", "validation_loss",
-        "validation_loss_delta_from_baseline", "tokens_per_second", "train_duration_seconds",
-        "peak_gpu_memory_mb",
+        "training_token_budget", "validation_loss_delta_from_baseline", "tokens_per_second",
+        "train_duration_seconds", "peak_gpu_memory_mb", "training_token_budget",
     ]
     with csv_path.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields)
@@ -140,12 +203,14 @@ def main() -> None:
                     "validation_documents": item["validation_documents"],
                     "micro_batches": item["micro_batches"],
                     "optimizer_updates": item["optimizer_updates"],
+                    "training_token_budget": item["training_token_budget"],
                     "train_loss": metrics["train_loss"],
                     "validation_loss": metrics["validation_loss"],
                     "validation_loss_delta_from_baseline": item["validation_loss_delta_from_baseline"],
                     "tokens_per_second": metrics["tokens_per_second"],
                     "train_duration_seconds": metrics["train_duration_seconds"],
                     "peak_gpu_memory_mb": metrics["peak_gpu_memory_mb"],
+                    "training_token_budget": item["training_token_budget"],
                 }
             )
     print(json.dumps({"output": str(output), "csv": str(csv_path), "experiments": experiment_results}, indent=2))
