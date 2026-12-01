@@ -1,0 +1,116 @@
+prompt,reference_response,generated_text,generated_tokens,eos_stopped,max_length_stopped,context_limit_reached,nonempty_text,unique_word_ratio,repeated_word_ratio,repeated_trigram_rate,prompt_word_overlap_precision,reference_word_overlap_precision,alphanumeric_character_fraction,has_sentence_punctuation
+"<bos>
+<user>
+Answer using only the supplied context.
+
+Context: The blue bus leaves at 8:15 in the morning. Question: When does the blue bus leave?
+<assistant>
+",The blue bus leaves at 8:15 in the morning.,"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+",16,False,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,False
+"<bos>
+<user>
+Rewrite the sentence in simpler language.
+
+The child was exhausted after the lengthy journey.
+<assistant>
+",The child was very tired after the long trip.,"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+",16,False,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,False
+"<bos>
+<user>
+Complete the sentence with one short sentence.
+
+Rain tapped softly on the cabin roof, and then
+<assistant>
+",A little bird landed beside the door.,"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+",16,False,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,False
+"<bos>
+<user>
+Format the items as a comma-separated list.
+
+apples pears plums
+<assistant>
+","apples, pears, plums","
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+",16,False,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,False
+"<bos>
+<user>
+Write a short story about a cat.
+
+Keep it to two sentences.
+<assistant>
+","Milo the cat followed a red leaf through the garden. At sunset, he curled up beside the warm kitchen window.","
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+",16,False,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,False

@@ -73,7 +73,7 @@ Build and check the model one component at a time:
 ## Phase 8: Evaluate and Compare
 
 - [x] Calculate validation and test loss and perplexity.
-- [ ] Evaluate generated text for coherence, repetition, prompt relevance, and EOS behavior.
+- [x] Evaluate generated text for coherence, repetition, prompt relevance, and EOS behavior.
 - [ ] Record model and generation settings for each evaluation.
 - [ ] Benchmark training speed, inference speed, and GPU memory usage.
 - [ ] Compare experiments such as KV cache on/off, FP32/FP16, and full fine-tuning/LoRA.

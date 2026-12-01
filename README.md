@@ -280,6 +280,16 @@ Evaluate a reproducible sample from both saved splits and write JSON and CSV rep
 
 Omit `--max-documents` to evaluate every document in both splits. Loss is token-weighted cross-entropy; perplexity is `exp(loss)`. The recorded seeded 256-document-per-split CPU sample scored validation loss 66.20 (perplexity `5.64e28`) and test loss 66.21 (perplexity `5.71e28`). These very high values reflect the model's short, exploratory pretraining run and do not indicate useful language-model quality. Results and token counts are in [`evaluation/results/lm_metrics.json`](evaluation/results/lm_metrics.json) and [`evaluation/results/lm_metrics.csv`](evaluation/results/lm_metrics.csv).
 
+### Inspect generated text quality signals
+
+Run greedy generation for each prepared prompt and record the text, EOS/length stop reason, repeated-word and trigram rates, lexical overlap with the prompt and reference response, and basic readability signals:
+
+```powershell
+.\.venv\Scripts\python.exe -m evaluation.evaluate_generation data/instructions_prepared.jsonl tokenizer/tokenizer.json experiments/medium_run/minigpt-medium_checkpoint.pt evaluation/results/generation_quality.json --model-config configs/medium.yaml --max-new-tokens 16 --seed 42
+```
+
+These overlap and readability measures are transparent heuristics, not semantic coherence judgments. In the recorded five-prompt run, all continuations were whitespace-only, all stopped at the 16-token limit, and none emitted EOS. The result indicates that the current checkpoint is not yet generating useful text. Per-prompt details and aggregate heuristic metrics are in [`evaluation/results/generation_quality.json`](evaluation/results/generation_quality.json) and [`evaluation/results/generation_quality.csv`](evaluation/results/generation_quality.csv).
+
 ### Run a debug pretraining session
 
 Run a small reproducible end-to-end session before attempting longer training:
