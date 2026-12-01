@@ -270,6 +270,14 @@ Benchmark latency, throughput, and memory on a saved checkpoint with:
 
 The report stores the complete model configuration, checkpoint/tokenizer paths, prompt, decoding options, seed, and per-mode median/min/max latency and tokens per second. CUDA runs also record measured peak allocated and reserved memory. On CPU, it records exact model parameter bytes and an estimated KV-cache tensor size because PyTorch does not provide a portable CPU tensor allocator peak. The recorded five-run CPU benchmark generated 32 tokens at a median 143.24 tokens/s without caching and 222.34 tokens/s with caching; the estimated cache was 700,416 bytes. See [`evaluation/results/generation_benchmark.json`](evaluation/results/generation_benchmark.json); benchmark results are machine-specific.
 
+Run the combined training/inference benchmark on the saved medium checkpoint and token stream:
+
+```powershell
+.\.venv\Scripts\python.exe -m evaluation.benchmark_performance experiments/medium_run/minigpt-medium_checkpoint.pt experiments/medium_run/tokens/train.bin tokenizer/tokenizer.json evaluation/results/performance_benchmark.json --model-config configs/medium.yaml --batch-size 2 --train-steps 5 --learning-rate 0.0003 --max-new-tokens 32 --inference-repeats 5 --prompt "Once upon a time" --seed 42
+```
+
+The training section reports update time and token throughput after one warm-up update. Inference compares greedy decoding with and without KV caching. CUDA runs record peak allocated and reserved memory; this workspace has CPU-only PyTorch, so its report has null CUDA peaks and records exact model parameter bytes plus estimated cache bytes. The recorded run processed training tokens at 1,909 tokens/s; inference measured 142.90 tokens/s without caching and 208.66 tokens/s with caching. Full settings and results are in [`evaluation/results/performance_benchmark.json`](evaluation/results/performance_benchmark.json) and its CSV companion.
+
 ### Calculate validation/test loss and perplexity
 
 Evaluate a reproducible sample from both saved splits and write JSON and CSV reports:

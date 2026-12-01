@@ -75,7 +75,7 @@ Build and check the model one component at a time:
 - [x] Calculate validation and test loss and perplexity.
 - [x] Evaluate generated text for coherence, repetition, prompt relevance, and EOS behavior.
 - [x] Record model and generation settings for each evaluation.
-- [ ] Benchmark training speed, inference speed, and GPU memory usage.
+- [x] Benchmark training speed, inference speed, and GPU memory usage.
 - [ ] Compare experiments such as KV cache on/off, FP32/FP16, and full fine-tuning/LoRA.
 - [ ] Save results in JSON and CSV.
 

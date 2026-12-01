@@ -1,0 +1,4 @@
+benchmark,steps,warmup_steps,tokens_processed,duration_seconds,seconds_per_step,tokens_per_second,peak_cuda_allocated_bytes,peak_cuda_reserved_bytes,precision,optimizer,learning_rate,use_kv_cache,runs,generated_tokens_per_run,latency_seconds
+training,5,1,2560,1.3408468999987235,0.2681693799997447,1909.2410923293608,,,fp32,AdamW,0.0003,,,,
+inference,,,,,,142.90173585826693,,,,,,False,5,"[32, 32, 32, 32, 32]","{'median': 0.22393009999359492, 'min': 0.20924470000318252, 'max': 0.2631093000090914}"
+inference,,,,,,208.6626290346729,,,,,,True,5,"[32, 32, 32, 32, 32]","{'median': 0.15335760000743903, 'min': 0.13977240001258906, 'max': 0.19239870000455994}"

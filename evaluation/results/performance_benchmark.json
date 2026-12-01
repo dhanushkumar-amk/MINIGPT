@@ -1,0 +1,93 @@
+{
+  "model": "minigpt-medium",
+  "model_config_path": "configs/medium.yaml",
+  "model_config": {
+    "name": "minigpt-medium",
+    "vocab_size": 8192,
+    "context_length": 256,
+    "hidden_size": 384,
+    "num_layers": 6,
+    "num_heads": 6,
+    "intermediate_size": 1536,
+    "dropout": 0.1,
+    "bias": true,
+    "tie_embeddings": true,
+    "activation": "gelu",
+    "normalization": "layernorm",
+    "positional_encoding": "learned"
+  },
+  "checkpoint": "experiments/medium_run/minigpt-medium_checkpoint.pt",
+  "tokenizer": "tokenizer/tokenizer.json",
+  "training_data": "experiments/medium_run/tokens/train.bin",
+  "device": "cpu",
+  "training": {
+    "steps": 5,
+    "warmup_steps": 1,
+    "tokens_processed": 2560,
+    "duration_seconds": 1.3408468999987235,
+    "seconds_per_step": 0.2681693799997447,
+    "tokens_per_second": 1909.2410923293608,
+    "peak_cuda_allocated_bytes": null,
+    "peak_cuda_reserved_bytes": null,
+    "precision": "fp32",
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "batch_size": 2,
+    "sequence_length": 256
+  },
+  "inference": {
+    "prompt": "Once upon a time",
+    "prompt_tokens": 7,
+    "max_new_tokens": 32,
+    "decoding": "greedy",
+    "temperature": 0.0,
+    "eos_stopping": false,
+    "repeats": 5,
+    "results": [
+      {
+        "use_kv_cache": false,
+        "runs": 5,
+        "generated_tokens_per_run": [
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "latency_seconds": {
+          "median": 0.22393009999359492,
+          "min": 0.20924470000318252,
+          "max": 0.2631093000090914
+        },
+        "tokens_per_second": 142.90173585826693,
+        "peak_cuda_allocated_bytes": null,
+        "peak_cuda_reserved_bytes": null
+      },
+      {
+        "use_kv_cache": true,
+        "runs": 5,
+        "generated_tokens_per_run": [
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "latency_seconds": {
+          "median": 0.15335760000743903,
+          "min": 0.13977240001258906,
+          "max": 0.19239870000455994
+        },
+        "tokens_per_second": 208.6626290346729,
+        "peak_cuda_allocated_bytes": null,
+        "peak_cuda_reserved_bytes": null
+      }
+    ]
+  },
+  "memory": {
+    "peak_cuda_memory_measured": false,
+    "model_parameter_bytes": 55566336,
+    "kv_cache_bytes_estimate": 700416,
+    "cpu_note": "CUDA memory metrics are null on CPU; parameter/cache tensor sizes are exact, but CPU allocator peak is not measured."
+  }
+}
