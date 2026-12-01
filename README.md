@@ -1,0 +1,74 @@
+﻿# MiniGPT
+
+MiniGPT is an educational, end-to-end project for building a small GPT-style decoder-only Transformer from scratch with PyTorch. The project is designed to make the language-model pipeline practical to study: prepare text data, train a tokenizer, implement and pretrain a model, fine-tune it, evaluate generation, and serve it through an API and playground.
+
+The initial target is a model of about 14 million parameters. The project plan targets an RTX 3050 with 8 GB VRAM and 32 GB RAM, but actual requirements depend on sequence length, batch size, precision, and training settings. Start with the debug configuration and measure resource use before scaling up.
+
+## Project status
+
+This repository is at the setup and planning stage. The model, data, training, inference, evaluation, API, and frontend modules are planned; they are not yet implemented. See [`plan.md`](plan.md) for the full product requirements and [`checklist.md`](checklist.md) for tracked milestones.
+
+## Model configurations
+
+| File | Layers | Hidden size | Heads | Context | Approx. parameters |
+|---|---:|---:|---:|---:|---:|
+| [`configs/debug.yaml`](configs/debug.yaml) | 2 | 128 | 4 | 128 | 1.5M |
+| [`configs/small.yaml`](configs/small.yaml) | 4 | 256 | 4 | 256 | 5.3M |
+| [`configs/medium.yaml`](configs/medium.yaml) | 6 | 384 | 6 | 256 | 13.9M |
+| [`configs/large.yaml`](configs/large.yaml) | 8 | 512 | 8 | 512 | 29.7M |
+
+All configurations currently use an 8,192-token vocabulary, four-times-width feed-forward layers, learned positional embeddings, GELU, LayerNorm, and tied input/output embeddings.
+
+## Requirements
+
+- Python 3.11
+- Packages listed in [`requirements.txt`](requirements.txt)
+- Git
+- A CUDA-capable GPU is optional; the installed PyTorch build may be CPU-only depending on how PyTorch was installed.
+
+## Setup
+
+From the repository root in PowerShell:
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+If PowerShell blocks activation, run the environment's Python directly instead:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+To check the interpreter and PyTorch device support:
+
+```powershell
+python --version
+python -c "import torch; print(torch.__version__); print('CUDA available:', torch.cuda.is_available())"
+```
+
+The current development environment was installed with Python 3.11.9 and PyTorch 2.15.0 CPU-only. For GPU training, install a PyTorch build compatible with your installed NVIDIA driver and CUDA support, following the official PyTorch installation selector.
+
+## Planned workflow
+
+1. Prepare and deduplicate TinyStories or another documented text dataset.
+2. Create reproducible training, validation, and test splits.
+3. Train and save the custom BPE tokenizer.
+4. Implement and check the debug model before training larger variants.
+5. Pretrain, save checkpoints, and track experiments.
+6. Add supervised fine-tuning and optional LoRA experiments.
+7. Implement generation, evaluation, and KV caching.
+8. Add the FastAPI service and frontend after the training and inference pipelines work.
+
+Commands for these stages will be added as the corresponding modules are implemented.
+
+## Data sources and licenses
+
+Dataset licenses apply to the data, not automatically to the MiniGPT code. Review the license and usage terms for each specific dataset configuration before downloading, using, or redistributing it. Keep the source, revision/configuration, license, and any required attribution with the recorded dataset metadata. See [`DATA_SOURCES.md`](DATA_SOURCES.md) for the current data-source register.
+
+## License
+
+The MiniGPT project plan specifies MIT for original project code. A `LICENSE` file should be added before distributing the repository. Dataset and third-party component terms remain separate and must be followed independently.

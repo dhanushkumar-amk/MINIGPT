@@ -7,8 +7,8 @@ Based on `plan.md`, this checklist breaks the project into phases. Check off eac
 - [x] Create the project folders for `data`, `tokenizer`, `model`, `training`, `inference`, `evaluation`, `api`, and `frontend`.
 - [x] Set up Python 3.11 and install the core dependencies: PyTorch, NumPy, Hugging Face Datasets, FastAPI, and Pytest.
 - [x] Add configuration files for the debug, small, medium, and large models.
-- [ ] Add a README with setup instructions and an overview of the project.
-- [ ] Record the data sources and their licenses.
+- [x] Add a README with setup instructions and an overview of the project.
+- [x] Record the data sources and their licenses.
 
 ## Phase 2: Prepare the Data
 
@@ -134,6 +134,7 @@ For a manageable first milestone, focus on the early pipeline:
 6. Generate a sample and calculate validation loss.
 
 Then expand to MiniGPT-M, fine-tuning, evaluation, and deployment.
+
 
 
 
