@@ -30,7 +30,12 @@ def main() -> None:
     parser.add_argument("tokenizer", help="Saved BPE tokenizer JSON")
     parser.add_argument("prompt")
     parser.add_argument("--model-config", default="configs/medium.yaml")
-    parser.add_argument("--max-new-tokens", type=int, default=64)
+    parser.add_argument(
+        "--max-new-tokens",
+        type=int,
+        default=64,
+        help="Maximum continuation tokens; generation also stops at EOS or context limit",
+    )
     parser.add_argument("--temperature", type=float, default=0.0, help="0 selects greedy decoding")
     parser.add_argument("--top-k", type=int, default=None)
     parser.add_argument("--top-p", type=float, default=1.0)

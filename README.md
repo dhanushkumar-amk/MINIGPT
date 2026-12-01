@@ -252,7 +252,7 @@ Generate a continuation from a saved checkpoint:
 .\.venv\Scripts\python.exe -m inference.generate experiments/medium_run/minigpt-medium_checkpoint.pt tokenizer/tokenizer.json "Once upon a time" --model-config configs/medium.yaml --max-new-tokens 64
 ```
 
-The checkpoint and tokenizer must use the same model configuration and vocabulary. Greedy decoding is the default. For stochastic sampling, set a positive temperature and optionally restrict candidates or discourage repeats:
+The checkpoint and tokenizer must use the same model configuration and vocabulary. Generation stops when it produces the tokenizer's `<eos>` token or reaches `--max-new-tokens`; the model context length is also a hard upper limit. Greedy decoding is the default. For stochastic sampling, set a positive temperature and optionally restrict candidates or discourage repeats:
 
 ```powershell
 .\.venv\Scripts\python.exe -m inference.generate experiments/medium_run/minigpt-medium_checkpoint.pt tokenizer/tokenizer.json "Once upon a time" --max-new-tokens 64 --temperature 0.8 --top-k 40 --top-p 0.9 --repetition-penalty 1.1 --seed 42

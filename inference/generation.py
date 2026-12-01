@@ -63,7 +63,8 @@ def generate_tokens(
     """Generate tokens with temperature, top-k/top-p and repetition controls.
 
     Temperature zero selects greedy decoding. The returned tensor includes the
-    prompt and generation, and generation is capped at the model context length.
+    prompt and generation. Generation stops after ``max_new_tokens``, when EOS
+    is generated for every batch item, or when the model context is full.
     """
     if input_ids.ndim != 2 or input_ids.shape[1] == 0:
         raise ValueError("input_ids must have shape (batch_size, nonzero sequence_length)")
@@ -86,6 +87,8 @@ def generate_tokens(
     generated = input_ids
     finished = torch.zeros(input_ids.shape[0], dtype=torch.bool, device=input_ids.device)
     try:
+        # The new-token limit is independent of the prompt size, but the model
+        # cannot process a sequence longer than its configured context window.
         steps = min(max_new_tokens, context_length - input_ids.shape[1])
         for _ in range(steps):
             logits = model(generated[:, -context_length:])[:, -1, :]
@@ -99,6 +102,8 @@ def generate_tokens(
                 generator=generator,
             )
             if eos_token_id is not None:
+                # Keep finished batch rows stable while the remaining rows
+                # continue. A single prompt stops immediately on EOS.
                 next_ids = torch.where(finished, eos_token_id, next_ids)
                 finished |= next_ids.eq(eos_token_id)
             generated = torch.cat((generated, next_ids.unsqueeze(1)), dim=1)
