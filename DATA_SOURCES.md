@@ -8,7 +8,7 @@ This register records planned sources. Confirm the license and terms for the exa
 | [WikiText](https://huggingface.co/datasets/Salesforce/wikitext) | Optional language-modeling experiments | Verify the dataset card and source text terms for the selected configuration and revision. | Optional source; not selected or downloaded. |
 | Public-domain books | Optional text experiments | Check public-domain status in the relevant jurisdiction and verify source edition and hosting terms. | Record title, author, edition, source, and status for each work. |
 | Domain-specific text | Optional experiments | Depends on the source and permissions for the particular collection. | Obtain and record permission or applicable license before use. |
-| Instruction datasets | Supervised fine-tuning | Depends on the selected dataset; review its license, terms, and attribution requirements. | No specific instruction dataset has been selected. |
+| Project-authored instruction examples | Supervised fine-tuning | Original examples created for this project; no third-party instruction dataset is included. | `data/instructions_seed.jsonl`, `data/instructions_ai_prepared.jsonl`, and `data/instructions_ai_focused_prepared.jsonl`. The focused file repeats the “what is ai” prompt for a narrow demonstration; it is not a general assistant dataset. |
 
 ## Dataset intake record
 

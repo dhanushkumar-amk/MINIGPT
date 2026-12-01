@@ -84,11 +84,11 @@ function App() {
 
 function Playground({ model, online }: { model: Record<string, any> | null; online: boolean }) {
   const [prompt, setPrompt] = useState('Once upon a time, in a quiet forest')
-  const [temperature, setTemperature] = useState(0.8)
+  const [temperature, setTemperature] = useState(0.3)
   const [topP, setTopP] = useState(0.92)
   const [topK, setTopK] = useState('40')
   const [maxTokens, setMaxTokens] = useState(100)
-  const [repetition, setRepetition] = useState(1)
+  const [repetition, setRepetition] = useState(1.05)
   const [output, setOutput] = useState('')
   const [metrics, setMetrics] = useState<Metric | null>(null)
   const [busy, setBusy] = useState(false)

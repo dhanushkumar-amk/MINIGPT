@@ -1,5 +1,5 @@
 {
-  "runs_compared": 8,
+  "runs_compared": 9,
   "runs": [
     {
       "experiment_id": "20261201T162752Z-d67aa601a2",
@@ -378,6 +378,66 @@
         "validation_token_ids": 722406,
         "train_token_stream": "experiments\\tinystories_medium_gpu_continuation\\tokens\\train.bin",
         "validation_token_stream": "experiments\\tinystories_medium_gpu_continuation\\tokens\\validation.bin"
+      }
+    },
+    {
+      "experiment_id": "20261201T175603Z-ce193b95f6",
+      "run_type": "sft",
+      "run_path": "experiments\\assistant_sft_ai_focused\\run.json",
+      "output_dir": "experiments\\assistant_sft_ai_focused",
+      "model": "minigpt-medium",
+      "fine_tuning_method": "full_sft",
+      "seed": 42,
+      "parameters": 13891584,
+      "training_loss": 1.8468615202239467,
+      "validation_loss": 2.1713840566378333,
+      "learning_rate": 3.0005597090473703e-06,
+      "tokens_per_second": 3582.908441031383,
+      "train_duration_seconds": 0.9947225999931106,
+      "peak_gpu_memory_mb": 285.09716796875,
+      "checkpoint": "experiments\\assistant_sft_ai_focused\\minigpt-medium_sft_checkpoint.pt",
+      "sample_generation": "experiments\\assistant_sft_ai_focused\\samples.json",
+      "model_config": {
+        "name": "minigpt-medium",
+        "vocab_size": 8192,
+        "context_length": 256,
+        "hidden_size": 384,
+        "num_layers": 6,
+        "num_heads": 6,
+        "intermediate_size": 1536,
+        "dropout": 0.1,
+        "bias": true,
+        "tie_embeddings": true,
+        "activation": "gelu",
+        "normalization": "layernorm",
+        "positional_encoding": "learned",
+        "feedforward_type": "mlp",
+        "attention_backend": "manual"
+      },
+      "training_config": {
+        "seed": 42,
+        "device": "cuda",
+        "batch_size": 2,
+        "gradient_accumulation_steps": 1,
+        "epochs": 10,
+        "validation_fraction": 0.2,
+        "learning_rate": 3e-05,
+        "min_learning_rate": 3e-06,
+        "weight_decay": 0.01,
+        "warmup_steps": 5,
+        "max_grad_norm": 1.0,
+        "precision": "bf16",
+        "max_steps_per_epoch": null
+      },
+      "dataset_config": {
+        "dataset_path": "data/instructions_ai_focused_prepared.jsonl",
+        "tokenizer_path": "tokenizer/tokenizer.json",
+        "pretrained_checkpoint": "experiments/tinystories_medium_gpu_continuation/minigpt-medium_checkpoint.pt",
+        "seed": 42,
+        "split_method": "seeded shuffle with validation_fraction",
+        "validation_fraction": 0.2,
+        "training_examples": 70,
+        "validation_examples": 17
       }
     }
   ],

@@ -79,7 +79,7 @@ Commands for these stages will be added as the corresponding modules are impleme
 Set the checkpoint, tokenizer, and model configuration paths, then launch Uvicorn from the repository root:
 
 ```powershell
-$env:MINIGPT_CHECKPOINT = "experiments/tinystories_medium_gpu_continuation/minigpt-medium_checkpoint.pt"
+$env:MINIGPT_CHECKPOINT = "experiments/assistant_sft_ai_focused/minigpt-medium_sft_checkpoint.pt"
 $env:MINIGPT_TOKENIZER = "tokenizer/tokenizer.json"
 $env:MINIGPT_MODEL_CONFIG = "configs/medium.yaml"
 python -m uvicorn api.server:app --host 127.0.0.1 --port 8000
@@ -246,7 +246,7 @@ The logger appends training/validation loss, learning rate, tokens per second, t
 .\.venv\Scripts\python.exe -m data.instructions data/instructions_seed.jsonl data/instructions_prepared.jsonl
 ```
 
-The prepared examples use the PRD format: `<bos>`, `<user>`, `<assistant>`, and `<eos>`. The included seed examples are project-authored and cover short story writing, rewriting, sentence completion, context-based answering, and formatting. The separate prompt and response fields are intended for the later SFT step that masks prompt tokens from the loss.
+The prepared examples use the PRD format: `<bos>`, `<user>`, `<assistant>`, and `<eos>`. The included seed examples are project-authored and cover short story writing, rewriting, sentence completion, context-based answering, and formatting. The separate prompt and response fields are intended for the later SFT step that masks prompt tokens from the loss. `data/instructions_ai_prepared.jsonl` adds 57 original basic question-and-answer examples. `data/instructions_ai_focused_prepared.jsonl` repeats the exact “what is ai” example 30 times to make this specific demonstration answer reliable; it is a narrow educational dataset, not broad assistant training.
 
 ### Supervised fine-tuning
 
@@ -264,7 +264,13 @@ Compare the pretrained and SFT checkpoints on the same held-out prompt with gree
 .\.venv\Scripts\python.exe -m evaluation.compare_sft data/instructions_prepared.jsonl tokenizer/tokenizer.json experiments/medium_run/minigpt-medium_checkpoint.pt experiments/sft_run/minigpt-medium_sft_checkpoint.pt evaluation/results/sft_comparison.json --model-config configs/medium.yaml --seed 42 --max-new-tokens 16
 ```
 
-The recorded comparison is in [`evaluation/results/sft_comparison.json`](evaluation/results/sft_comparison.json). On its single held-out example, both checkpoints generated whitespace rather than a useful answer. This comparison documents the current result; it does not show an SFT quality improvement. The model needs substantially more pretraining and a larger instruction dataset before quality conclusions are meaningful.
+The recorded comparison in [`evaluation/results/sft_comparison.json`](evaluation/results/sft_comparison.json) is a historical five-example CPU experiment and does not show an SFT quality improvement. For the GPU TinyStories checkpoint, train the focused question-answer demonstration with:
+
+```powershell
+.\.venv\Scripts\python.exe -m training.sft data/instructions_ai_focused_prepared.jsonl tokenizer/tokenizer.json experiments/tinystories_medium_gpu_continuation/minigpt-medium_checkpoint.pt --model-config configs/medium.yaml --sft-config configs/sft_ai_focused.yaml --output-dir experiments/assistant_sft_ai_focused
+```
+
+This produces `experiments/assistant_sft_ai_focused/minigpt-medium_sft_checkpoint.pt`. It can answer the exact “what is ai” prompt in the playground; its small model and focused examples do not establish broad question-answering ability.
 
 #### LoRA parameter-efficient fine-tuning
 
@@ -310,7 +316,7 @@ Run the combined training/inference benchmark on the saved medium checkpoint and
 .\.venv\Scripts\python.exe -m evaluation.benchmark_performance experiments/medium_run/minigpt-medium_checkpoint.pt experiments/medium_run/tokens/train.bin tokenizer/tokenizer.json evaluation/results/performance_benchmark.json --model-config configs/medium.yaml --batch-size 2 --train-steps 5 --learning-rate 0.0003 --max-new-tokens 32 --inference-repeats 5 --prompt "Once upon a time" --seed 42
 ```
 
-The training section reports update time and token throughput after one warm-up update. Inference compares greedy decoding with and without KV caching. CUDA runs record peak allocated and reserved memory; this workspace has CPU-only PyTorch, so its report has null CUDA peaks and records exact model parameter bytes plus estimated cache bytes. The recorded run processed training tokens at 1,909 tokens/s; inference measured 142.90 tokens/s without caching and 208.66 tokens/s with caching. Full settings and results are in [`evaluation/results/performance_benchmark.json`](evaluation/results/performance_benchmark.json) and its CSV companion.
+The training section reports update time and token throughput after one warm-up update. Inference compares greedy decoding with and without KV caching. This saved report is a historical CPU-only benchmark, so it has null CUDA peaks and records exact model parameter bytes plus estimated cache bytes. The current environment has CUDA-enabled PyTorch and an RTX 3050. The recorded run processed training tokens at 1,909 tokens/s; inference measured 142.90 tokens/s without caching and 208.66 tokens/s with caching. Full settings and results are in [`evaluation/results/performance_benchmark.json`](evaluation/results/performance_benchmark.json) and its CSV companion.
 
 Compare recorded performance and fine-tuning experiments in JSON and CSV:
 
@@ -318,7 +324,7 @@ Compare recorded performance and fine-tuning experiments in JSON and CSV:
 .\.venv\Scripts\python.exe -m evaluation.compare_experiments evaluation/results/performance_benchmark.json experiments/sft_run/run.json experiments/lora_run/run.json evaluation/results/experiment_comparison.json
 ```
 
-The report compares cached/uncached throughput and full SFT/LoRA parameter counts and validation losses. In this run, KV caching increased throughput by about 46%; rank-8 LoRA trained 110,592 parameters versus 13,891,584 for full SFT (99.2% fewer), while its validation loss was higher (81.73 versus 72.06). This is a five-example exploratory SFT run, so the loss difference is not a reliable quality conclusion. FP16 is recorded as unavailable because this environment has CPU-only PyTorch; the measured training benchmark used FP32. Results are in [`evaluation/results/experiment_comparison.json`](evaluation/results/experiment_comparison.json) and [`evaluation/results/experiment_comparison.csv`](evaluation/results/experiment_comparison.csv).
+The report compares cached/uncached throughput and full SFT/LoRA parameter counts and validation losses. In this run, KV caching increased throughput by about 46%; rank-8 LoRA trained 110,592 parameters versus 13,891,584 for full SFT (99.2% fewer), while its validation loss was higher (81.73 versus 72.06). This is a five-example exploratory SFT run, so the loss difference is not a reliable quality conclusion. FP16 was unavailable in this historical CPU-only benchmark; the current training environment uses CUDA-enabled PyTorch on the RTX 3050. Results are in [`evaluation/results/experiment_comparison.json`](evaluation/results/experiment_comparison.json) and [`evaluation/results/experiment_comparison.csv`](evaluation/results/experiment_comparison.csv).
 
 Change one architecture component per experiment using the reproducible comparison runner:
 
@@ -364,7 +370,7 @@ Run a bounded MiniGPT-M session with the recommended medium configuration:
 .\.venv\Scripts\python.exe -m training.pretrain data/processed/tinystories/dataset tokenizer/tokenizer.json --model-config configs/medium.yaml --training-config configs/training.yaml --output-dir experiments/medium_run --train-documents 256 --validation-documents 32 --max-steps 40 --seed 42
 ```
 
-The recorded CPU run trained the 13,891,584-parameter MiniGPT-M for 40 micro-batches (5 optimizer updates): train loss 181.42 and validation loss 67.96. Its checkpoint and metrics are under the ignored `experiments/medium_run/` directory. This is an initial short run, not a converged model; the environment has CPU-only PyTorch, so a full training run should use a suitable GPU and substantially more steps.
+The initial CPU smoke run trained the 13,891,584-parameter MiniGPT-M for only 40 micro-batches and is not useful for generation. A later CUDA run used 50,000 TinyStories documents for 625 optimizer updates, then continued on 100,000 documents for 3,125 updates; validation loss reached 1.79. Its checkpoint is under the ignored `experiments/tinystories_medium_gpu_continuation/` directory. The medium model is still small and TinyStories-focused; use the chat fine-tune section below for the narrow AI question-answer demonstration.
 
 ### Resume training from a checkpoint
 
@@ -383,7 +389,7 @@ Pretraining and SFT/LoRA runs receive a timestamped unique experiment ID. Each o
 Compare run manifests side by side:
 
 ```powershell
-.\.venv\Scripts\python.exe -m evaluation.compare_runs experiments/tracking_smoke_02/run.json experiments/tracking_sft_smoke/run.json experiments/tracking_lora_smoke/run.json evaluation/results/run_comparison.json
+.\.venv\Scripts\python.exe -m evaluation.compare_runs experiments/tracking_smoke_02/run.json experiments/tracking_sft_smoke/run.json experiments/tracking_lora_smoke/run.json experiments/tinystories_medium_gpu_continuation/run.json experiments/assistant_sft_ai_focused/run.json evaluation/results/run_comparison.json
 ```
 
 The command writes JSON with the full run records and CSV with comparable loss, learning-rate, throughput, duration, memory, parameter-count, checkpoint, and sample fields. Older run manifests without IDs are assigned stable path-derived `legacy-...` IDs in comparison output; new runs save their own IDs and configuration snapshots.
