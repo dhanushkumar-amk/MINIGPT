@@ -1,0 +1,59 @@
+{
+  "tokenizer": "tokenizer/tokenizer.json",
+  "vocabulary_size": 8192,
+  "seed": 42,
+  "max_documents_per_split": 1000,
+  "splits": {
+    "train": {
+      "documents_measured": 1000,
+      "characters": 885572,
+      "utf8_bytes": 886996,
+      "tokens": 356817,
+      "tokens_per_document": 356.817,
+      "characters_per_token": 2.481866054588206,
+      "utf8_bytes_per_token": 2.485856895831757,
+      "token_to_character_ratio": 0.40292263079681834,
+      "exact_round_trip_documents": 1000,
+      "round_trip_accuracy": 1.0,
+      "encoding_seconds": 1.064371199987363,
+      "encoding_documents_per_second": 939.521851034557,
+      "encoding_tokens_per_second": 335237.3683205975,
+      "decoding_seconds": 0.04542479998781346,
+      "decoding_tokens_per_second": 7855114.388962124
+    },
+    "validation": {
+      "documents_measured": 1000,
+      "characters": 882283,
+      "utf8_bytes": 883722,
+      "tokens": 355140,
+      "tokens_per_document": 355.14,
+      "characters_per_token": 2.4843244917497325,
+      "utf8_bytes_per_token": 2.4883764149349554,
+      "token_to_character_ratio": 0.40252390672834,
+      "exact_round_trip_documents": 1000,
+      "round_trip_accuracy": 1.0,
+      "encoding_seconds": 1.010849500002223,
+      "encoding_documents_per_second": 989.26694824284,
+      "encoding_tokens_per_second": 351328.26399896224,
+      "decoding_seconds": 0.04531089999363758,
+      "decoding_tokens_per_second": 7837849.172050604
+    },
+    "test": {
+      "documents_measured": 1000,
+      "characters": 908660,
+      "utf8_bytes": 910390,
+      "tokens": 366202,
+      "tokens_per_document": 366.202,
+      "characters_per_token": 2.4813081304853606,
+      "utf8_bytes_per_token": 2.486032299113604,
+      "token_to_character_ratio": 0.4030132282702001,
+      "exact_round_trip_documents": 1000,
+      "round_trip_accuracy": 1.0,
+      "encoding_seconds": 1.2244398000038927,
+      "encoding_documents_per_second": 816.7000125255818,
+      "encoding_tokens_per_second": 299077.1779868931,
+      "decoding_seconds": 0.04780860000755638,
+      "decoding_tokens_per_second": 7659751.591599002
+    }
+  }
+}

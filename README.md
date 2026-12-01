@@ -117,6 +117,16 @@ text = tokenizer.decode(token_ids)
 ```
 
 The tokenizer implementation and defaults are in [`tokenizer/bpe.py`](tokenizer/bpe.py) and [`configs/tokenizer.yaml`](configs/tokenizer.yaml).
+
+### Measure tokenizer efficiency
+
+Evaluate a seeded sample from each saved split and write a JSON report:
+
+```powershell
+.\.venv\Scripts\python.exe -m tokenizer.evaluate data/processed/tinystories/dataset tokenizer/tokenizer.json evaluation/results/tokenizer_efficiency.json --max-documents 1000 --seed 42
+```
+
+The report includes token counts, characters and UTF-8 bytes per token, exact round-trip accuracy, and encoding/decoding throughput. On the recorded 1,000-document samples, this 8,192-token tokenizer achieved 100% exact round-trip accuracy and averaged about 2.48 UTF-8 bytes per token. Encoding throughput ranged from about 299,000 to 351,000 tokens per second on this machine; treat timing as machine-specific. Full per-split results are in [`evaluation/results/tokenizer_efficiency.json`](evaluation/results/tokenizer_efficiency.json).
 ## Data sources and licenses
 
 Dataset licenses apply to the data, not automatically to the MiniGPT code. Review the license and usage terms for each specific dataset configuration before downloading, using, or redistributing it. Keep the source, revision/configuration, license, and any required attribution with the recorded dataset metadata. See [`DATA_SOURCES.md`](DATA_SOURCES.md) for the current data-source register.
