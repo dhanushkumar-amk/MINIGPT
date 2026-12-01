@@ -65,6 +65,20 @@ The current development environment was installed with Python 3.11.9 and PyTorch
 
 Commands for these stages will be added as the corresponding modules are implemented.
 
+
+## Loading local documents
+
+`data/load_documents.py` loads UTF-8 `.txt`, `.json`, and `.jsonl` files into a list of text documents. A text file is one document. JSON can contain one record, a list, or a `{"data": [...]}` object; records can be strings or objects with a `text` field. JSONL accepts one string or object per nonblank line. Use `text_field` when your JSON uses a different key.
+
+```python
+from data.load_documents import load_documents
+
+# Load one file, or all supported files from a directory.
+documents = load_documents("data/raw/my_corpus")
+
+# Recursively include subdirectories and use a custom JSON field.
+documents = load_documents("data/raw/my_corpus", recursive=True, text_field="content")
+```
 ## Data sources and licenses
 
 Dataset licenses apply to the data, not automatically to the MiniGPT code. Review the license and usage terms for each specific dataset configuration before downloading, using, or redistributing it. Keep the source, revision/configuration, license, and any required attribution with the recorded dataset metadata. See [`DATA_SOURCES.md`](DATA_SOURCES.md) for the current data-source register.
@@ -72,3 +86,4 @@ Dataset licenses apply to the data, not automatically to the MiniGPT code. Revie
 ## License
 
 The MiniGPT project plan specifies MIT for original project code. A `LICENSE` file should be added before distributing the repository. Dataset and third-party component terms remain separate and must be followed independently.
+
