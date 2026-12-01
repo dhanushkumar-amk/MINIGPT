@@ -127,6 +127,31 @@ Evaluate a seeded sample from each saved split and write a JSON report:
 ```
 
 The report includes token counts, characters and UTF-8 bytes per token, exact round-trip accuracy, and encoding/decoding throughput. On the recorded 1,000-document samples, this 8,192-token tokenizer achieved 100% exact round-trip accuracy and averaged about 2.48 UTF-8 bytes per token. Encoding throughput ranged from about 299,000 to 351,000 tokens per second on this machine; treat timing as machine-specific. Full per-split results are in [`evaluation/results/tokenizer_efficiency.json`](evaluation/results/tokenizer_efficiency.json).
+
+## Next-token dataset loader
+
+Encode a prepared split to a compact binary token stream. The example below encodes the training split only:
+
+```powershell
+.\.venv\Scripts\python.exe -m data.prepare_token_stream data/processed/tinystories/dataset train tokenizer/tokenizer.json data/tokenized/train.bin
+```
+
+Then create input/target batches. Each target contains the same token sequence shifted one position to the left relative to its input:
+
+```python
+import numpy as np
+from data.dataset import NextTokenDataset, create_dataloader
+
+dataset = NextTokenDataset(
+    "data/tokenized/train.bin",
+    context_length=128,
+    dtype=np.uint16,
+)
+loader = create_dataloader(dataset, batch_size=32, shuffle=True)
+input_ids, target_ids = next(iter(loader))
+```
+
+Token files are memory-mapped, so the full token stream is not loaded into RAM. Prepare validation and test files separately by replacing `train` with the desired split; use `shuffle=False` when creating evaluation loaders.
 ## Data sources and licenses
 
 Dataset licenses apply to the data, not automatically to the MiniGPT code. Review the license and usage terms for each specific dataset configuration before downloading, using, or redistributing it. Keep the source, revision/configuration, license, and any required attribution with the recorded dataset metadata. See [`DATA_SOURCES.md`](DATA_SOURCES.md) for the current data-source register.
