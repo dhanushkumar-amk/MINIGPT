@@ -124,6 +124,101 @@ Build the frontend after training and inference work:
 - [ ] Optionally package the project with Docker.
 - [ ] Publish the code and any shareable model artifacts.
 
+## Phase 14: Model Quality Improvement
+
+- [ ] Investigate repetitive text generation.
+- [ ] Verify instruction formatting and prompt-loss masking.
+- [ ] Improve technical pretraining data.
+- [ ] Implement continued pretraining on technical documents.
+- [ ] Compare full fine-tuning and LoRA.
+- [ ] Optimize temperature, top-k, top-p and repetition penalty.
+- [ ] Evaluate technical answers on held-out test data.
+- [ ] Evaluate retrieval accuracy and confidence thresholds.
+
+## Phase 15: Inference Engineering
+
+- [ ] Implement KV cache.
+- [ ] Implement separate prefill and decode phases.
+- [ ] Implement efficient KV cache memory management.
+- [ ] Integrate PyTorch Scaled Dot-Product Attention (SDPA).
+- [ ] Implement FP16 and BF16 inference.
+- [ ] Implement INT8 weight quantization.
+- [ ] Implement INT4 quantization (optional).
+- [ ] Implement request queuing.
+- [ ] Implement continuous batching.
+- [ ] Implement concurrent request handling.
+- [ ] Implement streaming request cancellation.
+
+## Phase 16: Modern Transformer Architecture
+
+- [ ] Implement Rotary Positional Embeddings (RoPE).
+- [ ] Implement RMSNorm.
+- [ ] Implement SwiGLU feed-forward network.
+- [ ] Implement Grouped Query Attention (GQA).
+- [ ] Implement configurable baseline and modern architectures.
+- [ ] Train and compare both architectures under matched budgets.
+
+## Phase 17: Evaluation and Benchmarking
+
+- [ ] Measure Time to First Token (TTFT).
+- [ ] Measure Time per Output Token (TPOT).
+- [ ] Measure inference tokens per second.
+- [ ] Measure training tokens per second.
+- [ ] Measure P50, P95 and P99 latency.
+- [ ] Measure peak GPU memory consumption.
+- [ ] Benchmark KV cache enabled vs disabled.
+- [ ] Benchmark manual attention vs SDPA.
+- [ ] Benchmark FP32 vs FP16 vs INT8.
+- [ ] Compare model size and quality after quantization.
+- [ ] Measure concurrent request throughput.
+- [ ] Measure validation loss and perplexity.
+- [ ] Measure repetition rate and technical answer accuracy.
+- [ ] Generate reproducible benchmark reports.
+
+## Phase 18: Training Infrastructure
+
+- [ ] Verify learning rate warmup and cosine scheduling.
+- [ ] Verify gradient accumulation and mixed precision.
+- [ ] Verify checkpoint resumption correctness.
+- [ ] Implement early stopping.
+- [ ] Implement configurable training experiments.
+- [ ] Implement automatic benchmark logging.
+- [ ] Implement training and inference GPU profiling.
+
+## Phase 19: Production Readiness
+
+- [ ] Implement OpenAI-compatible completion endpoints.
+- [ ] Implement API authentication and rate limiting.
+- [ ] Implement request validation and error handling.
+- [ ] Implement health and readiness endpoints.
+- [ ] Implement Prometheus metrics.
+- [ ] Implement unit and integration tests.
+- [ ] Implement inference load testing.
+- [ ] Add Docker support.
+- [ ] Implement GitHub Actions CI/CD.
+
+## Phase 20: Documentation and Resume Preparation
+
+- [ ] Create detailed system architecture diagrams.
+- [ ] Document training and fine-tuning methodology.
+- [ ] Publish model checkpoints on Hugging Face.
+- [ ] Create a model card with limitations.
+- [ ] Document benchmark methodology and results.
+- [ ] Add benchmark comparison charts to README.
+- [ ] Record a project demonstration video.
+- [ ] Write resume bullets using measured improvements.
+
+## Phase 21: Advanced CUDA Optimization (Later)
+
+- [ ] Learn CUDA programming fundamentals.
+- [ ] Profile GPU operations using NVIDIA tools.
+- [ ] Implement custom Triton kernels.
+- [ ] Implement optimized RMSNorm kernel.
+- [ ] Implement optimized SwiGLU kernel.
+- [ ] Implement kernel fusion.
+- [ ] Experiment with CUDA Graphs.
+- [ ] Benchmark custom kernels against PyTorch operations.
+
 ## Suggested Starting Order
 
 For a manageable first milestone, focus on the early pipeline:
