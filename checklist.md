@@ -104,6 +104,7 @@ After the baseline model works:
 - [x] Validate inputs and enforce context and generation limits.
 - [x] Support streaming generation.
 - [x] Return structured errors and generation metrics.
+- [x] Add optional TechQA lookup to ground matching technical questions and show the source record.
 
 ## Phase 12: Create the Playground
 

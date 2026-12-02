@@ -97,7 +97,7 @@ Fine-tune the TinyStories medium checkpoint on GPU when CUDA is available:
   --output-dir experiments/techqa_medium_sft_v2
 ```
 
-The 61-example test split was evaluated after fine-tuning. Validation loss fell from 4.78 to 4.37 over three epochs, but generated answers on the held-out set repeated fragments and were not usable. Results are in `experiments/techqa_medium_sft_v2/test_generation.json` (local experiment artifacts are ignored by Git). This shows that the dataset pipeline works; it does not make this small TinyStories model a reliable technical assistant. For accurate answers, the next step is retrieval over technical documents plus a model with stronger language pretraining.
+The 61-example test split was evaluated after fine-tuning. Validation loss fell from 4.78 to 4.37 over three epochs, but generated answers on the held-out set repeated fragments and were not usable. Results are in `experiments/techqa_medium_sft_v2/test_generation.json` (local experiment artifacts are ignored by Git). The playground therefore also has an opt-in **Search local TechQA support answers** option. On API startup, the server loads `data/raw/techqa/train.json` when present (override with `MINIGPT_TECHQA_PATH`). It retrieves a matching answer from the local TechQA records and displays its source; when there is no strong question-term match, generation falls back to the selected model. Retrieval only covers topics present in TechQA and is not general technical knowledge.
 
 ## Run the FastAPI service
 

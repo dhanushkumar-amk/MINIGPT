@@ -16,6 +16,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 from fastapi.middleware.cors import CORSMiddleware
 
+from data.techqa_retrieval import TechQARetriever
 from inference.generation import generate_tokens
 from model import GPTConfig, GPTModel
 from tokenizer.bpe import BytePairTokenizer
@@ -31,6 +32,7 @@ class GenerationRequest(BaseModel):
     top_p: float = Field(default=1.0, gt=0.0, le=1.0)
     repetition_penalty: float = Field(default=1.0, gt=0.0, le=5.0)
     seed: int | None = None
+    use_techqa_retrieval: bool = False
 
 
 class ChatMessage(BaseModel):
@@ -119,6 +121,12 @@ def create_app(
         app.state.device = resolved_device
         app.state.checkpoint = checkpoint_value
         app.state.model_info = checkpoint.get("extra", {})
+        import os
+
+        techqa_path = Path(os.getenv("MINIGPT_TECHQA_PATH", "data/raw/techqa/train.json"))
+        app.state.techqa_retriever = (
+            TechQARetriever.load(techqa_path) if techqa_path.is_file() else None
+        )
         app.state.max_context_tokens = min(max_context_tokens or config.context_length, config.context_length)
         app.state.max_generation_tokens = max_generation_tokens
         yield
@@ -216,6 +224,7 @@ def create_app(
             "device": request.app.state.device,
             "checkpoint": request.app.state.checkpoint,
             "checkpoint_metadata": request.app.state.model_info,
+            "techqa_retrieval_available": request.app.state.techqa_retriever is not None,
         }
 
     @app.get("/dashboard/data")
@@ -257,6 +266,25 @@ def create_app(
     @app.post("/generate")
     async def generate(body: GenerationRequest, request: Request) -> dict[str, Any]:
         model, tokenizer, input_ids, prompt_tokens = prepare_ids(request, body.prompt)
+        retriever: TechQARetriever | None = request.app.state.techqa_retriever
+        retrieval = (
+            retriever.search(_last_user_text(body.prompt))
+            if body.use_techqa_retrieval and retriever is not None
+            else None
+        )
+        if retrieval is not None:
+            return {
+                "text": retrieval["answer"],
+                "retrieval": {"matched": True, **retrieval},
+                "metrics": {
+                    "prompt_tokens": prompt_tokens,
+                    "generated_tokens": 0,
+                    "retrieved_tokens": len(tokenizer.encode(retrieval["answer"])),
+                    "elapsed_seconds": 0.0,
+                    "tokens_per_second": 0.0,
+                    "finish_reason": "retrieval",
+                },
+            }
         options = generation_options(request, body)
         started = time.perf_counter()
         output = generate_tokens(model, input_ids, **options)
@@ -288,6 +316,26 @@ def create_app(
         if body.prompt:
             prompt = body.prompt + "\n" + prompt
         model, tokenizer, input_ids, prompt_tokens = prepare_ids(request, prompt)
+        retriever: TechQARetriever | None = request.app.state.techqa_retriever
+        retrieval = (
+            retriever.search(body.messages[-1].content)
+            if body.use_techqa_retrieval and retriever is not None
+            else None
+        )
+        if retrieval is not None:
+            return {
+                "role": "assistant",
+                "content": retrieval["answer"],
+                "retrieval": {"matched": True, **retrieval},
+                "metrics": {
+                    "prompt_tokens": prompt_tokens,
+                    "generated_tokens": 0,
+                    "retrieved_tokens": len(tokenizer.encode(retrieval["answer"])),
+                    "elapsed_seconds": 0.0,
+                    "tokens_per_second": 0.0,
+                    "finish_reason": "retrieval",
+                },
+            }
         options = generation_options(request, body)
         started = time.perf_counter()
         output = generate_tokens(model, input_ids, **options)
@@ -310,9 +358,38 @@ def create_app(
     async def stream_generate(body: GenerationRequest, request: Request) -> StreamingResponse:
         model, tokenizer, input_ids, prompt_tokens = prepare_ids(request, body.prompt)
         options = generation_options(request, body)
+        retriever: TechQARetriever | None = request.app.state.techqa_retriever
+        retrieval = (
+            retriever.search(_last_user_text(body.prompt))
+            if body.use_techqa_retrieval and retriever is not None
+            else None
+        )
 
         async def events() -> AsyncIterator[str]:
             started = time.perf_counter()
+            if retrieval is not None:
+                answer = retrieval["answer"]
+                yield "data: " + json.dumps(
+                    {"text": answer, "retrieval": {"matched": True, **retrieval}},
+                    ensure_ascii=False,
+                ) + "\n\n"
+                elapsed = time.perf_counter() - started
+                yield "data: " + json.dumps(
+                    {
+                        "done": True,
+                        "retrieval": {"matched": True, **retrieval},
+                        "metrics": {
+                            "prompt_tokens": prompt_tokens,
+                            "generated_tokens": 0,
+                            "retrieved_tokens": len(tokenizer.encode(answer)),
+                            "elapsed_seconds": elapsed,
+                            "tokens_per_second": 0.0,
+                            "finish_reason": "retrieval",
+                        },
+                    },
+                    ensure_ascii=False,
+                ) + "\n\n"
+                return
             generated = input_ids
             past_key_values = None
             eos_id = options["eos_token_id"]
@@ -359,6 +436,17 @@ def create_app(
                 yield "data: " + json.dumps({"error": {"code": "generation_failed", "message": str(exc)}}) + "\n\n"
 
         return StreamingResponse(events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+    def _last_user_text(prompt: str) -> str:
+        """Extract the final chat user message from the project's simple prompt format."""
+        user_marker = "<user>"
+        assistant_marker = "<assistant>"
+        start = prompt.rfind(user_marker)
+        if start < 0:
+            return prompt.strip()
+        start += len(user_marker)
+        end = prompt.find(assistant_marker, start)
+        return prompt[start:end if end >= 0 else None].strip()
 
     return app
 
