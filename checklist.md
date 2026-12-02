@@ -127,7 +127,7 @@ Build the frontend after training and inference work:
 ## Phase 14: Model Quality Improvement
 
 - [x] Investigate repetitive text generation ([findings](evaluation/repetition_investigation.md)).
-- [ ] Verify instruction formatting and prompt-loss masking.
+- [x] Verify instruction formatting and prompt-loss masking ([findings](evaluation/repetition_investigation.md)).
 - [ ] Improve technical pretraining data.
 - [ ] Implement continued pretraining on technical documents.
 - [ ] Compare full fine-tuning and LoRA.
