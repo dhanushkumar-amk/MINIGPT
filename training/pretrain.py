@@ -42,10 +42,17 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--checkpoint-interval", type=int, default=None)
     parser.add_argument("--resume-from", default=None)
+    parser.add_argument(
+        "--initialize-from",
+        default=None,
+        help="Initialize model weights only from a checkpoint, with a fresh optimizer and schedule",
+    )
     parser.add_argument("--experiment-id", default=None, help="Override the generated unique run ID")
     args = parser.parse_args()
     if min(args.train_documents, args.validation_documents, args.max_steps) <= 0:
         parser.error("document counts and max-steps must be positive")
+    if args.resume_from and args.initialize_from:
+        parser.error("use only one of --resume-from or --initialize-from")
 
     with Path(args.training_config).open("r", encoding="utf-8-sig") as stream:
         training_config = yaml.safe_load(stream)["training"]
@@ -117,6 +124,22 @@ def main() -> None:
     )
 
     model = GPTModel(config)
+    initialization_metadata = None
+    if args.initialize_from:
+        try:
+            initialization_metadata = torch.load(
+                args.initialize_from,
+                map_location="cpu",
+                weights_only=False,
+            )
+        except TypeError:
+            initialization_metadata = torch.load(args.initialize_from, map_location="cpu")
+        if not isinstance(initialization_metadata, dict) or "model_state_dict" not in initialization_metadata:
+            raise ValueError("initialization checkpoint must contain model_state_dict")
+        initialized_config = initialization_metadata.get("model_config")
+        if initialized_config is not None and not config.matches_saved_dict(initialized_config):
+            raise ValueError("initialization checkpoint model configuration does not match")
+        model.load_state_dict(initialization_metadata["model_state_dict"])
     optimizer = create_adamw(
         model,
         learning_rate=float(training_config.get("learning_rate", 3e-4)),
@@ -196,6 +219,7 @@ def main() -> None:
                 "checkpoint_interval": checkpoint_interval,
                 "max_steps": args.max_steps,
                 "experiment_id": experiment_id,
+                "initialized_from": args.initialize_from,
             },
         )
 
@@ -226,6 +250,7 @@ def main() -> None:
             "checkpoint_interval": checkpoint_interval,
             "max_steps": args.max_steps,
             "experiment_id": experiment_id,
+            "initialized_from": args.initialize_from,
         },
     )
     sample_prompt = "Once upon a time"
@@ -294,6 +319,7 @@ def main() -> None:
         "training_micro_batches": min(len(train_loader), args.max_steps),
         "optimizer_updates": optimizer_updates,
         "resumed_from": args.resume_from,
+        "initialized_from": args.initialize_from,
         "resumed_micro_batches": resume_micro_batches,
         "parameters": model.count_parameters(),
         "metrics": metrics_as_dicts(history),

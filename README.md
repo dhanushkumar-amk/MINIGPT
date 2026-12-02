@@ -99,6 +99,36 @@ Fine-tune the TinyStories medium checkpoint on GPU when CUDA is available:
 
 The 61-example test split was evaluated after fine-tuning. Validation loss fell from 4.78 to 4.37 over three epochs, but generated answers on the held-out set repeated fragments and were not usable. Results are in `experiments/techqa_medium_sft_v2/test_generation.json` (local experiment artifacts are ignored by Git). The playground therefore also has an opt-in **Search local TechQA support answers** option. On API startup, the server loads `data/raw/techqa/train.json` when present (override with `MINIGPT_TECHQA_PATH`). It retrieves a matching answer from the local TechQA records and displays its source; when there is no strong question-term match, generation falls back to the selected model. Retrieval only covers topics present in TechQA and is not general technical knowledge.
 
+### Continue pretraining on technical documents
+
+Build technical-document splits and add a reproducible TinyStories replay sample:
+
+```powershell
+.\.venv\Scripts\python.exe -m data.prepare_techqa_pretraining --seed 42 --story-replay-documents 1500
+```
+
+`data/prepare_techqa_pretraining.py` extracts the TechQA documentation passages, reserves documents associated with QA validation/test examples, deduplicates identical passages across splits, and includes general-text replay in the training split. The existing story-trained tokenizer and model vocabulary are preserved.
+
+Continue from the medium TinyStories checkpoint. `--initialize-from` loads model weights only and starts a fresh optimizer and schedule; `--resume-from` remains for resuming an interrupted run.
+
+```powershell
+.\.venv\Scripts\python.exe -m training.pretrain `
+  data/processed/techqa_pretraining/dataset `
+  tokenizer/tokenizer.json `
+  --model-config configs/medium.yaml `
+  --training-config configs/technical_continuation.yaml `
+  --output-dir experiments/technical_continuation `
+  --train-documents 50000 `
+  --validation-documents 10000 `
+  --max-steps 2000 `
+  --seed 42 `
+  --initialize-from experiments/tinystories_medium_gpu_continuation/minigpt-medium_checkpoint.pt
+```
+
+Measure held-out technical document loss and generation before and after continuation with `evaluation.evaluate_lm` and `evaluation.evaluate_generation`, using the same test splits and settings. Keep the TechQA question test split out of training.
+
+The completed run used 377 technical training documents plus 1,500 TinyStories replay documents, 43 technical validation documents, and 60 held-out technical test documents. Test-document perplexity fell from 1,685.8 to 337.7. However, generated QA answers still performed poorly: EOS stopping and reference-answer overlap both declined. See [`evaluation/technical_continuation_report.md`](evaluation/technical_continuation_report.md) for the matched benchmark results. Keep this checkpoint experimental; the current playground continues to use its existing checkpoint and retrieval option.
+
 ## Run the FastAPI service
 
 Set the checkpoint, tokenizer, and model configuration paths, then launch Uvicorn from the repository root:

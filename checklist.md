@@ -128,8 +128,8 @@ Build the frontend after training and inference work:
 
 - [x] Investigate repetitive text generation ([findings](evaluation/repetition_investigation.md)).
 - [x] Verify instruction formatting and prompt-loss masking ([findings](evaluation/repetition_investigation.md)).
-- [ ] Improve technical pretraining data.
-- [ ] Implement continued pretraining on technical documents.
+- [x] Improve technical pretraining data with leakage-aware TechQA documentation splits and TinyStories replay ([report](evaluation/technical_continuation_report.md)).
+- [x] Implement and run continued pretraining on technical documents ([report](evaluation/technical_continuation_report.md)).
 - [ ] Compare full fine-tuning and LoRA.
 - [ ] Optimize temperature, top-k, top-p and repetition penalty.
 - [ ] Evaluate technical answers on held-out test data.
