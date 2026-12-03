@@ -27,3 +27,25 @@ For every dataset added, record:
 Do not infer that a dataset is MIT-licensed because the MiniGPT source code is planned to use the MIT license.
 
 
+
+## Technical v2 adaptation corpus (2026-12-03)
+
+`data.prepare_technical_v2` collects 20 primary documentation pages: 16 Python 3.11
+library pages and four PostgreSQL 18 tutorial pages. Python documentation is covered
+by the [PSF License Agreement](https://docs.python.org/3.11/license.html), with the
+separate code-example terms described there; PostgreSQL documentation is covered
+by its [PostgreSQL License](https://www.postgresql.org/about/licence/). Original HTML,
+source notices and generated document text remain in ignored local data directories.
+Source URLs, source-page split assignments, access date and content hashes are
+recorded in `data/processed/technical_v2/statistics.json` and copied into the tracked
+training report's data manifest. Downloads are normalized to text for training;
+the source pages themselves are not committed.
+
+`data/technical_seed.py` contains 60 project-authored concise factual Q&A examples
+with primary-source references. Context variants and unanswerable examples expand
+these into source-grouped instruction splits: 207 training, 15 validation, 20 test.
+Training includes 64 short examples from the original TechQA training split.
+New validation/test source pages are excluded from continued pretraining and SFT.
+General-text replay uses 128 TinyStories training documents, alongside 32 documents
+from the existing leakage-aware technical training partition. The QA set is small
+and synthetic, with no claim of independent expert annotation or broad coverage.

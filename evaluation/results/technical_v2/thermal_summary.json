@@ -1,0 +1,26 @@
+{
+  "continuation": {
+    "samples": 51,
+    "minimum_c": 39.0,
+    "maximum_c": 44.0,
+    "max_observed_gpu_memory_mib": 1289.0
+  },
+  "full": {
+    "samples": 85,
+    "minimum_c": 43.0,
+    "maximum_c": 48.0,
+    "max_observed_gpu_memory_mib": 1277.0
+  },
+  "lora": {
+    "samples": 91,
+    "minimum_c": 43.0,
+    "maximum_c": 48.0,
+    "max_observed_gpu_memory_mib": 1106.0
+  },
+  "evaluation": {
+    "samples": 73,
+    "minimum_c": 42.0,
+    "maximum_c": 46.0,
+    "max_observed_gpu_memory_mib": 987.0
+  }
+}

@@ -71,6 +71,7 @@ class Trainer:
         max_grad_norm: float | None = 1.0,
         gradient_accumulation_steps: int = 1,
         precision: str = "auto",
+        thermal_config: dict | None = None,
     ) -> None:
         if max_grad_norm is not None and max_grad_norm <= 0:
             raise ValueError("max_grad_norm must be positive or None")
@@ -93,6 +94,10 @@ class Trainer:
         self._last_learning_rate = float(self.optimizer.param_groups[0]["lr"])
         self._last_train_stats: dict[str, float | int | None] = {}
         self.global_step = 0
+        self.thermal_guard = None
+        if thermal_config and self.device.type == 'cuda':
+            from training.thermal import ThermalGuard
+            self.thermal_guard = ThermalGuard(**thermal_config)
         self.stopped_early = False
         self.best_epoch: int | None = None
 
@@ -194,6 +199,8 @@ class Trainer:
         for batch_index, (input_ids, target_ids) in enumerate(train_loader):
             if batch_index < resume_micro_batches:
                 continue
+            if self.thermal_guard is not None:
+                self.thermal_guard.check()
             input_ids = input_ids.to(self.device, dtype=torch.long)
             target_ids = target_ids.to(self.device, dtype=torch.long)
 
@@ -266,6 +273,8 @@ class Trainer:
 
         try:
             for input_ids, target_ids in validation_loader:
+                if self.thermal_guard is not None:
+                    self.thermal_guard.check()
                 input_ids = input_ids.to(self.device, dtype=torch.long)
                 target_ids = target_ids.to(self.device, dtype=torch.long)
                 with self._autocast():
@@ -335,6 +344,8 @@ class Trainer:
                 peak_gpu_memory_mb=self._last_train_stats["peak_gpu_memory_mb"],
             )
             history.append(metrics)
+            if self.thermal_guard is not None:
+                print(f'Epoch {metrics.epoch}: train={train_loss:.4f} validation={validation_loss:.4f} optimizer_updates={self.global_step}', flush=True)
             if logger is not None:
                 logger.log(metrics)
             if validation_loss < best_loss - early_stopping_min_delta:

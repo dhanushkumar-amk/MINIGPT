@@ -1,0 +1,2315 @@
+{
+  "seed": 42,
+  "protocol": "Source-page-held-out synthetic QA. Select decoding and model on validation only. Full test split evaluated after selection; lexical proxies are not semantic judgments.",
+  "models": {
+    "before": {
+      "checkpoint": "experiments/quality_full/minigpt-medium_sft_checkpoint.pt",
+      "validation_candidates": [
+        {
+          "settings": {
+            "temperature": 0.0,
+            "top_k": null,
+            "top_p": 1.0,
+            "repetition_penalty": 1.0
+          },
+          "examples": 15,
+          "answer_tokens": 369,
+          "loss": 4.431018756980173,
+          "perplexity": 84.01696619666923,
+          "exact_match_rate": 0.0,
+          "mean_overlap_precision": 0.16168217260322523,
+          "mean_overlap_f1": 0.16804250745482802,
+          "repeated_trigram_rate": 0.23166068766687964,
+          "exact_refusal_rate": 0.0,
+          "answerable_exact_match_rate": 0.0,
+          "answerable_overlap_f1": 0.07802659855799952,
+          "results": [
+            {
+              "id": "python_csv:0:0",
+              "answerable": true,
+              "generated": "The SS SS SS SS SS SS S S S SS SS SS SS SS S S SS ",
+              "reference": "Use the csv module to read CSV files.",
+              "exact_match": false,
+              "overlap_precision": 0.05555555555555555,
+              "overlap_f1": 0.07692307692307691,
+              "repeated_trigram_rate": 0.5625
+            },
+            {
+              "id": "python_csv:1:0",
+              "answerable": true,
+              "generated": "The SS is not a good job of the SS SS S SS S SS SS SS SS SS S",
+              "reference": "csv.DictReader returns each row as a dictionary.",
+              "exact_match": false,
+              "overlap_precision": 0.05,
+              "overlap_f1": 0.07142857142857144,
+              "repeated_trigram_rate": 0.2222222222222222
+            },
+            {
+              "id": "python_csv:2:0",
+              "answerable": true,
+              "generated": "The SS is not for the Sat the SS S S SS SS SS SS SS S S SS S",
+              "reference": "Open the file with newline=\"\" for the csv module.",
+              "exact_match": false,
+              "overlap_precision": 0.2,
+              "overlap_f1": 0.25,
+              "repeated_trigram_rate": 0.2222222222222222
+            },
+            {
+              "id": "python_csv:unanswerable:0",
+              "answerable": false,
+              "generated": "The CatS is not not not be able to be able to the S S SS SS SS SS S S ",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.3333333333333333,
+              "overlap_f1": 0.3333333333333333,
+              "repeated_trigram_rate": 0.10526315789473684
+            },
+            {
+              "id": "python_csv:unanswerable:1",
+              "answerable": false,
+              "generated": "The CES is not not not be able to be able to the Sat the S S SS SSS SS S",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.38095238095238093,
+              "overlap_f1": 0.35555555555555557,
+              "repeated_trigram_rate": 0.05263157894736842
+            },
+            {
+              "id": "python_socket:0:0",
+              "answerable": true,
+              "generated": "The CS is not to be able to be able to be able to the S ",
+              "reference": "SOCK_STREAM is commonly used for TCP connections.",
+              "exact_match": false,
+              "overlap_precision": 0.0625,
+              "overlap_f1": 0.08695652173913043,
+              "repeated_trigram_rate": 0.35714285714285715
+            },
+            {
+              "id": "python_socket:1:0",
+              "answerable": true,
+              "generated": "The CES is not a bit of the Sata CS SS S SS S SS SS SS SS S",
+              "reference": "Use socket.settimeout() to set a timeout in seconds.",
+              "exact_match": false,
+              "overlap_precision": 0.05263157894736842,
+              "overlap_f1": 0.07142857142857142,
+              "repeated_trigram_rate": 0.11764705882352941
+            },
+            {
+              "id": "python_socket:2:0",
+              "answerable": true,
+              "generated": "The CES is not a bit of the Sat the SS S S SS SS SS SS SS S S",
+              "reference": "Use listen() on a bound stream socket.",
+              "exact_match": false,
+              "overlap_precision": 0.05,
+              "overlap_f1": 0.07407407407407408,
+              "repeated_trigram_rate": 0.16666666666666666
+            },
+            {
+              "id": "python_socket:unanswerable:0",
+              "answerable": false,
+              "generated": "The CE is not a bit of the S S SS S SS SS SS SS S SS S SS ",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.15,
+              "overlap_f1": 0.1791044776119403,
+              "repeated_trigram_rate": 0.2222222222222222
+            },
+            {
+              "id": "python_socket:unanswerable:1",
+              "answerable": false,
+              "generated": "The CES is not not be able to be able to the SS S SS SSS SS SS S S ",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.3,
+              "overlap_f1": 0.3157894736842105,
+              "repeated_trigram_rate": 0.05555555555555555
+            },
+            {
+              "id": "sql_aggregate:0:0",
+              "answerable": true,
+              "generated": "The SSSS SS SS S SS S SS SS S S SS SS S S S S S S ",
+              "reference": "COUNT(*) counts rows.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.47058823529411764
+            },
+            {
+              "id": "sql_aggregate:1:0",
+              "answerable": true,
+              "generated": "The SS is not for the S SS S SS SS SS SS S S S SS SS S SS",
+              "reference": "Use GROUP BY to form groups for aggregation.",
+              "exact_match": false,
+              "overlap_precision": 0.05,
+              "overlap_f1": 0.07142857142857144,
+              "repeated_trigram_rate": 0.2222222222222222
+            },
+            {
+              "id": "sql_aggregate:2:0",
+              "answerable": true,
+              "generated": "The SSSS SS SS S SS SS SS SS S SS SS S S S S SS SS",
+              "reference": "Use HAVING to filter groups after aggregation.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.4375
+            },
+            {
+              "id": "sql_aggregate:unanswerable:0",
+              "answerable": false,
+              "generated": "The CSS is not not to be able to the Sat the Sat the S is not a great idea to be ",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.45454545454545453,
+              "overlap_f1": 0.3846153846153846,
+              "repeated_trigram_rate": 0.05
+            },
+            {
+              "id": "sql_aggregate:unanswerable:1",
+              "answerable": false,
+              "generated": "The CES is not a bit in the SatS SS SS is not a bit in the Sat the S S",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.2857142857142857,
+              "overlap_f1": 0.25,
+              "repeated_trigram_rate": 0.21052631578947367
+            }
+          ]
+        },
+        {
+          "settings": {
+            "temperature": 0.5,
+            "top_k": 20,
+            "top_p": 0.85,
+            "repetition_penalty": 1.2
+          },
+          "examples": 15,
+          "answer_tokens": 369,
+          "loss": 4.431018756980173,
+          "perplexity": 84.01696619666923,
+          "exact_match_rate": 0.0,
+          "mean_overlap_precision": 0.0797225386699071,
+          "mean_overlap_f1": 0.0854703959310514,
+          "repeated_trigram_rate": 0.0,
+          "exact_refusal_rate": 0.0,
+          "answerable_exact_match_rate": 0.0,
+          "answerable_overlap_f1": 0.04902319902319902,
+          "results": [
+            {
+              "id": "python_csv:0:0",
+              "answerable": true,
+              "generated": "The LE-MM SIEB S SATT S SES WM SM  ES EE SC CP C F",
+              "reference": "Use the csv module to read CSV files.",
+              "exact_match": false,
+              "overlap_precision": 0.0625,
+              "overlap_f1": 0.08333333333333333,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_csv:1:0",
+              "answerable": true,
+              "generated": "The Naty MR ITB SLS - that the FE is not a good place or the CPC MC I",
+              "reference": "csv.DictReader returns each row as a dictionary.",
+              "exact_match": false,
+              "overlap_precision": 0.05555555555555555,
+              "overlap_f1": 0.07692307692307691,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_csv:2:0",
+              "answerable": true,
+              "generated": "The LE- IRM IB Satyit is not a good job or the T SM S",
+              "reference": "Open the file with newline=\"\" for the csv module.",
+              "exact_match": false,
+              "overlap_precision": 0.13333333333333333,
+              "overlap_f1": 0.16666666666666669,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_csv:unanswerable:0",
+              "answerable": false,
+              "generated": "The Daty ER ITBM LS - IPSS ATW P IB ES EE SCOC MC I",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.07142857142857142,
+              "overlap_f1": 0.08695652173913043,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_csv:unanswerable:1",
+              "answerable": false,
+              "generated": "The DEAMM SITB SLS TE PatSEM PME- a ES E PSCOCPMC F",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.08333333333333333,
+              "overlap_f1": 0.09523809523809525,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:0:0",
+              "answerable": true,
+              "generated": "IBL - IDWIEE with a great idea to use the reat the T SM SPS SC Mi F",
+              "reference": "SOCK_STREAM is commonly used for TCP connections.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:1:0",
+              "answerable": true,
+              "generated": "The Daty is not as the dre of the SS is not for the BE that the SC CPM LF",
+              "reference": "Use socket.settimeout() to set a timeout in seconds.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:2:0",
+              "answerable": true,
+              "generated": "The Laty SSS-EB SSS TED SS S is not able to be able to get the reor the",
+              "reference": "Use listen() on a bound stream socket.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:unanswerable:0",
+              "answerable": false,
+              "generated": "ThereI-am a bad bat the Find-1, the BM is not a very good to make the CPMCLI",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.2631578947368421,
+              "overlap_f1": 0.29411764705882354,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:unanswerable:1",
+              "answerable": false,
+              "generated": "The Daty in the IBM LS -TM SSEM WAP IM ESME PSC CPM IF",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.14285714285714285,
+              "overlap_f1": 0.125,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:0:0",
+              "answerable": true,
+              "generated": "The DES MSS-EE SLS TE S SE CWME IB ES E PSC CP C I",
+              "reference": "COUNT(*) counts rows.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:1:0",
+              "answerable": true,
+              "generated": "The DE-a SWIME S SM TD SSES is not to be able to make sure the us can ",
+              "reference": "Use GROUP BY to form groups for aggregation.",
+              "exact_match": false,
+              "overlap_precision": 0.10526315789473684,
+              "overlap_f1": 0.11428571428571428,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:2:0",
+              "answerable": true,
+              "generated": "CELE-DMSSIEE S SM TD SS SEE PW PT SM SES SC MC I",
+              "reference": "Use HAVING to filter groups after aggregation.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:unanswerable:0",
+              "answerable": false,
+              "generated": "The DEAMSR IPB SLS -TM SS SEW PHIT ESM SPSC CPMCIF",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.09090909090909091,
+              "overlap_f1": 0.09999999999999999,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:unanswerable:1",
+              "answerable": false,
+              "generated": "The DEAMSRSIEB SLS Tan in the PE is a small and the ForSC CP C-E",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.1875,
+              "overlap_f1": 0.13953488372093023,
+              "repeated_trigram_rate": 0.0
+            }
+          ]
+        }
+      ],
+      "selected_settings": {
+        "temperature": 0.5,
+        "top_k": 20,
+        "top_p": 0.85,
+        "repetition_penalty": 1.2
+      },
+      "validation_score": 0.0854703959310514,
+      "test": {
+        "examples": 20,
+        "answer_tokens": 504,
+        "loss": 4.5835576435876275,
+        "perplexity": 97.86193351023078,
+        "exact_match_rate": 0.0,
+        "mean_overlap_precision": 0.11051672355851923,
+        "mean_overlap_f1": 0.09646805236570086,
+        "repeated_trigram_rate": 0.0,
+        "exact_refusal_rate": 0.0,
+        "answerable_exact_match_rate": 0.0,
+        "answerable_overlap_f1": 0.038458315877670714,
+        "results": [
+          {
+            "id": "python_pathlib:0:0",
+            "answerable": true,
+            "generated": "The Daty in the Eat all of the CVS BM PAL T T SM SRSC CP C-E",
+            "reference": "Use Path.is_file() to check whether a path is a file.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_pathlib:1:0",
+            "answerable": true,
+            "generated": "The Daty SEC-EE S-SATTM SS PE AOL P E-- a beautiful in the C-E",
+            "reference": "Use Path.read_text() with the required encoding.",
+            "exact_match": false,
+            "overlap_precision": 0.11764705882352941,
+            "overlap_f1": 0.12903225806451615,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_pathlib:2:0",
+            "answerable": true,
+            "generated": "The Daty SRCBEE S-SATTM SS PE IP Lat the ME PS OC M - ",
+            "reference": "Use Path.mkdir(parents=True, exist_ok=True).",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_pathlib:unanswerable:0",
+            "answerable": false,
+            "generated": "The DEA SRCITB SLS - that the FM is not for the SM and SM CP CIS",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.25,
+            "overlap_f1": 0.23529411764705882,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_pathlib:unanswerable:1",
+            "answerable": false,
+            "generated": "The Daty in the Eattalled of the Pigon the Wori and the SM CRSC CAMCLI",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.3333333333333333,
+            "overlap_f1": 0.16666666666666666,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_venv:0:0",
+            "answerable": true,
+            "generated": "The DatS E CBEE SLS TE M SEA WAP IB E- the OS CC M - ",
+            "reference": "Run python -m venv .venv to create a virtual environment.",
+            "exact_match": false,
+            "overlap_precision": 0.13333333333333333,
+            "overlap_f1": 0.1142857142857143,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_venv:1:0",
+            "answerable": true,
+            "generated": "CADES M SITB Vitts that are not as a reat the TES EE SC CP CLI",
+            "reference": "It isolates installed Python packages from other environments.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_venv:2:0",
+            "answerable": true,
+            "generated": "CorLEADM SITB V-a Tanic SS S WM ",
+            "reference": "Yes, it has its own directory for installed packages.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_venv:unanswerable:0",
+            "answerable": false,
+            "generated": "The DatSWETCIPBM LSATTM SS S is not for the DM and SCOCPMC I",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.23076923076923078,
+            "overlap_f1": 0.22641509433962265,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_venv:unanswerable:1",
+            "answerable": false,
+            "generated": "The DES STCBIBM LSATTM SS PE IP IB ES EE SC CPM IF",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.07692307692307693,
+            "overlap_f1": 0.09090909090909093,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_argparse:0:0",
+            "answerable": true,
+            "generated": "The DES MR ITB V-a Tory SS S Woric for the DM SOS SCPMCLI",
+            "reference": "Use argparse to parse command-line arguments.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_argparse:1:0",
+            "answerable": true,
+            "generated": "The DES for the Eat a dad Torm SBM is not used to be able to get in the conind",
+            "reference": "Call add_argument() on an ArgumentParser.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_argparse:2:0",
+            "answerable": true,
+            "generated": "The DES MRTIEB V-a Tory SS S WM Lata ES EE SC CP COI",
+            "reference": "Call parse_args() to parse command-line arguments.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_argparse:unanswerable:0",
+            "answerable": false,
+            "generated": "The Daty SRCIEB SLS - this SSEM is not a very good for the COCP CIF",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.2,
+            "overlap_f1": 0.2105263157894737,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_argparse:unanswerable:1",
+            "answerable": false,
+            "generated": "The DEAMS CITB SL ATT PatSE- a Pinya tat the R COCPMC F",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.15384615384615385,
+            "overlap_f1": 0.12903225806451615,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "sql_transactions:0:0",
+            "answerable": true,
+            "generated": "The Daty for the EE S-S TE PSS S WM S P ES EE SC CP C F",
+            "reference": "COMMIT finishes and saves a transaction.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "sql_transactions:1:0",
+            "answerable": true,
+            "generated": "The DE-y is not a good job of the SS PE APW PB SM SP CVCPMCIF",
+            "reference": "ROLLBACK cancels the changes in a transaction.",
+            "exact_match": false,
+            "overlap_precision": 0.17647058823529413,
+            "overlap_f1": 0.21818181818181817,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "sql_transactions:2:0",
+            "answerable": true,
+            "generated": "The DE-y SWIEE S SHTEM SS P is not to be able to make sure the us will ",
+            "reference": "BEGIN starts a transaction block.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "sql_transactions:unanswerable:0",
+            "answerable": false,
+            "generated": "The DEA SR isy for a very strong bat the Patmic of the DorE of the CPM LE",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.2222222222222222,
+            "overlap_f1": 0.14814814814814814,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "sql_transactions:unanswerable:1",
+            "answerable": false,
+            "generated": "The DEASS has an idea. It is not for the dor the batre of the FRS inpup the F",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.3157894736842105,
+            "overlap_f1": 0.2608695652173913,
+            "repeated_trigram_rate": 0.0
+          }
+        ]
+      },
+      "document_lm": {
+        "validation": {
+          "documents_available": 3,
+          "documents_evaluated": 3,
+          "tokens_evaluated": 52875,
+          "loss": 4.905589476673316,
+          "perplexity": 135.04249094727206
+        },
+        "test": {
+          "documents_available": 4,
+          "documents_evaluated": 4,
+          "tokens_evaluated": 82682,
+          "loss": 5.262317749652377,
+          "perplexity": 192.9281326082154
+        }
+      }
+    },
+    "continued": {
+      "checkpoint": "experiments/technical_v2_continuation/minigpt-medium_checkpoint.pt",
+      "validation_candidates": [
+        {
+          "settings": {
+            "temperature": 0.0,
+            "top_k": null,
+            "top_p": 1.0,
+            "repetition_penalty": 1.0
+          },
+          "examples": 15,
+          "answer_tokens": 369,
+          "loss": 4.485611809624566,
+          "perplexity": 88.73122082471008,
+          "exact_match_rate": 0.0,
+          "mean_overlap_precision": 0.15300608919803965,
+          "mean_overlap_f1": 0.12723126070454707,
+          "repeated_trigram_rate": 0.3664764853309746,
+          "exact_refusal_rate": 0.0,
+          "answerable_exact_match_rate": 0.0,
+          "answerable_overlap_f1": 0.06500436724495201,
+          "results": [
+            {
+              "id": "python_csv:0:0",
+              "answerable": true,
+              "generated": " CE S S S SE S S S S S SE S S S S S S S S S S S ",
+              "reference": "Use the csv module to read CSV files.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.75
+            },
+            {
+              "id": "python_csv:1:0",
+              "answerable": true,
+              "generated": " CE - a CE - a CE - a CE - a bat the S S S S S S S ",
+              "reference": "csv.DictReader returns each row as a dictionary.",
+              "exact_match": false,
+              "overlap_precision": 0.23529411764705882,
+              "overlap_f1": 0.16326530612244897,
+              "repeated_trigram_rate": 0.5333333333333333
+            },
+            {
+              "id": "python_csv:2:0",
+              "answerable": true,
+              "generated": " - a bat the S is not a bat the S S S S S S S S S S S S S",
+              "reference": "Open the file with newline=\"\" for the csv module.",
+              "exact_match": false,
+              "overlap_precision": 0.09090909090909091,
+              "overlap_f1": 0.1290322580645161,
+              "repeated_trigram_rate": 0.6
+            },
+            {
+              "id": "python_csv:unanswerable:0",
+              "answerable": false,
+              "generated": " - a b of the CE is a bit in the dat the dat the SE - the SE is not ",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.3157894736842105,
+              "overlap_f1": 0.2608695652173913,
+              "repeated_trigram_rate": 0.058823529411764705
+            },
+            {
+              "id": "python_csv:unanswerable:1",
+              "answerable": false,
+              "generated": " - a b of the dre of the Cat the S is a b of the dat the SE is not a",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.2857142857142857,
+              "overlap_f1": 0.25,
+              "repeated_trigram_rate": 0.10526315789473684
+            },
+            {
+              "id": "python_socket:0:0",
+              "answerable": true,
+              "generated": " - IB is a bit in the S S S S S SE S S S S S S S S S S",
+              "reference": "SOCK_STREAM is commonly used for TCP connections.",
+              "exact_match": false,
+              "overlap_precision": 0.045454545454545456,
+              "overlap_f1": 0.06896551724137931,
+              "repeated_trigram_rate": 0.5
+            },
+            {
+              "id": "python_socket:1:0",
+              "answerable": true,
+              "generated": " - a bat the CE is a bit of the dat the S S S S S S S SS S S",
+              "reference": "Use socket.settimeout() to set a timeout in seconds.",
+              "exact_match": false,
+              "overlap_precision": 0.09523809523809523,
+              "overlap_f1": 0.10256410256410256,
+              "repeated_trigram_rate": 0.21052631578947367
+            },
+            {
+              "id": "python_socket:2:0",
+              "answerable": true,
+              "generated": " - a b of the CE is a bit of the SE - IB S S SE IB S S S ",
+              "reference": "Use listen() on a bound stream socket.",
+              "exact_match": false,
+              "overlap_precision": 0.10526315789473684,
+              "overlap_f1": 0.12121212121212122,
+              "repeated_trigram_rate": 0.11764705882352941
+            },
+            {
+              "id": "python_socket:unanswerable:0",
+              "answerable": false,
+              "generated": " - a b of the CE is not a bit in the dat the dat the S S S S S SE",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.23809523809523808,
+              "overlap_f1": 0.22988505747126436,
+              "repeated_trigram_rate": 0.15789473684210525
+            },
+            {
+              "id": "python_socket:unanswerable:1",
+              "answerable": false,
+              "generated": " - a b is a bat the dat the S is a bit of the dat the dat the SE is ",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.25,
+              "overlap_f1": 0.15384615384615383,
+              "repeated_trigram_rate": 0.1111111111111111
+            },
+            {
+              "id": "sql_aggregate:0:0",
+              "answerable": true,
+              "generated": " - a bat the S S S SE S S S S S S S S S S S S SE  S",
+              "reference": "COUNT(*) counts rows.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.631578947368421
+            },
+            {
+              "id": "sql_aggregate:1:0",
+              "answerable": true,
+              "generated": " CE S S SE S S S S S S S S S S S S S S S S S S S",
+              "reference": "Use GROUP BY to form groups for aggregation.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.7619047619047619
+            },
+            {
+              "id": "sql_aggregate:2:0",
+              "answerable": true,
+              "generated": " - a bat the S SE S SE S S S S S S S S S SE S S S S",
+              "reference": "Use HAVING to filter groups after aggregation.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.5789473684210527
+            },
+            {
+              "id": "sql_aggregate:unanswerable:0",
+              "answerable": false,
+              "generated": " - a b of the dat the dat the dre of the dat the S is a bit of the dat ",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.3,
+              "overlap_f1": 0.16216216216216217,
+              "repeated_trigram_rate": 0.2222222222222222
+            },
+            {
+              "id": "sql_aggregate:unanswerable:1",
+              "answerable": false,
+              "generated": " in the SE is a bit in the dat the dat the dat the Sat the S is not a bit ",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.3333333333333333,
+              "overlap_f1": 0.26666666666666666,
+              "repeated_trigram_rate": 0.15789473684210525
+            }
+          ]
+        },
+        {
+          "settings": {
+            "temperature": 0.5,
+            "top_k": 20,
+            "top_p": 0.85,
+            "repetition_penalty": 1.2
+          },
+          "examples": 15,
+          "answer_tokens": 369,
+          "loss": 4.485611809624566,
+          "perplexity": 88.73122082471008,
+          "exact_match_rate": 0.0,
+          "mean_overlap_precision": 0.0684752321981424,
+          "mean_overlap_f1": 0.07700875108718246,
+          "repeated_trigram_rate": 0.0,
+          "exact_refusal_rate": 0.0,
+          "answerable_exact_match_rate": 0.0,
+          "answerable_overlap_f1": 0.04870643759532648,
+          "results": [
+            {
+              "id": "python_csv:0:0",
+              "answerable": true,
+              "generated": " ALE- IR ITB S S - IM S S Wor. It is not a very important to be in ",
+              "reference": "Use the csv module to read CSV files.",
+              "exact_match": false,
+              "overlap_precision": 0.05555555555555555,
+              "overlap_f1": 0.07692307692307691,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_csv:1:0",
+              "answerable": true,
+              "generated": " A Pory  C-EE S-S - IM SET W PN for the S CR C C LC I",
+              "reference": "csv.DictReader returns each row as a dictionary.",
+              "exact_match": false,
+              "overlap_precision": 0.05555555555555555,
+              "overlap_f1": 0.07692307692307691,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_csv:2:0",
+              "answerable": true,
+              "generated": " A E- IR - IM LS - that this is not an in a tat the dat in the C- ",
+              "reference": "Open the file with newline=\"\" for the csv module.",
+              "exact_match": false,
+              "overlap_precision": 0.1111111111111111,
+              "overlap_f1": 0.14814814814814814,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_csv:unanswerable:0",
+              "answerable": false,
+              "generated": " A reor a t-y Pat-a - IM SET is not a 3 year old or a COM LI",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.05263157894736842,
+              "overlap_f1": 0.07142857142857142,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_csv:unanswerable:1",
+              "answerable": false,
+              "generated": " A reor a taty Pig-y - IB SET E Eb for the M DR COC MCLI",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.0625,
+              "overlap_f1": 0.08,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:0:0",
+              "answerable": true,
+              "generated": " and IB S C-EE S S - IL S - a very special - -  a bit in the C-E",
+              "reference": "SOCK_STREAM is commonly used for TCP connections.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:1:0",
+              "answerable": true,
+              "generated": " 1 - a dever is an - a tat the Fat is not a reat-the Dor COC ICLI",
+              "reference": "Use socket.settimeout() to set a timeout in seconds.",
+              "exact_match": false,
+              "overlap_precision": 0.17647058823529413,
+              "overlap_f1": 0.13636363636363638,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:2:0",
+              "answerable": true,
+              "generated": " for the DE ",
+              "reference": "Use listen() on a bound stream socket.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:unanswerable:0",
+              "answerable": false,
+              "generated": " Pory Dad C-EE V-a T IL S - a FWIB E- this is not a bat the",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.1111111111111111,
+              "overlap_f1": 0.14814814814814814,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:unanswerable:1",
+              "answerable": false,
+              "generated": " 1 - a dever is an - it has no one to use the reat the dor a rein the CLI",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.21052631578947367,
+              "overlap_f1": 0.21621621621621623,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:0:0",
+              "answerable": true,
+              "generated": " E - a deat the tb in the Dal SEM WAP LE E- this is not need to be ",
+              "reference": "COUNT(*) counts rows.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:1:0",
+              "answerable": true,
+              "generated": " ADE- M S-y  a dat all the SE CW P",
+              "reference": "Use GROUP BY to form groups for aggregation.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:2:0",
+              "answerable": true,
+              "generated": " or the DE S-y M LS - IM SE  is not a 3 year old or Cat the C-I",
+              "reference": "Use HAVING to filter groups after aggregation.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:unanswerable:0",
+              "answerable": false,
+              "generated": " PEE- IRSBEE S S - IM S A bor a reat the Eui C CP CLI",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.06666666666666667,
+              "overlap_f1": 0.08333333333333334,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:unanswerable:1",
+              "answerable": false,
+              "generated": " PEE- a trey in a deic bm on the dor in a plat the RSC CAMCLI",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.125,
+              "overlap_f1": 0.11764705882352941,
+              "repeated_trigram_rate": 0.0
+            }
+          ]
+        }
+      ],
+      "selected_settings": {
+        "temperature": 0.5,
+        "top_k": 20,
+        "top_p": 0.85,
+        "repetition_penalty": 1.2
+      },
+      "validation_score": 0.07700875108718246,
+      "test": {
+        "examples": 20,
+        "answer_tokens": 504,
+        "loss": 4.651179192558168,
+        "perplexity": 104.7083841548463,
+        "exact_match_rate": 0.0,
+        "mean_overlap_precision": 0.07648517740429506,
+        "mean_overlap_f1": 0.08237755800913696,
+        "repeated_trigram_rate": 0.0,
+        "exact_refusal_rate": 0.0,
+        "answerable_exact_match_rate": 0.0,
+        "answerable_overlap_f1": 0.0616698277224593,
+        "results": [
+          {
+            "id": "python_pathlib:0:0",
+            "answerable": true,
+            "generated": " for the Dad C-EE S SAT M SS P is not able to be able to get in the IF",
+            "reference": "Use Path.is_file() to check whether a path is a file.",
+            "exact_match": false,
+            "overlap_precision": 0.14285714285714285,
+            "overlap_f1": 0.16,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_pathlib:1:0",
+            "answerable": true,
+            "generated": " for the Dad CBEE S-y - that are not for the in a  -  a CCOC M - ",
+            "reference": "Use Path.read_text() with the required encoding.",
+            "exact_match": false,
+            "overlap_precision": 0.125,
+            "overlap_f1": 0.13333333333333333,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_pathlib:2:0",
+            "answerable": true,
+            "generated": " for the Dad C-EE S SAT M SS P is not able to be able to get in the IF",
+            "reference": "Use Path.mkdir(parents=True, exist_ok=True).",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_pathlib:unanswerable:0",
+            "answerable": false,
+            "generated": " PorE- IRCBE ISL AT DV SE C IP IM  - this OS CC IC I",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_pathlib:unanswerable:1",
+            "answerable": false,
+            "generated": " A reor a taty - it is an alver - a bic in the Dv of the OE on this ",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.1111111111111111,
+            "overlap_f1": 0.1111111111111111,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_venv:0:0",
+            "answerable": true,
+            "generated": " A reor S CBEE S-S - IM S T E, a 3 year old and SC C",
+            "reference": "Run python -m venv .venv to create a virtual environment.",
+            "exact_match": false,
+            "overlap_precision": 0.11764705882352941,
+            "overlap_f1": 0.1081081081081081,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_venv:1:0",
+            "answerable": true,
+            "generated": " ADES M CIEB Vitd that are not as a reat the T S E or COC ICL ",
+            "reference": "It isolates installed Python packages from other environments.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_venv:2:0",
+            "answerable": true,
+            "generated": " for the Dad CBEE SL AT M SS IPW P",
+            "reference": "Yes, it has its own directory for installed packages.",
+            "exact_match": false,
+            "overlap_precision": 0.1,
+            "overlap_f1": 0.10526315789473685,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_venv:unanswerable:0",
+            "answerable": false,
+            "generated": " A reor a tat the S-S - IB SE CP PT M  Dan by the OC ICL ",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.11764705882352941,
+            "overlap_f1": 0.11428571428571428,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_venv:unanswerable:1",
+            "answerable": false,
+            "generated": " PEE IM C-EE S-SAT DV SE- a E that can be used to rein the CL ",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.1111111111111111,
+            "overlap_f1": 0.14814814814814814,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_argparse:0:0",
+            "answerable": true,
+            "generated": " for the DER -y MVLS - IB SET is not a 3 year old or COC MC-I",
+            "reference": "Use argparse to parse command-line arguments.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_argparse:1:0",
+            "answerable": true,
+            "generated": " E - a tat- the S-y - that are no if you need to be able to rerem in the F",
+            "reference": "Call add_argument() on an ArgumentParser.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_argparse:2:0",
+            "answerable": true,
+            "generated": " for the DE S-y MVL T- IB SEE is not a 3 year old or COC MC-I",
+            "reference": "Call parse_args() to parse command-line arguments.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_argparse:unanswerable:0",
+            "answerable": false,
+            "generated": " A reor a tpy - it is an al bum of the IB ES E PSCOC MCLI",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.0625,
+            "overlap_f1": 0.08,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_argparse:unanswerable:1",
+            "answerable": false,
+            "generated": " PuE- a CIEB S-y - that this is not reat the T DM - the OE on the ",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.23529411764705882,
+            "overlap_f1": 0.22857142857142856,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "sql_transactions:0:0",
+            "answerable": true,
+            "generated": " ADP- IRC-EE V-a tic, the Fat the Pb is not an yor read as a f",
+            "reference": "COMMIT finishes and saves a transaction.",
+            "exact_match": false,
+            "overlap_precision": 0.1111111111111111,
+            "overlap_f1": 0.13333333333333333,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "sql_transactions:1:0",
+            "answerable": true,
+            "generated": " ADP- IRC-EE V-y - IM S S Woric IB E-0 Dat C CP C-F",
+            "reference": "ROLLBACK cancels the changes in a transaction.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "sql_transactions:2:0",
+            "answerable": true,
+            "generated": " ADP- IR IEE V-y - IM S - IM - a E-0 For COC MC-I",
+            "reference": "BEGIN starts a transaction block.",
+            "exact_match": false,
+            "overlap_precision": 0.06666666666666667,
+            "overlap_f1": 0.1,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "sql_transactions:unanswerable:0",
+            "answerable": false,
+            "generated": " A reor a daty - it is an al bum of the Pre of the FRSC CE CL ",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.11764705882352941,
+            "overlap_f1": 0.11428571428571428,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "sql_transactions:unanswerable:1",
+            "answerable": false,
+            "generated": " ADE- S has an exat a tic, in the Pvor in a reat the R COC on this ",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.1111111111111111,
+            "overlap_f1": 0.1111111111111111,
+            "repeated_trigram_rate": 0.0
+          }
+        ]
+      },
+      "document_lm": {
+        "validation": {
+          "documents_available": 3,
+          "documents_evaluated": 3,
+          "tokens_evaluated": 52875,
+          "loss": 4.640686345670804,
+          "perplexity": 103.61543919189916
+        },
+        "test": {
+          "documents_available": 4,
+          "documents_evaluated": 4,
+          "tokens_evaluated": 82682,
+          "loss": 4.901468744944864,
+          "perplexity": 134.4871620366774
+        }
+      }
+    },
+    "full": {
+      "checkpoint": "experiments/technical_v2_full/best_checkpoint.pt",
+      "validation_candidates": [
+        {
+          "settings": {
+            "temperature": 0.0,
+            "top_k": null,
+            "top_p": 1.0,
+            "repetition_penalty": 1.0
+          },
+          "examples": 15,
+          "answer_tokens": 369,
+          "loss": 2.7935381013203444,
+          "perplexity": 16.338725723947725,
+          "exact_match_rate": 0.0,
+          "mean_overlap_precision": 0.3579504316346422,
+          "mean_overlap_f1": 0.375825017088175,
+          "repeated_trigram_rate": 0.020833333333333332,
+          "exact_refusal_rate": 0.0,
+          "answerable_exact_match_rate": 0.0,
+          "answerable_overlap_f1": 0.10265832932499601,
+          "results": [
+            {
+              "id": "python_csv:0:0",
+              "answerable": true,
+              "generated": "U the doccent does not provide enough in the SE to reat the SS SSS SS SS S SS",
+              "reference": "Use the csv module to read CSV files.",
+              "exact_match": false,
+              "overlap_precision": 0.21052631578947367,
+              "overlap_f1": 0.22857142857142856,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_csv:1:0",
+              "answerable": true,
+              "generated": "Use SEE and SEEEE are not able to reat the SE SS SS SS SSS SS S",
+              "reference": "csv.DictReader returns each row as a dictionary.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_csv:2:0",
+              "answerable": true,
+              "generated": "Use taty in the SEE and the SS SS SS SS SS SS SS SS is the S",
+              "reference": "Open the file with newline=\"\" for the csv module.",
+              "exact_match": false,
+              "overlap_precision": 0.16666666666666666,
+              "overlap_f1": 0.1904761904761905,
+              "repeated_trigram_rate": 0.3125
+            },
+            {
+              "id": "python_csv:unanswerable:0",
+              "answerable": false,
+              "generated": "The document does not provide enough infora to answer.",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.7777777777777778,
+              "overlap_f1": 0.7777777777777778,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_csv:unanswerable:1",
+              "answerable": false,
+              "generated": "The document does not provide enough infora to answer.",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.7777777777777778,
+              "overlap_f1": 0.7777777777777778,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:0:0",
+              "answerable": true,
+              "generated": "U a few time in the ",
+              "reference": "SOCK_STREAM is commonly used for TCP connections.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:1:0",
+              "answerable": true,
+              "generated": "The do not provide enough infora dation to answer.",
+              "reference": "Use socket.settimeout() to set a timeout in seconds.",
+              "exact_match": false,
+              "overlap_precision": 0.1111111111111111,
+              "overlap_f1": 0.1111111111111111,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:2:0",
+              "answerable": true,
+              "generated": "Use SEE to open a conat the Saty SEE and SS SE are in the SE and SE ",
+              "reference": "Use listen() on a bound stream socket.",
+              "exact_match": false,
+              "overlap_precision": 0.1111111111111111,
+              "overlap_f1": 0.16,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:unanswerable:0",
+              "answerable": false,
+              "generated": "The document does not provide enough infora conumation to answer.",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.7,
+              "overlap_f1": 0.7368421052631577,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:unanswerable:1",
+              "answerable": false,
+              "generated": "The document does not provide enough infora conumation to answer.",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.7,
+              "overlap_f1": 0.7368421052631577,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:0:0",
+              "answerable": true,
+              "generated": "Use SEE to open a install the dation and the SE of the SE and SS SS SS ",
+              "reference": "COUNT(*) counts rows.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:1:0",
+              "answerable": true,
+              "generated": "U the document does not provide enough infora conument of a conumion to answer.",
+              "reference": "Use GROUP BY to form groups for aggregation.",
+              "exact_match": false,
+              "overlap_precision": 0.07142857142857142,
+              "overlap_f1": 0.09090909090909091,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:2:0",
+              "answerable": true,
+              "generated": "Use SEE and SEEE are in the ",
+              "reference": "Use HAVING to filter groups after aggregation.",
+              "exact_match": false,
+              "overlap_precision": 0.14285714285714285,
+              "overlap_f1": 0.14285714285714285,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:unanswerable:0",
+              "answerable": false,
+              "generated": "The documentation does not provide enough infora way to answer.",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.8,
+              "overlap_f1": 0.8421052631578948,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:unanswerable:1",
+              "answerable": false,
+              "generated": "The documentation does not provide enough infora way to answer.",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.8,
+              "overlap_f1": 0.8421052631578948,
+              "repeated_trigram_rate": 0.0
+            }
+          ]
+        },
+        {
+          "settings": {
+            "temperature": 0.5,
+            "top_k": 20,
+            "top_p": 0.85,
+            "repetition_penalty": 1.2
+          },
+          "examples": 15,
+          "answer_tokens": 369,
+          "loss": 2.7935381013203444,
+          "perplexity": 16.338725723947725,
+          "exact_match_rate": 0.0,
+          "mean_overlap_precision": 0.2731180856180856,
+          "mean_overlap_f1": 0.2861198115557666,
+          "repeated_trigram_rate": 0.0,
+          "exact_refusal_rate": 0.0,
+          "answerable_exact_match_rate": 0.0,
+          "answerable_overlap_f1": 0.07739381503991133,
+          "results": [
+            {
+              "id": "python_csv:0:0",
+              "answerable": true,
+              "generated": "The documpation does not provide enough in an in SEM ",
+              "reference": "Use the csv module to read CSV files.",
+              "exact_match": false,
+              "overlap_precision": 0.1,
+              "overlap_f1": 0.11111111111111112,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_csv:1:0",
+              "answerable": true,
+              "generated": "The doEnot provide enough infor a daty to coneces of an in a corore.",
+              "reference": "csv.DictReader returns each row as a dictionary.",
+              "exact_match": false,
+              "overlap_precision": 0.14285714285714285,
+              "overlap_f1": 0.13333333333333333,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_csv:2:0",
+              "answerable": true,
+              "generated": "The documpation does not provide enough in an inforS to answer.",
+              "reference": "Open the file with newline=\"\" for the csv module.",
+              "exact_match": false,
+              "overlap_precision": 0.09090909090909091,
+              "overlap_f1": 0.1290322580645161,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_csv:unanswerable:0",
+              "answerable": false,
+              "generated": "The documpation does not provide enough for a way to answer.",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.6363636363636364,
+              "overlap_f1": 0.7000000000000001,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_csv:unanswerable:1",
+              "answerable": false,
+              "generated": "The documpation does not provide enough inforan inforb to answer.",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.7,
+              "overlap_f1": 0.7368421052631577,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:0:0",
+              "answerable": true,
+              "generated": "The docation does not provide enough inforT to answer.",
+              "reference": "SOCK_STREAM is commonly used for TCP connections.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:1:0",
+              "answerable": true,
+              "generated": "The do not provide enough inforan inforexicle to answer.",
+              "reference": "Use socket.settimeout() to set a timeout in seconds.",
+              "exact_match": false,
+              "overlap_precision": 0.1111111111111111,
+              "overlap_f1": 0.1111111111111111,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:2:0",
+              "answerable": true,
+              "generated": "The docump does not provide enough infora few time.",
+              "reference": "Use listen() on a bound stream socket.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:unanswerable:0",
+              "answerable": false,
+              "generated": "U IBN to use an idea.",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.16666666666666666,
+              "overlap_f1": 0.13333333333333333,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:unanswerable:1",
+              "answerable": false,
+              "generated": "The documpation does not provide enough inforan inforSuy to answer.",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.7,
+              "overlap_f1": 0.7368421052631577,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:0:0",
+              "answerable": true,
+              "generated": "Ure EADMRSBEE with a inmalle, with a contexity to open an in the conumes of the",
+              "reference": "COUNT(*) counts rows.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:1:0",
+              "answerable": true,
+              "generated": "Us in a deaty EER SM ED SSEE to all the TES EER COE to conind",
+              "reference": "Use GROUP BY to form groups for aggregation.",
+              "exact_match": false,
+              "overlap_precision": 0.125,
+              "overlap_f1": 0.125,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:2:0",
+              "answerable": true,
+              "generated": "Ure ESDMRSBEE and S are infor SEE to all the TE of the SM CP CLE",
+              "reference": "Use HAVING to filter groups after aggregation.",
+              "exact_match": false,
+              "overlap_precision": 0.0625,
+              "overlap_f1": 0.08695652173913043,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:unanswerable:0",
+              "answerable": false,
+              "generated": "The documpation does not provide enough for a way to answer.",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.6363636363636364,
+              "overlap_f1": 0.7000000000000001,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:unanswerable:1",
+              "answerable": false,
+              "generated": "The documpation does not provide enough inforan inforbuppy.",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.625,
+              "overlap_f1": 0.5882352941176471,
+              "repeated_trigram_rate": 0.0
+            }
+          ]
+        }
+      ],
+      "selected_settings": {
+        "temperature": 0.0,
+        "top_k": null,
+        "top_p": 1.0,
+        "repetition_penalty": 1.0
+      },
+      "validation_score": 0.3549916837548417,
+      "test": {
+        "examples": 20,
+        "answer_tokens": 504,
+        "loss": 2.9964947549123613,
+        "perplexity": 20.015255442423538,
+        "exact_match_rate": 0.0,
+        "mean_overlap_precision": 0.38353187447227693,
+        "mean_overlap_f1": 0.39552989408252553,
+        "repeated_trigram_rate": 0.012361111111111111,
+        "exact_refusal_rate": 0.0,
+        "answerable_exact_match_rate": 0.0,
+        "answerable_overlap_f1": 0.07978179228179229,
+        "results": [
+          {
+            "id": "python_pathlib:0:0",
+            "answerable": true,
+            "generated": "The document does not provide enough in a dumion to answer.",
+            "reference": "Use Path.is_file() to check whether a path is a file.",
+            "exact_match": false,
+            "overlap_precision": 0.18181818181818182,
+            "overlap_f1": 0.21818181818181817,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_pathlib:1:0",
+            "answerable": true,
+            "generated": "Use t to open a datt tumation to a data datc of a dum of a Sp.",
+            "reference": "Use Path.read_text() with the required encoding.",
+            "exact_match": false,
+            "overlap_precision": 0.058823529411764705,
+            "overlap_f1": 0.08333333333333333,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_pathlib:2:0",
+            "answerable": true,
+            "generated": "Use a inc of a datccent to answer.",
+            "reference": "Use Path.mkdir(parents=True, exist_ok=True).",
+            "exact_match": false,
+            "overlap_precision": 0.125,
+            "overlap_f1": 0.13333333333333333,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_pathlib:unanswerable:0",
+            "answerable": false,
+            "generated": "The documentation does not provide enough infora to answer.",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.8888888888888888,
+            "overlap_f1": 0.8888888888888888,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_pathlib:unanswerable:1",
+            "answerable": false,
+            "generated": "The documentation does not provide enough infora to answer.",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.8888888888888888,
+            "overlap_f1": 0.8888888888888888,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_venv:0:0",
+            "answerable": true,
+            "generated": "Uit the docccent does not provide enough in the dation to answer.",
+            "reference": "Run python -m venv .venv to create a virtual environment.",
+            "exact_match": false,
+            "overlap_precision": 0.08333333333333333,
+            "overlap_f1": 0.0909090909090909,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_venv:1:0",
+            "answerable": true,
+            "generated": "The document does not provide enough in a datc of a dum of a dat a dum of tat a",
+            "reference": "It isolates installed Python packages from other environments.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.05555555555555555
+          },
+          {
+            "id": "python_venv:2:0",
+            "answerable": true,
+            "generated": "Uit is not a dation to answer.",
+            "reference": "Yes, it has its own directory for installed packages.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_venv:unanswerable:0",
+            "answerable": false,
+            "generated": "The docentation does not provide enough infora to answer.",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.7777777777777778,
+            "overlap_f1": 0.7777777777777778,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_venv:unanswerable:1",
+            "answerable": false,
+            "generated": "The documentation does not provide enough infora to answer.",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.8888888888888888,
+            "overlap_f1": 0.8888888888888888,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_argparse:0:0",
+            "answerable": true,
+            "generated": "Use tum SEE and SEEEE are not used to reat the SE and the SE is not an in",
+            "reference": "Use argparse to parse command-line arguments.",
+            "exact_match": false,
+            "overlap_precision": 0.10526315789473684,
+            "overlap_f1": 0.15384615384615385,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_argparse:1:0",
+            "answerable": true,
+            "generated": "Use taty to reate a conumation of a dation of a Sp.",
+            "reference": "Call add_argument() on an ArgumentParser.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_argparse:2:0",
+            "answerable": true,
+            "generated": "Use tumation to reate a conumation of conumation of the SEE and the SS SS SS SS ",
+            "reference": "Call parse_args() to parse command-line arguments.",
+            "exact_match": false,
+            "overlap_precision": 0.058823529411764705,
+            "overlap_f1": 0.08333333333333333,
+            "repeated_trigram_rate": 0.06666666666666667
+          },
+          {
+            "id": "python_argparse:unanswerable:0",
+            "answerable": false,
+            "generated": "The documentation does not provide enough infora to answer.",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.8888888888888888,
+            "overlap_f1": 0.8888888888888888,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_argparse:unanswerable:1",
+            "answerable": false,
+            "generated": "The documentation does not provide enough infora to answer.",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.8888888888888888,
+            "overlap_f1": 0.8888888888888888,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "sql_transactions:0:0",
+            "answerable": true,
+            "generated": "Use SEE and SE are not able to reat the SEE S S SS SS SS SS SS ",
+            "reference": "COMMIT finishes and saves a transaction.",
+            "exact_match": false,
+            "overlap_precision": 0.05555555555555555,
+            "overlap_f1": 0.08333333333333333,
+            "repeated_trigram_rate": 0.125
+          },
+          {
+            "id": "sql_transactions:1:0",
+            "answerable": true,
+            "generated": "U the doc does not provide enough infora conum to answer.",
+            "reference": "ROLLBACK cancels the changes in a transaction.",
+            "exact_match": false,
+            "overlap_precision": 0.09090909090909091,
+            "overlap_f1": 0.1111111111111111,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "sql_transactions:2:0",
+            "answerable": true,
+            "generated": "U the doc does not provide enough infora daty paty daty daty dum SS SS SS S",
+            "reference": "BEGIN starts a transaction block.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "sql_transactions:unanswerable:0",
+            "answerable": false,
+            "generated": "The documentation does not provide enough infora to answer.",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.8888888888888888,
+            "overlap_f1": 0.8888888888888888,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "sql_transactions:unanswerable:1",
+            "answerable": false,
+            "generated": "The documentation does not provide enough infora conumation to answer.",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.8,
+            "overlap_f1": 0.8421052631578948,
+            "repeated_trigram_rate": 0.0
+          }
+        ]
+      }
+    },
+    "lora": {
+      "checkpoint": "experiments/technical_v2_lora/best_checkpoint.pt",
+      "validation_candidates": [
+        {
+          "settings": {
+            "temperature": 0.0,
+            "top_k": null,
+            "top_p": 1.0,
+            "repetition_penalty": 1.0
+          },
+          "examples": 15,
+          "answer_tokens": 369,
+          "loss": 4.200914171006945,
+          "perplexity": 66.74732162498655,
+          "exact_match_rate": 0.0,
+          "mean_overlap_precision": 0.19955534093641514,
+          "mean_overlap_f1": 0.17326755972826482,
+          "repeated_trigram_rate": 0.2643795093795094,
+          "exact_refusal_rate": 0.0,
+          "answerable_exact_match_rate": 0.0,
+          "answerable_overlap_f1": 0.060740127036730186,
+          "results": [
+            {
+              "id": "python_csv:0:0",
+              "answerable": true,
+              "generated": "The SS is not a good for the S",
+              "reference": "Use the csv module to read CSV files.",
+              "exact_match": false,
+              "overlap_precision": 0.2222222222222222,
+              "overlap_f1": 0.16,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_csv:1:0",
+              "answerable": true,
+              "generated": "The SS is not a good for the S",
+              "reference": "csv.DictReader returns each row as a dictionary.",
+              "exact_match": false,
+              "overlap_precision": 0.1111111111111111,
+              "overlap_f1": 0.11764705882352941,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_csv:2:0",
+              "answerable": true,
+              "generated": " SS SSS SS SS S SS S SS SS SS SS SS S S S S SS S",
+              "reference": "Open the file with newline=\"\" for the csv module.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.375
+            },
+            {
+              "id": "python_csv:unanswerable:0",
+              "answerable": false,
+              "generated": "The SS is not not to be able to be able to be able to the S",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.47058823529411764,
+              "overlap_f1": 0.39024390243902435,
+              "repeated_trigram_rate": 0.3333333333333333
+            },
+            {
+              "id": "python_csv:unanswerable:1",
+              "answerable": false,
+              "generated": "The SS is not a conat the Sat the SS is not a conat the SS SS SS SS S",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.3,
+              "overlap_f1": 0.25531914893617025,
+              "repeated_trigram_rate": 0.3333333333333333
+            },
+            {
+              "id": "python_socket:0:0",
+              "answerable": true,
+              "generated": "The S is not to be able to be able to the S",
+              "reference": "SOCK_STREAM is commonly used for TCP connections.",
+              "exact_match": false,
+              "overlap_precision": 0.07692307692307693,
+              "overlap_f1": 0.1,
+              "repeated_trigram_rate": 0.18181818181818182
+            },
+            {
+              "id": "python_socket:1:0",
+              "answerable": true,
+              "generated": "The SS is not a conat the Sat the S is not for the SS is not a good to be able ",
+              "reference": "Use socket.settimeout() to set a timeout in seconds.",
+              "exact_match": false,
+              "overlap_precision": 0.13636363636363635,
+              "overlap_f1": 0.16901408450704225,
+              "repeated_trigram_rate": 0.15
+            },
+            {
+              "id": "python_socket:2:0",
+              "answerable": true,
+              "generated": "The SS is not to be able to be able to the SS ",
+              "reference": "Use listen() on a bound stream socket.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.18181818181818182
+            },
+            {
+              "id": "python_socket:unanswerable:0",
+              "answerable": false,
+              "generated": "The SS is not a conat the SS is not for the SS is not a good job to be able to ",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.36363636363636365,
+              "overlap_f1": 0.34782608695652173,
+              "repeated_trigram_rate": 0.25
+            },
+            {
+              "id": "python_socket:unanswerable:1",
+              "answerable": false,
+              "generated": "The SS is not not to be able to be able to be able to the S",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.47058823529411764,
+              "overlap_f1": 0.39024390243902435,
+              "repeated_trigram_rate": 0.3333333333333333
+            },
+            {
+              "id": "sql_aggregate:0:0",
+              "answerable": true,
+              "generated": "The SSSS is not to be able to be able to the S",
+              "reference": "COUNT(*) counts rows.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.18181818181818182
+            },
+            {
+              "id": "sql_aggregate:1:0",
+              "answerable": true,
+              "generated": " SSSS SS SS SS SS S SS SS SS SS S SS SS SS SS SS",
+              "reference": "Use GROUP BY to form groups for aggregation.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.6428571428571429
+            },
+            {
+              "id": "sql_aggregate:2:0",
+              "answerable": true,
+              "generated": " in the SSS SS SS SS SS SS SS SS S SS S SS SS SS SS",
+              "reference": "Use HAVING to filter groups after aggregation.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.4666666666666667
+            },
+            {
+              "id": "sql_aggregate:unanswerable:0",
+              "answerable": false,
+              "generated": "The SSS is not not to be able to be able to the Sat the S is not to be able to be",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.4782608695652174,
+              "overlap_f1": 0.3928571428571428,
+              "repeated_trigram_rate": 0.2857142857142857
+            },
+            {
+              "id": "sql_aggregate:unanswerable:1",
+              "answerable": false,
+              "generated": "The SS is not a bad or the SS is not a conat the Sat the SS is not for the S",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.36363636363636365,
+              "overlap_f1": 0.27586206896551724,
+              "repeated_trigram_rate": 0.25
+            }
+          ]
+        },
+        {
+          "settings": {
+            "temperature": 0.5,
+            "top_k": 20,
+            "top_p": 0.85,
+            "repetition_penalty": 1.2
+          },
+          "examples": 15,
+          "answer_tokens": 369,
+          "loss": 4.200914171006945,
+          "perplexity": 66.74732162498655,
+          "exact_match_rate": 0.0,
+          "mean_overlap_precision": 0.04212962962962963,
+          "mean_overlap_f1": 0.04271864008210524,
+          "repeated_trigram_rate": 0.0,
+          "exact_refusal_rate": 0.0,
+          "answerable_exact_match_rate": 0.0,
+          "answerable_overlap_f1": 0.0,
+          "results": [
+            {
+              "id": "python_csv:0:0",
+              "answerable": true,
+              "generated": "CALE- IRMBEE S S Tan S",
+              "reference": "Use the csv module to read CSV files.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_csv:1:0",
+              "answerable": true,
+              "generated": "CALE",
+              "reference": "csv.DictReader returns each row as a dictionary.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_csv:2:0",
+              "answerable": true,
+              "generated": "CALE",
+              "reference": "Open the file with newline=\"\" for the csv module.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_csv:unanswerable:0",
+              "answerable": false,
+              "generated": "IPDE",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_csv:unanswerable:1",
+              "answerable": false,
+              "generated": "IPDE- a WBEE SLS TEM SSEA PME that can be used to make the reat the",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.1875,
+              "overlap_f1": 0.20338983050847456,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:0:0",
+              "answerable": true,
+              "generated": "CALE",
+              "reference": "SOCK_STREAM is commonly used for TCP connections.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:1:0",
+              "answerable": true,
+              "generated": "The Daty is not as the dre of the ",
+              "reference": "Use socket.settimeout() to set a timeout in seconds.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:2:0",
+              "answerable": true,
+              "generated": "Cat the DE ",
+              "reference": "Use listen() on a bound stream socket.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:unanswerable:0",
+              "answerable": false,
+              "generated": "CEL ",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "python_socket:unanswerable:1",
+              "answerable": false,
+              "generated": "CEL ",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:0:0",
+              "answerable": true,
+              "generated": "CALE",
+              "reference": "COUNT(*) counts rows.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:1:0",
+              "answerable": true,
+              "generated": "CADE",
+              "reference": "Use GROUP BY to form groups for aggregation.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:2:0",
+              "answerable": true,
+              "generated": "CELE",
+              "reference": "Use HAVING to filter groups after aggregation.",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:unanswerable:0",
+              "answerable": false,
+              "generated": "IPDEAMSRS-EE will be a conp of the Woric to be able to make the reat the F",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.2777777777777778,
+              "overlap_f1": 0.24691358024691357,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "sql_aggregate:unanswerable:1",
+              "answerable": false,
+              "generated": "IPDEA SRM-EB will be in the SS and WorE to be able to make a new friend.",
+              "reference": "The documentation does not provide enough information to answer.",
+              "exact_match": false,
+              "overlap_precision": 0.16666666666666666,
+              "overlap_f1": 0.1904761904761905,
+              "repeated_trigram_rate": 0.0
+            }
+          ]
+        }
+      ],
+      "selected_settings": {
+        "temperature": 0.5,
+        "top_k": 20,
+        "top_p": 0.85,
+        "repetition_penalty": 1.2
+      },
+      "validation_score": 0.04271864008210524,
+      "test": {
+        "examples": 20,
+        "answer_tokens": 504,
+        "loss": 4.39248536125062,
+        "perplexity": 80.84108881826924,
+        "exact_match_rate": 0.0,
+        "mean_overlap_precision": 0.0460218253968254,
+        "mean_overlap_f1": 0.04430693416677398,
+        "repeated_trigram_rate": 0.0,
+        "exact_refusal_rate": 0.0,
+        "answerable_exact_match_rate": 0.0,
+        "answerable_overlap_f1": 0.0,
+        "results": [
+          {
+            "id": "python_pathlib:0:0",
+            "answerable": true,
+            "generated": "CED ",
+            "reference": "Use Path.is_file() to check whether a path is a file.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_pathlib:1:0",
+            "answerable": true,
+            "generated": "CED ",
+            "reference": "Use Path.read_text() with the required encoding.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_pathlib:2:0",
+            "answerable": true,
+            "generated": "Coral ",
+            "reference": "Use Path.mkdir(parents=True, exist_ok=True).",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_pathlib:unanswerable:0",
+            "answerable": false,
+            "generated": "Cre of the Sat-IBM LS TanD SSE PWAP",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.1111111111111111,
+            "overlap_f1": 0.1111111111111111,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_pathlib:unanswerable:1",
+            "answerable": false,
+            "generated": "CADE",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_venv:0:0",
+            "answerable": true,
+            "generated": "CED ",
+            "reference": "Run python -m venv .venv to create a virtual environment.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_venv:1:0",
+            "answerable": true,
+            "generated": "CADES M SITB SL",
+            "reference": "It isolates installed Python packages from other environments.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_venv:2:0",
+            "answerable": true,
+            "generated": "CorD ",
+            "reference": "Yes, it has its own directory for installed packages.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_venv:unanswerable:0",
+            "answerable": false,
+            "generated": "Cort - a bad Eat a dad of the S",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.1111111111111111,
+            "overlap_f1": 0.1111111111111111,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_venv:unanswerable:1",
+            "answerable": false,
+            "generated": "Cre of the SWBEE SMSATTD SSEIPP P",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.14285714285714285,
+            "overlap_f1": 0.125,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_argparse:0:0",
+            "answerable": true,
+            "generated": "CEL ",
+            "reference": "Use argparse to parse command-line arguments.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_argparse:1:0",
+            "answerable": true,
+            "generated": "CED ",
+            "reference": "Call add_argument() on an ArgumentParser.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_argparse:2:0",
+            "answerable": true,
+            "generated": "CEITS MRS-EE SLS TED SSEE WM",
+            "reference": "Call parse_args() to parse command-line arguments.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_argparse:unanswerable:0",
+            "answerable": false,
+            "generated": "CADES MR ITB S-S Tan Pat the PW P",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.1,
+            "overlap_f1": 0.10526315789473685,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "python_argparse:unanswerable:1",
+            "answerable": false,
+            "generated": "CADES MRTIEB S-S TE PatSEE is not a very good for the COC",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.14285714285714285,
+            "overlap_f1": 0.17391304347826086,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "sql_transactions:0:0",
+            "answerable": true,
+            "generated": "CPDE",
+            "reference": "COMMIT finishes and saves a transaction.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "sql_transactions:1:0",
+            "answerable": true,
+            "generated": "CPDE",
+            "reference": "ROLLBACK cancels the changes in a transaction.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "sql_transactions:2:0",
+            "answerable": true,
+            "generated": "CADP",
+            "reference": "BEGIN starts a transaction block.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "sql_transactions:unanswerable:0",
+            "answerable": false,
+            "generated": "CALE",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "sql_transactions:unanswerable:1",
+            "answerable": false,
+            "generated": "The DEA S has an idea. It is not for the reor the bat the S",
+            "reference": "The documentation does not provide enough information to answer.",
+            "exact_match": false,
+            "overlap_precision": 0.3125,
+            "overlap_f1": 0.25974025974025977,
+            "repeated_trigram_rate": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "validation_selected_model": "full"
+}

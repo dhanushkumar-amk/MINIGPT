@@ -74,6 +74,9 @@ def main() -> None:
     with Path(args.sft_config).open("r", encoding="utf-8-sig") as stream:
         sft_config = yaml.safe_load(stream)["sft"]
     seed = int(sft_config.get("seed", 42))
+    torch.set_num_threads(int(sft_config.get('cpu_threads', 4)))
+    if torch.cuda.is_available() and 'gpu_memory_fraction' in sft_config:
+        torch.cuda.set_per_process_memory_fraction(float(sft_config['gpu_memory_fraction']))
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -182,6 +185,7 @@ def main() -> None:
         gradient_accumulation_steps=accumulation_steps,
         precision=str(sft_config.get("precision", "auto")),
         device=device,
+        thermal_config={**sft_config['thermal'], 'log_path': str(Path(args.output_dir)/'thermal.jsonl')} if sft_config.get('thermal') else None,
     )
 
     output_dir = Path(args.output_dir)

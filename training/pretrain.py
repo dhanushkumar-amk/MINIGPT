@@ -57,6 +57,9 @@ def main() -> None:
     with Path(args.training_config).open("r", encoding="utf-8-sig") as stream:
         training_config = yaml.safe_load(stream)["training"]
     seed = args.seed
+    torch.set_num_threads(int(training_config.get('cpu_threads', 4)))
+    if torch.cuda.is_available() and 'gpu_memory_fraction' in training_config:
+        torch.cuda.set_per_process_memory_fraction(float(training_config['gpu_memory_fraction']))
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -162,6 +165,7 @@ def main() -> None:
         gradient_accumulation_steps=accumulation_steps,
         precision=str(training_config.get("precision", "auto")),
         device=str(training_config.get("device", "auto")),
+        thermal_config={**training_config['thermal'], 'log_path': str(output_dir/'thermal.jsonl')} if training_config.get('thermal') else None,
     )
     checkpoint_path = output_dir / f"{config.name}_checkpoint.pt"
     checkpoint_interval = (

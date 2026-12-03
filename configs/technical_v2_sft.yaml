@@ -1,0 +1,23 @@
+sft:
+  seed: 42
+  device: cuda
+  cpu_threads: 4
+  gpu_memory_fraction: 0.35
+  batch_size: 1
+  gradient_accumulation_steps: 8
+  epochs: 6
+  learning_rate: 0.00003
+  min_learning_rate: 0.000001
+  weight_decay: 0.01
+  warmup_steps: 8
+  max_grad_norm: 1.0
+  precision: bf16
+  early_stopping_patience: null # equal six-epoch budget for full SFT and LoRA
+  early_stopping_min_delta: 0.01
+  thermal:
+    pause_c: 62
+    resume_c: 52
+    stop_c: 72
+    poll_seconds: 2.0
+    batch_delay_seconds: 0.1
+    max_cooldown_seconds: 300

@@ -21,6 +21,8 @@ Educational decoder-only Transformer implemented in custom PyTorch code:
 These are experimental checkpoints for studying adaptation and inference systems.
 They are not reliable technical-support assistants.
 
+A later technical-v2 training cycle is documented in the [training report](https://github.com/dhanushkumar-amk/MINIGPT/blob/main/evaluation/results/technical_v2/report.md). Its local checkpoints are separate from the prepared release described below and also remain unreliable on generated technical answers.
+
 ## Artifacts and architecture
 
 The prepared release's root `model.safetensors` contains full-SFT inference weights.

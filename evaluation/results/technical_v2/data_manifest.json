@@ -1,0 +1,188 @@
+{
+  "seed": 42,
+  "split_policy": "Disjoint source pages for new train/validation/test; paraphrases never cross source groups.",
+  "instruction_counts": {
+    "train": 207,
+    "validation": 15,
+    "test": 20
+  },
+  "document_counts": {
+    "train": 173,
+    "validation": 3,
+    "test": 4
+  },
+  "legacy_short_train_examples": 64,
+  "sources": [
+    {
+      "id": "python_functions",
+      "url": "https://docs.python.org/3.11/library/functions.html",
+      "split": "train",
+      "html_sha256": "1c30fc0318ac3ad84e35b6ea62e7d7668388ae7d33cebfa9169c3827de6d729f",
+      "access_date": "2026-12-03",
+      "text_characters": 72654
+    },
+    {
+      "id": "python_json",
+      "url": "https://docs.python.org/3.11/library/json.html",
+      "split": "train",
+      "html_sha256": "2411c1af7ac71fc1dc0fe4f525de951584e871a48310683dd4b90e7bcba1b8e8",
+      "access_date": "2026-12-03",
+      "text_characters": 24664
+    },
+    {
+      "id": "python_csv",
+      "url": "https://docs.python.org/3.11/library/csv.html",
+      "split": "validation",
+      "html_sha256": "3eb5b4a5171e96cb1157238c7130992cdd9360dc3163ddb28a200ca61adc0fdb",
+      "access_date": "2026-12-03",
+      "text_characters": 19982
+    },
+    {
+      "id": "python_pathlib",
+      "url": "https://docs.python.org/3.11/library/pathlib.html",
+      "split": "test",
+      "html_sha256": "fa93bee9a3f3ad613e01decbb31e35ad0f0903978dacdfbdd9996fe16bd82fe1",
+      "access_date": "2026-12-03",
+      "text_characters": 37015
+    },
+    {
+      "id": "python_subprocess",
+      "url": "https://docs.python.org/3.11/library/subprocess.html",
+      "split": "train",
+      "html_sha256": "782d5221aa03c2519c4ef66ef4689c4adfd8b8459cd41770f8d97b1f277516ef",
+      "access_date": "2026-12-03",
+      "text_characters": 55626
+    },
+    {
+      "id": "python_os",
+      "url": "https://docs.python.org/3.11/library/os.html",
+      "split": "train",
+      "html_sha256": "5121e6404a2320178b883874a1b9a087ea70ec445f4ad338be09dd410a0f78b6",
+      "access_date": "2026-12-03",
+      "text_characters": 155690
+    },
+    {
+      "id": "python_socket",
+      "url": "https://docs.python.org/3.11/library/socket.html",
+      "split": "validation",
+      "html_sha256": "2648ea893e1f38b1c85a926ecc78352a77ef2ef75b372de79d0bd7c36f15c2d2",
+      "access_date": "2026-12-03",
+      "text_characters": 72891
+    },
+    {
+      "id": "python_sqlite",
+      "url": "https://docs.python.org/3.11/library/sqlite3.html",
+      "split": "train",
+      "html_sha256": "d85840c64dce31026a463e64234e4d395bfaa71fadc3475a9d3eec50f9fba61a",
+      "access_date": "2026-12-03",
+      "text_characters": 65790
+    },
+    {
+      "id": "python_venv",
+      "url": "https://docs.python.org/3.11/library/venv.html",
+      "split": "test",
+      "html_sha256": "377b9326d44af3cb67f62c74cb191fbc10d4506aee6e81269d9150c55e1b8c22",
+      "access_date": "2026-12-03",
+      "text_characters": 25663
+    },
+    {
+      "id": "python_exceptions",
+      "url": "https://docs.python.org/3.11/library/exceptions.html",
+      "split": "train",
+      "html_sha256": "3a4c1a26eb1eb48971a95f0c6e825085216e0b8c89498905680eb260509c1cfb",
+      "access_date": "2026-12-03",
+      "text_characters": 34021
+    },
+    {
+      "id": "python_io",
+      "url": "https://docs.python.org/3.11/library/io.html",
+      "split": "train",
+      "html_sha256": "307b9d9ce96fb7274be355ae6868deb5f9bea8310b0475340e3c9be0b2942af8",
+      "access_date": "2026-12-03",
+      "text_characters": 39383
+    },
+    {
+      "id": "python_collections",
+      "url": "https://docs.python.org/3.11/library/collections.html",
+      "split": "train",
+      "html_sha256": "a5b5c45f5fde589c8f6529909781689d10352c8b3513f3aa9c03be58a14ef30e",
+      "access_date": "2026-12-03",
+      "text_characters": 45007
+    },
+    {
+      "id": "python_argparse",
+      "url": "https://docs.python.org/3.11/library/argparse.html",
+      "split": "test",
+      "html_sha256": "b042eac5bb9515dedf8059bccb0103fad74f72f747d056f7c987fe0ed945dfbc",
+      "access_date": "2026-12-03",
+      "text_characters": 80645
+    },
+    {
+      "id": "python_logging",
+      "url": "https://docs.python.org/3.11/library/logging.html",
+      "split": "train",
+      "html_sha256": "7668a43a7341e67f0e48f01d507996541503d26735ad17aa6aeb4141d17cef30",
+      "access_date": "2026-12-03",
+      "text_characters": 56509
+    },
+    {
+      "id": "python_asyncio",
+      "url": "https://docs.python.org/3.11/library/asyncio-task.html",
+      "split": "train",
+      "html_sha256": "4fdb2bb3b67c235de14eedc8e6552ffae6ca93517d5f42824829d5999a62f84b",
+      "access_date": "2026-12-03",
+      "text_characters": 35217
+    },
+    {
+      "id": "python_contextlib",
+      "url": "https://docs.python.org/3.11/library/contextlib.html",
+      "split": "train",
+      "html_sha256": "02b400057a7d5e36c0ae6b72a4f59cbdea789cc394d66809439d40e0ec98c471",
+      "access_date": "2026-12-03",
+      "text_characters": 33010
+    },
+    {
+      "id": "sql_select",
+      "url": "https://www.postgresql.org/docs/18/tutorial-select.html",
+      "split": "train",
+      "html_sha256": "4b446537c0b5aef19bdbb1a21b28826e05a5adfdc8db7f0f956b7928ddecdd93",
+      "access_date": "2026-12-03",
+      "text_characters": 4160
+    },
+    {
+      "id": "sql_joins",
+      "url": "https://www.postgresql.org/docs/18/tutorial-join.html",
+      "split": "train",
+      "html_sha256": "10f960b112d10a1e8642bea89c4d2a3ffe1d997950cbc8eff36b081e4f9f180e",
+      "access_date": "2026-12-03",
+      "text_characters": 6489
+    },
+    {
+      "id": "sql_aggregate",
+      "url": "https://www.postgresql.org/docs/18/tutorial-agg.html",
+      "split": "validation",
+      "html_sha256": "7024a1b24abc5a31e6428c500df560158633659273e9face565f9e08f1d375ae",
+      "access_date": "2026-12-03",
+      "text_characters": 4915
+    },
+    {
+      "id": "sql_transactions",
+      "url": "https://www.postgresql.org/docs/18/tutorial-transactions.html",
+      "split": "test",
+      "html_sha256": "bd3c1c80afffcf7a2fca555a91f8b2701712e43cd73d700ceeced0cf1bc99270",
+      "access_date": "2026-12-03",
+      "text_characters": 7115
+    }
+  ],
+  "note": "Small synthetic project-authored QA set, not expert-validated. Source HTML is local only. No exact prompt/response truncation in new teaching examples.",
+  "source_terms": {
+    "python": "https://docs.python.org/3.11/license.html",
+    "postgresql": "https://www.postgresql.org/about/licence/",
+    "local_notice_copies": "data/raw/technical_v2/*_license.html"
+  },
+  "split_sha256": {
+    "train": "bc915e334eb0aeff3ccb2951be287fbaaa23798b6c736f22d9fc303f3f2785ee",
+    "validation": "46576f62934072f3bbfcdf57891ef1cc68cbed5bff66e1d18b0dda7b50bc1621",
+    "test": "fea94b03961db05956a299222c8c67b4c93512740e7c97e558733a93311bba75"
+  }
+}

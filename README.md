@@ -553,3 +553,22 @@ Compose requires the local checkpoint referenced in `compose.yaml`. The Docker i
 ```
 
 Kernels are opt-in through `enable_triton_inference(model)`. NVIDIA Nsight profiling remains pending installation of `nsys` or `ncu`; a capture runner and explicit status report are included.
+
+## Technical v2 training with temperature monitoring
+
+The [training goal and reproduction steps](docs/technical_training_goal.md) and
+[measured results](evaluation/results/technical_v2/report.md) document a completed
+technical continuation plus matched full-SFT/LoRA training cycle. New source-grouped
+instruction splits contain 207 train / 15 validation / 20 test examples, with
+Python and PostgreSQL documentation and short authored contexts.
+
+The full-SFT best checkpoint is local at
+`experiments/technical_v2_full/best_checkpoint.pt`. Held-out answer perplexity fell
+from 97.86 to 20.02, but exact match remained zero and generated answers are still
+unreliable. The overall lexical F1 increase is heavily influenced by refusal wording;
+answerable-only F1 remains low. Treat the checkpoint as experimental.
+
+Training used BF16, small batches, four CPU threads, a 100-ms batch delay, a GPU
+allocation cap and temperature-triggered pause/stop controls. Sampled GPU temperature
+was 39-48 C across this cycle; CPU temperature was not measured. Raw thermal samples,
+configs, split/source hashes and per-example generations are saved with the report.

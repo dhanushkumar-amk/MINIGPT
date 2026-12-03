@@ -135,6 +135,14 @@ Build the frontend after training and inference work:
 - [x] Evaluate technical answers on held-out test data ([benchmark](evaluation/results/technical_quality/report.md)).
 - [x] Evaluate retrieval accuracy proxies, coverage, answer overlap and confidence thresholds ([benchmark](evaluation/results/technical_quality/report.md)).
 
+### Technical v2 training follow-up
+
+- [x] Prepare source-grouped Python/SQL technical data and context-grounded QA.
+- [x] Add temperature monitoring, paced batches and cooldown/stop controls.
+- [x] Complete technical continuation and matched full-SFT/LoRA runs.
+- [x] Save held-out evaluations, temperature logs and [training results](evaluation/results/technical_v2/report.md).
+- [ ] Achieve reliable technical answers: the current run has zero exact matches on 12 answerable held-out examples.
+
 ## Phase 15: Inference Engineering
 
 Implementation details, supported devices, and checks: [inference runtime](evaluation/inference_runtime_report.md).
