@@ -221,25 +221,32 @@ Recent technical runs used four CPU threads, small batches, a memory cap and 100
 
 ## Measured results
 
-### Performance experiments
+All figures below are generated with **Matplotlib from saved measurements**. They include real samples, units and workload captions. [Full visual gallery](docs/benchmark_visualizations.md) | [Source/figure hashes](docs/assets/benchmark_charts.json) | [Benchmark methodology](docs/benchmark_methodology.md).
 
-These measurements use the **earlier medium full-SFT checkpoint** from Phase 17, not v3. Direct inference used a fixed prompt, 24 output tokens, two warmups and 20 measured runs.
+### Inference throughput
+
+These performance measurements use the **earlier medium full-SFT checkpoint** from Phase 17, not v3. Direct inference used a fixed prompt, 24 output tokens, two warmups and 20 measured runs. CPU and CUDA are shown separately.
 
 | Measurement | Result | Evidence |
 |---|---|---|
 | RTX 3050, cached FP32/manual attention | 214.5 output tokens/s | [Phase 17](evaluation/results/phase17/report.md) |
 | RTX 3050, FP32/SDPA | 242.5 output tokens/s | [Phase 17](evaluation/results/phase17/report.md) |
-| CPU state size, FP32 → INT8 | 53.02 → 22.66 MiB | [Size and quality](evaluation/results/phase17/report.md) |
-| In-process API, 1 → 4 clients | 8.05 → 15.69 requests/s | [ASGI benchmark](evaluation/results/phase17/report.md) |
+| CPU state size, FP32 to INT8 | 53.02 to 22.66 MiB | [Size and quality](evaluation/results/phase17/report.md) |
+| CUDA FP32 training, fixed real batch | 21,826.4 target tokens/s | [Ten measured updates](evaluation/results/phase17/report.md) |
+| In-process API, 1 to 4 clients | 8.05 to 15.69 requests/s | [ASGI benchmark](evaluation/results/phase17/report.md) |
 | Loopback HTTP, 4 clients | 11.46 requests/s; 24/24 succeeded | [Load run](evaluation/results/production/load_test.json) |
 
-CPU quantization was slower than CPU FP32 on this workload. Short cached generation was also slightly slower than uncached generation. Tail percentiles from 20 samples are coarse; in-process and real HTTP tests have different overheads.
+![Measured inference throughput, separated into CPU and CUDA panels](docs/assets/inference_throughput.png)
 
-![Direct inference throughput by device and backend](docs/assets/inference_throughput.png)
+[Vector export](docs/assets/inference_throughput.svg). CPU quantization was slower than CPU FP32 on this workload. Short cached generation was also slightly slower than uncached generation. Training throughput excludes data loading; thermally paced adaptation runs use different workloads and cannot be compared directly.
 
-![CPU quantization size and conditional answer perplexity](docs/assets/quantization_size_quality.png)
+### Training dynamics and GPU temperature
 
-The quantization chart uses the earlier **61-example TechQA test split**, not the fresh v3 test set. Perplexity is not semantic answer accuracy.
+![Training and validation curves, full SFT versus LoRA, and sampled GPU temperature](docs/assets/training_diagnostics.png)
+
+[Vector export](docs/assets/training_diagnostics.svg) | [v3 training metrics](evaluation/results/technical_v3/training_run.json) | [Temperature samples](evaluation/results/technical_v3/thermal_samples.csv) | [v2 comparison](evaluation/results/technical_v2/training_runs.json).
+
+The v3 validation curve stops improving while training loss keeps falling; the selected checkpoint is epoch two. The middle panel compares v2 full SFT and LoRA on their shared dataset. Do not compare losses across those different experiments as an architecture ranking. Temperature lines connect sampled readings; the gap between training and evaluation is unmeasured, and CPU temperature is not recorded.
 
 ### Fresh v3 quality evaluation
 
@@ -249,11 +256,78 @@ The quantization chart uses the earlier **61-example TechQA test split**, not th
 | Exact matches on 16 answerable examples | 0 / 16 | 0 / 16 |
 | Answerable word-overlap F1 | 0.000 | 0.000 |
 
-Teacher-forced prediction improved, but useful held-out answer generation did not. Overall overlap gains were driven by refusal wording. The [v3 report and per-example outputs](evaluation/results/technical_v3/report.md) preserve those limitations.
+![Conditional perplexity and generated-answer quality diagnostics on the same fresh test set](docs/assets/technical_quality.png)
 
-![Short matched-budget architecture comparison](docs/assets/architecture_comparison.png)
+[Vector export](docs/assets/technical_quality.svg) | [Per-example evaluation](evaluation/results/technical_v3/benchmark.json).
 
-The architecture experiment used one seed and 16,384 training tokens per variant, with approximately matched baseline/modern parameter counts. It is not a converged quality ranking. See the [architecture report](evaluation/modern_architecture_report.md). Regenerate charts with `python -m evaluation.render_benchmark_charts`.
+Teacher-forced prediction improved, but useful held-out answer generation did not. Overall overlap gains were driven by refusal wording. The **91-fact catalog lookup is a separate system** and its canonical lookup result is not model accuracy.
+
+### Detailed benchmark views
+
+<details>
+<summary><strong>Latency distributions, TTFT and TPOT</strong></summary>
+
+![Latency box plots with every measured run, medians and P95 markers](docs/assets/latency_distribution.png)
+
+Boxes show the middle half of observations; points show all 20 measured runs. Whiskers follow the P5/P95 bounds and diamonds mark P95. These are empirical distributions, not confidence intervals; tail estimates are coarse with this sample size. CPU and CUDA panels have independent y-axis ranges.
+
+![Median time to first token and median mean time per output token](docs/assets/token_latency.png)
+
+TTFT measures the first token. TPOT excludes that token and is averaged within each run; the figure shows its median across runs. The two panels use different x-axis ranges, and their quantities should not be stacked.
+
+[Latency SVG](docs/assets/latency_distribution.svg) | [TTFT/TPOT SVG](docs/assets/token_latency.svg) | [Timing samples and P50/P95/P99](evaluation/results/phase17/benchmark.json).
+
+</details>
+
+<details>
+<summary><strong>Quantization size, quality and GPU memory</strong></summary>
+
+![CPU quantization serialized state size and conditional answer perplexity](docs/assets/quantization_size_quality.png)
+
+This chart uses the earlier 61-example TechQA test split, not the fresh v3 test. Embeddings and tied output weights remain floating point. Smaller serialized state did not produce faster CPU inference on the measured workload.
+
+![Peak GPU tensor allocation by inference precision and attention backend](docs/assets/gpu_memory.png)
+
+GPU memory is the PyTorch allocator peak during direct inference, not device-wide memory or whole-process memory. CPU state size and GPU peak allocation measure different things.
+
+[Quantization SVG](docs/assets/quantization_size_quality.svg) | [GPU memory SVG](docs/assets/gpu_memory.svg) | [Measured report](evaluation/results/phase17/report.md).
+
+</details>
+
+<details>
+<summary><strong>Concurrent requests: throughput and latency</strong></summary>
+
+![In-process API throughput and P50/P95/P99 request latency by concurrent client count](docs/assets/concurrency_scaling.png)
+
+This experiment used 12 requests at each client-count setting and an in-process ASGI client. Per-request latency includes server queueing. It is distinct from the real loopback HTTP load test and does not establish public-network capacity.
+
+[Vector export](docs/assets/concurrency_scaling.svg) | [Raw concurrency measurements](evaluation/results/phase17/benchmark.json).
+
+</details>
+
+<details>
+<summary><strong>Architecture ablations and custom CUDA kernel ratios</strong></summary>
+
+![Validation loss across baseline and modern architecture experiments](docs/assets/architecture_comparison.png)
+
+One seed and 16,384 training tokens per variant, with approximately matched baseline/modern parameter counts. These short runs are not a converged quality ranking.
+
+![Heatmap of fused Triton versus PyTorch eager timing ratios across shapes and precisions](docs/assets/cuda_kernel_heatmap.png)
+
+The ratio is **PyTorch eager time / Triton eager time**: above one means faster Triton execution; below one means a regression. The heatmap preserves the slower small FP32 SwiGLU cases. These operation-level experiments exclude GEMMs and do not establish end-to-end token-throughput improvements. CUDA Graph timings are available in the linked report.
+
+[Architecture SVG](docs/assets/architecture_comparison.svg) | [Kernel SVG](docs/assets/cuda_kernel_heatmap.svg) | [Architecture report](evaluation/modern_architecture_report.md) | [Kernel/graph measurements](evaluation/results/cuda_kernels/report.md).
+
+</details>
+
+### Reproduce the figures
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-release.txt
+.\.venv\Scripts\python.exe -m evaluation.render_benchmark_charts
+```
+
+The renderer uses tracked JSON/CSV files and requires no model checkpoint, downloaded dataset or GPU. It writes ten **PNG + SVG** figure pairs and a provenance manifest under `docs/assets/`. Rendering does not retrain the model or rerun benchmarks.
 
 ## Tests and deployment
 

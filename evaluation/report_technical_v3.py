@@ -1,5 +1,6 @@
 """Save the bounded v3 experiment and finite-catalog demo evidence."""
 import json
+import csv
 from pathlib import Path
 
 
@@ -9,11 +10,16 @@ def main():
     data=json.loads(Path('data/processed/technical_v3/statistics.json').read_text(encoding='utf8'))
     run=json.loads(Path('experiments/technical_v3_full/run.json').read_text(encoding='utf8'))
     temperature={}
+    thermal_samples=[]
     for name,path in [('training','experiments/technical_v3_full/thermal.jsonl'),('evaluation','experiments/technical_v3_evaluation_thermal.jsonl')]:
         rows=[json.loads(line) for line in Path(path).read_text().splitlines() if line]
+        thermal_samples.extend(dict(stage=name,**row) for row in rows)
         temperature[name]=dict(samples=len(rows),minimum_c=min(r['temperature_c'] for r in rows),maximum_c=max(r['temperature_c'] for r in rows),maximum_observed_gpu_memory_mib=max(r['memory_mib'] for r in rows))
     for file,payload in [('data_manifest.json',data),('training_run.json',run),('thermal_summary.json',temperature)]:
         (output/file).write_text(json.dumps(payload,indent=2)+'\n',encoding='utf8')
+    with (output/'thermal_samples.csv').open('w',newline='',encoding='utf8') as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(thermal_samples[0]))
+        writer.writeheader();writer.writerows(thermal_samples)
     lines=['# Technical v3: answer-focused training and source-backed demo','','Date: 2026-12-03. RTX 3050; medium 13.9M model.','',
         '## Validation failure review','',
         'The prior validation outputs contained malformed API names/words, refusals on answerable references and long repetitive fragments. The review used v2 validation only; see validation_failure_review.json. New data uses short answers, focused reference lines and fewer refusal examples. This is a controlled follow-up, not a claim that more epochs solve the model limitations.',

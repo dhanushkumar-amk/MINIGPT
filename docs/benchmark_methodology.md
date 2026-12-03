@@ -66,3 +66,14 @@ sample outputs, timing samples, configuration and data hashes where implemented.
 Charts are generated from tracked reports without rerunning or changing the measured
 results. Published resume claims should name their workload and device and retain
 links to this evidence.
+
+## Visualization artifacts
+
+The [gallery](benchmark_visualizations.md) contains ten Matplotlib figures with
+PNG and SVG exports: throughput, latency samples, TTFT/TPOT, state size/quality,
+GPU memory, concurrency, training/temperature traces, fresh model-quality scores,
+architecture ablations and custom-kernel timing ratios. The
+[manifest](assets/benchmark_charts.json) records input/output hashes and plotting
+library versions. V3 raw temperature readings are tracked alongside their summary
+so the plots can be regenerated without local training logs. No confidence intervals,
+synthetic timings or new benchmark measurements are introduced by rendering.

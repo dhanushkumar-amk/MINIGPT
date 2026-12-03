@@ -1,0 +1,180 @@
+{
+  "renderer": "evaluation.render_benchmark_charts",
+  "renderer_sha256": "f95ca8ed61f3a31765bb616a35959365e56f26e0fcf052b7a3494d30ffe0ab8b",
+  "matplotlib_version": "3.11.2",
+  "numpy_version": "2.4.6",
+  "source_sha256": {
+    "evaluation/results/cuda_kernels/benchmark.json": "c9d786ca25572c5c6b0af2bfe9c43d436eb4ea2dbb24efdc88909e1f1193aa64",
+    "evaluation/results/modern_architecture_comparison.json": "dd2892d6f55424c98a9f8d9cf2841289d52958faf3000980460423e6b231d80e",
+    "evaluation/results/phase17/benchmark.json": "036bed65fc7db8e1d0974282c2e28887c5dd041094ae86d6f5cdf732781a1ecd",
+    "evaluation/results/technical_v2/training_runs.json": "7e6fbb2baa538a071a4dc407b878342b62a6d181bd2ad17cd1b952240fcca243",
+    "evaluation/results/technical_v3/benchmark.json": "5e94fca10167a4696ce19acf6b96d2f700026af746993c1becbf17bedc4a866c",
+    "evaluation/results/technical_v3/thermal_samples.csv": "ac99a9cb13f30e80c4f558b2610603e01881550c1cfbca8add5dc9449720e6e0",
+    "evaluation/results/technical_v3/training_run.json": "43422fa65e4ffe3b08209bd56fa1bd1cab2b0d4f11e308ecda7bdd01e057ef90"
+  },
+  "methodology": "Saved measured data only; no retraining or new benchmark runs. PNG and SVG exports. No simulated measurements or confidence intervals.",
+  "figures": [
+    {
+      "name": "inference_throughput",
+      "sources": [
+        "evaluation/results/phase17/benchmark.json"
+      ],
+      "files": {
+        "png": {
+          "path": "docs/assets/inference_throughput.png",
+          "sha256": "79ececb637f7e7a5943fd83524b662503294495c788bf093bba1de563210a786"
+        },
+        "svg": {
+          "path": "docs/assets/inference_throughput.svg",
+          "sha256": "ab68454aba650c470677d6d97e4202aa1b78a45749666488c938819def5f5315"
+        }
+      }
+    },
+    {
+      "name": "latency_distribution",
+      "sources": [
+        "evaluation/results/phase17/benchmark.json"
+      ],
+      "files": {
+        "png": {
+          "path": "docs/assets/latency_distribution.png",
+          "sha256": "a0dcaf67f61588e42ade19e44285b6d0c5faceb8a97dbebf3c0af725f1ed8fef"
+        },
+        "svg": {
+          "path": "docs/assets/latency_distribution.svg",
+          "sha256": "59a7088f6bb5bc98e3b70bb62c865512ca75a33cb8740dd382f80e930d9bc7fd"
+        }
+      }
+    },
+    {
+      "name": "token_latency",
+      "sources": [
+        "evaluation/results/phase17/benchmark.json"
+      ],
+      "files": {
+        "png": {
+          "path": "docs/assets/token_latency.png",
+          "sha256": "19f151a9e92b418fa6f2e3c53b7454132f75d48d61ac2d56bc9fdf4cbd5c142b"
+        },
+        "svg": {
+          "path": "docs/assets/token_latency.svg",
+          "sha256": "f8ceac4fdd6341275b1081638b381d882f7f752779f50cba5346c5fc38062ed1"
+        }
+      }
+    },
+    {
+      "name": "quantization_size_quality",
+      "sources": [
+        "evaluation/results/phase17/benchmark.json"
+      ],
+      "files": {
+        "png": {
+          "path": "docs/assets/quantization_size_quality.png",
+          "sha256": "8032ece7aba644a15458ec19ea6982e43035c052e60d2fda5925ef2add8ebc85"
+        },
+        "svg": {
+          "path": "docs/assets/quantization_size_quality.svg",
+          "sha256": "7156e9f6dfcac23eadab43704506d5c1c2d3ddb3c134cb4e47b630fe44e8aff9"
+        }
+      }
+    },
+    {
+      "name": "gpu_memory",
+      "sources": [
+        "evaluation/results/phase17/benchmark.json"
+      ],
+      "files": {
+        "png": {
+          "path": "docs/assets/gpu_memory.png",
+          "sha256": "6698b75e919edfafa62616652e4e58794f1d0eb096adb3b22b8210751bd42d42"
+        },
+        "svg": {
+          "path": "docs/assets/gpu_memory.svg",
+          "sha256": "288b2bd4b859c0789c13d46b97a9746a0ff9cd429464e2a554bb0d97b9ec253d"
+        }
+      }
+    },
+    {
+      "name": "concurrency_scaling",
+      "sources": [
+        "evaluation/results/phase17/benchmark.json"
+      ],
+      "files": {
+        "png": {
+          "path": "docs/assets/concurrency_scaling.png",
+          "sha256": "01e5a59bbedcd6c75e1590bc970c3e5d5d1f443bbd2b6bbc1f228164a7adada1"
+        },
+        "svg": {
+          "path": "docs/assets/concurrency_scaling.svg",
+          "sha256": "d6f5c57c7e12ced2bf166097d69386b82380c9bd225a8f08da73a62d96f3b321"
+        }
+      }
+    },
+    {
+      "name": "training_diagnostics",
+      "sources": [
+        "evaluation/results/technical_v3/training_run.json",
+        "evaluation/results/technical_v2/training_runs.json",
+        "evaluation/results/technical_v3/thermal_samples.csv"
+      ],
+      "files": {
+        "png": {
+          "path": "docs/assets/training_diagnostics.png",
+          "sha256": "e9c7a83073242068cc8fc02b3a0351366505d715090d6eafe68a402599c7875a"
+        },
+        "svg": {
+          "path": "docs/assets/training_diagnostics.svg",
+          "sha256": "3975069c15ad3dcf7d4610bb9e70837690d3f6df7759f32e03a7c5ab26d9d834"
+        }
+      }
+    },
+    {
+      "name": "technical_quality",
+      "sources": [
+        "evaluation/results/technical_v3/benchmark.json"
+      ],
+      "files": {
+        "png": {
+          "path": "docs/assets/technical_quality.png",
+          "sha256": "cd8d6657c5571e14a1f08e60ec5084f5344f00f318e806d1683ae61ccd3913af"
+        },
+        "svg": {
+          "path": "docs/assets/technical_quality.svg",
+          "sha256": "52f1e051aca1c74e3806c5880be5eacce8fc92fbf95a9be1facdedad383b9f48"
+        }
+      }
+    },
+    {
+      "name": "architecture_comparison",
+      "sources": [
+        "evaluation/results/modern_architecture_comparison.json"
+      ],
+      "files": {
+        "png": {
+          "path": "docs/assets/architecture_comparison.png",
+          "sha256": "19998419178d62b3d20c0b42506cc49277807afefa73dd4d7ecf853ccb2e9007"
+        },
+        "svg": {
+          "path": "docs/assets/architecture_comparison.svg",
+          "sha256": "fdaf3056211accce9f85b49e43b5409b559f5cc1397a26a7fc51fecf263cecea"
+        }
+      }
+    },
+    {
+      "name": "cuda_kernel_heatmap",
+      "sources": [
+        "evaluation/results/cuda_kernels/benchmark.json"
+      ],
+      "files": {
+        "png": {
+          "path": "docs/assets/cuda_kernel_heatmap.png",
+          "sha256": "51bd7b56dde390469ad8dcfcae20c23062d9a47371c8d843037ed9aca6780261"
+        },
+        "svg": {
+          "path": "docs/assets/cuda_kernel_heatmap.svg",
+          "sha256": "19c814a7e246d183d6fe5e378b86709bc895d312fcbe75cbf75837c71d320dea"
+        }
+      }
+    }
+  ]
+}
