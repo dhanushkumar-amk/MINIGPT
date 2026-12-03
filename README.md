@@ -477,3 +477,13 @@ The [matched-budget report](evaluation/modern_architecture_report.md) compares t
 ```powershell
 .\.venv\Scripts\python.exe -m evaluation.compare_architectures data/processed/tinystories/dataset tokenizer/tokenizer.json evaluation/results/modern_architecture_comparison.json --max-steps 64 --train-documents 256 --validation-documents 32
 ```
+
+## Phase 17 benchmarks
+
+The [benchmark report](evaluation/results/phase17/report.md) records TTFT, TPOT, latency percentiles, GPU memory, training/inference throughput, quantization size and quality, and concurrent API throughput. JSON preserves timing samples and per-example outputs; CSV summaries are saved alongside it. Install `requirements-dev.txt`, then run:
+
+```powershell
+.\.venv\Scripts\python.exe -m evaluation.benchmark_suite
+```
+
+The default run requires the local `experiments/quality_full/minigpt-medium_sft_checkpoint.pt` checkpoint and prepared TechQA splits. CPU quantization and CUDA precision timings identify their devices explicitly. Percentiles from 20 runs and in-process API load results describe this microbenchmark, not production network performance.

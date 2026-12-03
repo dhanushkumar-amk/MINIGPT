@@ -164,20 +164,22 @@ Implementation details, supported devices, and checks: [inference runtime](evalu
 
 ## Phase 17: Evaluation and Benchmarking
 
-- [ ] Measure Time to First Token (TTFT).
-- [ ] Measure Time per Output Token (TPOT).
-- [ ] Measure inference tokens per second.
-- [ ] Measure training tokens per second.
-- [ ] Measure P50, P95 and P99 latency.
-- [ ] Measure peak GPU memory consumption.
-- [ ] Benchmark KV cache enabled vs disabled.
-- [ ] Benchmark manual attention vs SDPA.
-- [ ] Benchmark FP32 vs FP16 vs INT8.
-- [ ] Compare model size and quality after quantization.
-- [ ] Measure concurrent request throughput.
-- [ ] Measure validation loss and perplexity.
-- [ ] Measure repetition rate and technical answer accuracy.
-- [ ] Generate reproducible benchmark reports.
+[Measured results, methodology, and reproducible reports](evaluation/results/phase17/report.md).
+
+- [x] Measure Time to First Token (TTFT).
+- [x] Measure Time per Output Token (TPOT).
+- [x] Measure inference tokens per second.
+- [x] Measure training tokens per second.
+- [x] Measure P50, P95 and P99 latency.
+- [x] Measure peak GPU memory consumption.
+- [x] Benchmark KV cache enabled vs disabled.
+- [x] Benchmark manual attention vs SDPA.
+- [x] Benchmark FP32 vs FP16 vs INT8.
+- [x] Compare model size and quality after quantization.
+- [x] Measure concurrent request throughput.
+- [x] Measure validation loss and perplexity.
+- [x] Measure repetition rate and technical answer accuracy.
+- [x] Generate reproducible benchmark reports.
 
 ## Phase 18: Training Infrastructure
 

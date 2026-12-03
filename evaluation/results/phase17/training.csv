@@ -1,0 +1,2 @@
+device,precision,warmup_updates,measured_updates,tokens,seconds,tokens_per_second,peak_gpu_allocated_bytes,note
+cuda,fp32,1,10,5120,0.2345779000024777,21826.438040181623,380935168,"Fixed real training batch, includes forward/backward/AdamW; excludes data loading; discarded weight updates."
