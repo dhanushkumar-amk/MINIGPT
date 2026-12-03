@@ -48,6 +48,9 @@ class RMSNorm(nn.Module):
                 "hidden_states must have shape "
                 "(batch_size, sequence_length, hidden_size)"
             )
+        if getattr(self, 'kernel_backend', 'torch') == 'triton' and not self.training and not torch.is_grad_enabled():
+            from inference.triton_kernels import rmsnorm
+            return rmsnorm(hidden_states, self.weight, self.eps)
         normalized = hidden_states * torch.rsqrt(
             hidden_states.pow(2).mean(dim=-1, keepdim=True) + self.eps
         )

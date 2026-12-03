@@ -1,0 +1,5 @@
+{
+  "tool": "nsys",
+  "status": "not_installed",
+  "note": "No Nsight capture was performed. CUDA-event benchmarks and PyTorch/CUPTI profiles are separate evidence."
+}

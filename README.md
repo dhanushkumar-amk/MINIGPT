@@ -541,3 +541,15 @@ docker compose up --build -d
 ```
 
 Compose requires the local checkpoint referenced in `compose.yaml`. The Docker image uses CPU PyTorch; raw model artifacts are mounted separately. The GitHub workflow runs tests and builds a GHCR image, publishing on main.
+
+## Optional CUDA kernel experiments
+
+[CUDA fundamentals and usage](docs/cuda_kernel_guide.md) cover the inference-only Triton RMSNorm, SwiGLU activation, and residual RMSNorm fusion. [Measured results](evaluation/results/cuda_kernels/report.md) compare 27 dtype/shape/operation cases against PyTorch eager and CUDA Graph replay. Small FP32 SwiGLU cases regressed; these are microbenchmarks, not end-to-end model speedups. Training retains PyTorch autograd.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-kernels.txt
+.\.venv\Scripts\python.exe -m pytest evaluation/test_triton_kernels.py -q
+.\.venv\Scripts\python.exe -m evaluation.benchmark_cuda_kernels
+```
+
+Kernels are opt-in through `enable_triton_inference(model)`. NVIDIA Nsight profiling remains pending installation of `nsys` or `ncu`; a capture runner and explicit status report are included.

@@ -220,16 +220,18 @@ Implementation details, supported devices, and checks: [inference runtime](evalu
 - [ ] Record a project demonstration video (deferred by user).
 - [x] Write resume bullets using measured improvements.
 
-## Phase 21: Advanced CUDA Optimization (Later)
+## Phase 21: Advanced CUDA Optimization
 
-- [ ] Learn CUDA programming fundamentals.
-- [ ] Profile GPU operations using NVIDIA tools.
-- [ ] Implement custom Triton kernels.
-- [ ] Implement optimized RMSNorm kernel.
-- [ ] Implement optimized SwiGLU kernel.
-- [ ] Implement kernel fusion.
-- [ ] Experiment with CUDA Graphs.
-- [ ] Benchmark custom kernels against PyTorch operations.
+[Implementation guide](docs/cuda_kernel_guide.md) and [measured kernel/graph comparisons](evaluation/results/cuda_kernels/report.md).
+
+- [x] Provide CUDA programming fundamentals and runnable kernel examples ([guide](docs/cuda_kernel_guide.md)).
+- [ ] Profile GPU operations using NVIDIA Nsight tools (runner ready; Nsight is not installed; [status](evaluation/results/cuda_kernels/nvidia_profile.json)).
+- [x] Implement custom Triton kernels.
+- [x] Implement optimized RMSNorm kernel.
+- [x] Implement optimized SwiGLU kernel.
+- [x] Implement kernel fusion.
+- [x] Experiment with CUDA Graphs.
+- [x] Benchmark custom kernels against PyTorch operations.
 
 ## Suggested Starting Order
 

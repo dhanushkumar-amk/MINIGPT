@@ -60,5 +60,9 @@ class FeedForward(nn.Module):
             return self.network(hidden_states)
         assert self.gate is not None and self.value is not None
         assert self.output is not None and self.dropout is not None
-        gated = torch.nn.functional.silu(self.gate(hidden_states)) * self.value(hidden_states)
+        if getattr(self, 'kernel_backend', 'torch') == 'triton' and not self.training and not torch.is_grad_enabled():
+            from inference.triton_kernels import swiglu
+            gated = swiglu(self.gate(hidden_states), self.value(hidden_states))
+        else:
+            gated = torch.nn.functional.silu(self.gate(hidden_states)) * self.value(hidden_states)
         return self.dropout(self.output(gated))
