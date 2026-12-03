@@ -33,6 +33,7 @@ class Scheduler:
         self.cohorts = []
         self.task = None
         self.closed = False
+        self.token_counter = None
 
     def submit(self, ids, options):
         if self.closed or len(self.pending) >= self.capacity:
@@ -110,6 +111,8 @@ class Scheduler:
                     for index, job in enumerate(jobs):
                         token = int(ids[index, -1])
                         job.tokens.append(token)
+                        if self.token_counter is not None:
+                            self.token_counter.inc()
                         done = token == job.options['eos_token_id'] or len(job.tokens) >= job.options['max_new_tokens'] or ids.shape[1] >= self.model.config.context_length
                         job.events.put_nowait((list(job.tokens), done))
                         if done:

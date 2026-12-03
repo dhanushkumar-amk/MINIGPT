@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      MINIGPT_CHECKPOINT: /artifacts/model.pt
+      MINIGPT_TOKENIZER: /app/tokenizer/tokenizer.json
+      MINIGPT_MODEL_CONFIG: /app/configs/medium.yaml
+      MINIGPT_API_KEYS: ${MINIGPT_API_KEYS:?Set a Bearer key before starting Compose}
+      MINIGPT_REQUESTS_PER_MINUTE: "60"
+    volumes:
+      - ./experiments/quality_full/minigpt-medium_sft_checkpoint.pt:/artifacts/model.pt:ro
+    restart: unless-stopped

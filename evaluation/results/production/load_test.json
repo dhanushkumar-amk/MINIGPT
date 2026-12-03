@@ -1,0 +1,164 @@
+{
+  "url": "http://127.0.0.1:8765",
+  "requests": 24,
+  "concurrency": 4,
+  "tokens_requested": 24,
+  "elapsed_seconds": 2.093656499986537,
+  "status_counts": {
+    "200": 24
+  },
+  "successful_requests_per_second": 11.463198476041477,
+  "output_tokens_per_second": 275.11676342499544,
+  "success_latency_seconds": {
+    "p50": 0.2645125499984715,
+    "p95": 0.7342047450030804,
+    "p99": 0.7529431789979572
+  },
+  "samples": [
+    {
+      "index": 0,
+      "status": 200,
+      "seconds": 0.7585074999951757,
+      "generated_tokens": 24
+    },
+    {
+      "index": 1,
+      "status": 200,
+      "seconds": 0.7234312999935355,
+      "generated_tokens": 24
+    },
+    {
+      "index": 2,
+      "status": 200,
+      "seconds": 0.7343148000072688,
+      "generated_tokens": 24
+    },
+    {
+      "index": 3,
+      "status": 200,
+      "seconds": 0.7335810999793466,
+      "generated_tokens": 24
+    },
+    {
+      "index": 4,
+      "status": 200,
+      "seconds": 0.27038569998694584,
+      "generated_tokens": 24
+    },
+    {
+      "index": 5,
+      "status": 200,
+      "seconds": 0.26940429999376647,
+      "generated_tokens": 24
+    },
+    {
+      "index": 6,
+      "status": 200,
+      "seconds": 0.26924439999856986,
+      "generated_tokens": 24
+    },
+    {
+      "index": 7,
+      "status": 200,
+      "seconds": 0.26873800001339987,
+      "generated_tokens": 24
+    },
+    {
+      "index": 8,
+      "status": 200,
+      "seconds": 0.26022379999631085,
+      "generated_tokens": 24
+    },
+    {
+      "index": 9,
+      "status": 200,
+      "seconds": 0.26104740001028404,
+      "generated_tokens": 24
+    },
+    {
+      "index": 10,
+      "status": 200,
+      "seconds": 0.2605705999885686,
+      "generated_tokens": 24
+    },
+    {
+      "index": 11,
+      "status": 200,
+      "seconds": 0.26005179999629036,
+      "generated_tokens": 24
+    },
+    {
+      "index": 12,
+      "status": 200,
+      "seconds": 0.26673919998575,
+      "generated_tokens": 24
+    },
+    {
+      "index": 13,
+      "status": 200,
+      "seconds": 0.2658526000159327,
+      "generated_tokens": 24
+    },
+    {
+      "index": 14,
+      "status": 200,
+      "seconds": 0.2659079000004567,
+      "generated_tokens": 24
+    },
+    {
+      "index": 15,
+      "status": 200,
+      "seconds": 0.2654947999981232,
+      "generated_tokens": 24
+    },
+    {
+      "index": 16,
+      "status": 200,
+      "seconds": 0.262382399989292,
+      "generated_tokens": 24
+    },
+    {
+      "index": 17,
+      "status": 200,
+      "seconds": 0.2618868999998085,
+      "generated_tokens": 24
+    },
+    {
+      "index": 18,
+      "status": 200,
+      "seconds": 0.26353029999881983,
+      "generated_tokens": 24
+    },
+    {
+      "index": 19,
+      "status": 200,
+      "seconds": 0.26311709999572486,
+      "generated_tokens": 24
+    },
+    {
+      "index": 20,
+      "status": 200,
+      "seconds": 0.2613572000118438,
+      "generated_tokens": 24
+    },
+    {
+      "index": 21,
+      "status": 200,
+      "seconds": 0.26086310000391677,
+      "generated_tokens": 24
+    },
+    {
+      "index": 22,
+      "status": 200,
+      "seconds": 0.2589350000198465,
+      "generated_tokens": 24
+    },
+    {
+      "index": 23,
+      "status": 200,
+      "seconds": 0.2585456000233535,
+      "generated_tokens": 24
+    }
+  ],
+  "note": "Real HTTP requests; latency starts after client semaphore admission. Status 0 means transport failure. Tokens stop at EOS or context limit. Includes server queue wait; no warmup is excluded."
+}

@@ -1,0 +1,15 @@
+.git
+.venv
+experiments
+checkpoints
+data/raw
+data/processed
+data/tokenized
+frontend
+evaluation
+**/__pycache__
+.pytest_cache
+.env
+.env.*
+*.pt
+*.pth

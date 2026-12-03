@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import asyncio
 import time
+import os
+import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, AsyncIterator
@@ -12,6 +14,11 @@ from typing import Any, AsyncIterator
 import torch
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.responses import Response
+from prometheus_client import generate_latest, CONTENT_TYPE_LATEST
+from api.production import AccessMiddleware, Telemetry
+from api.server_types import ChatMessage
+from api.openai_compat import install as install_openai
 from fastapi.responses import JSONResponse
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
@@ -36,13 +43,6 @@ class GenerationRequest(BaseModel):
     repetition_penalty: float = Field(default=1.0, gt=0.0, le=5.0)
     seed: int | None = None
     use_techqa_retrieval: bool = False
-
-
-class ChatMessage(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    role: str = Field(pattern="^(system|user|assistant)$")
-    content: str = Field(min_length=1, max_length=100_000)
 
 
 class ChatRequest(GenerationRequest):
@@ -85,9 +85,16 @@ def create_app(
     quantization: int | None = None,
     max_concurrent_requests: int = 4,
     queue_capacity: int = 32,
+    api_keys: list[str] | None = None,
+    requests_per_minute: int | None = None,
 ) -> FastAPI:
     """Create an app; model files are loaded once in its startup lifespan."""
 
+    telemetry = Telemetry()
+    keys = api_keys if api_keys is not None else [key.strip() for key in os.getenv('MINIGPT_API_KEYS', '').split(',') if key.strip()]
+    rate = requests_per_minute if requests_per_minute is not None else int(os.getenv('MINIGPT_REQUESTS_PER_MINUTE', '60'))
+    if rate < 0:
+        raise ValueError('requests_per_minute cannot be negative')
     checkpoint_setting = checkpoint_path or "MINIGPT_CHECKPOINT"
     tokenizer_setting = tokenizer_path or "MINIGPT_TOKENIZER"
     config_setting = model_config_path or "MINIGPT_MODEL_CONFIG"
@@ -126,6 +133,7 @@ def create_app(
         if max_concurrent_requests < 1:
             raise ValueError("max_concurrent_requests must be positive")
         app.state.scheduler = Scheduler(model, queue_capacity, max_concurrent_requests)
+        app.state.scheduler.token_counter = telemetry.tokens
         await app.state.scheduler.start()
         app.state.model = model
         app.state.config = config
@@ -148,6 +156,7 @@ def create_app(
             del app.state.model
 
     app = FastAPI(title="MiniGPT API", version="1.0.0", lifespan=lifespan)
+    app.add_middleware(AccessMiddleware, telemetry=telemetry, keys=keys, requests_per_minute=rate)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -156,11 +165,23 @@ def create_app(
         allow_headers=["*"],
     )
 
+    @app.exception_handler(HTTPException)
+    async def http_error(request, exc):
+        detail = exc.detail
+        message = detail.get('message', str(detail)) if isinstance(detail, dict) else str(detail)
+        code = detail.get('code', 'http_error') if isinstance(detail, dict) else 'http_error'
+        return JSONResponse({'error': {'message': message, 'type': 'invalid_request_error', 'code': code, 'param': None}}, status_code=exc.status_code, headers=exc.headers)
+
+    @app.exception_handler(Exception)
+    async def unexpected_error(request, exc):
+        logging.getLogger(__name__).error('Unhandled API error', exc_info=exc)
+        return JSONResponse({'error': {'message': 'Internal server error', 'type': 'server_error', 'code': 'internal_error', 'param': None}}, status_code=500)
+
     @app.exception_handler(ValueError)
     async def value_error_handler(request: Request, exc: ValueError) -> Any:
         return JSONResponse(
             status_code=422,
-            content={"error": {"code": "invalid_request", "message": str(exc)}},
+            content={"error": {"code": "invalid_request", "type": "invalid_request_error", "message": str(exc), "param": None}},
         )
 
     @app.exception_handler(RequestValidationError)
@@ -172,6 +193,8 @@ def create_app(
             content={
                 "error": {
                     "code": "request_validation_error",
+                    "type": "invalid_request_error",
+                    "param": None,
                     "message": "Request fields failed validation",
                     "issues": [
                         {"location": list(issue["loc"]), "message": issue["msg"], "type": issue["type"]}
@@ -236,10 +259,20 @@ def create_app(
             pass
         return torch.cat((ids, torch.tensor([tokens], dtype=torch.long, device=ids.device)), 1)
 
-    @app.get("/health")
-    async def health(request: Request) -> dict[str, Any]:
-        loaded = hasattr(request.app.state, "model")
-        return {"status": "ok" if loaded else "starting", "model_loaded": loaded}
+    @app.get('/health/live')
+    async def live():
+        return {'status': 'alive'}
+
+    @app.get('/health')
+    @app.get('/health/ready')
+    async def ready(request: Request):
+        scheduler = getattr(request.app.state, 'scheduler', None)
+        healthy = hasattr(request.app.state, 'model') and scheduler is not None and scheduler.task is not None and not scheduler.task.done() and not scheduler.closed
+        return JSONResponse({'status': 'ready' if healthy else 'not_ready', 'model_loaded': hasattr(request.app.state, 'model')}, status_code=200 if healthy else 503)
+
+    @app.get('/metrics')
+    async def metrics():
+        return Response(generate_latest(telemetry.registry), media_type=CONTENT_TYPE_LATEST)
 
     @app.get("/model")
     async def model_info(request: Request) -> dict[str, Any]:
@@ -448,6 +481,7 @@ def create_app(
         end = prompt.find(assistant_marker, start)
         return prompt[start:end if end >= 0 else None].strip()
 
+    install_openai(app, prepare_ids, generation_options, submit, GenerationRequest)
     return app
 
 

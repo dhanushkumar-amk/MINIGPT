@@ -497,3 +497,14 @@ The default run requires the local `experiments/quality_full/minigpt-medium_sft_
 ```
 
 Choose a new experiment name/output directory for each run. In SFT YAML, set `early_stopping_patience` and `early_stopping_min_delta` to enable early stopping; the best training checkpoint and final checkpoint are saved separately. Detailed profile traces remain under ignored `experiments/`; summaries and validation evidence are tracked under `evaluation/results/training_infrastructure/`.
+
+## Production API and deployment
+
+See the [production feature report](evaluation/production_readiness_report.md) for supported `/v1/completions` and `/v1/chat/completions` fields, Bearer authentication, per-key rate limits, health probes, Prometheus metrics, Docker, and CI/CD. Set `MINIGPT_API_KEYS` before exposing the service. `/v1/models` returns the model ID to use in completion requests.
+
+```powershell
+$env:MINIGPT_API_KEYS = "replace-with-your-own-random-key"
+docker compose up --build -d
+```
+
+Compose requires the local checkpoint referenced in `compose.yaml`. The Docker image uses CPU PyTorch; raw model artifacts are mounted separately. The GitHub workflow runs tests and builds a GHCR image, publishing on main.
