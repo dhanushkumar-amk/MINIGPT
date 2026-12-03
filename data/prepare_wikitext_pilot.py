@@ -105,16 +105,26 @@ def main():
     parser.add_argument('--train-tokens',type=int,default=1_000_000)
     parser.add_argument('--evaluation-tokens',type=int,default=32_768)
     parser.add_argument('--revision',default=None)
+    parser.add_argument('--exclude-training-manifest',default=None,
+                        help='Exclude all training articles/paragraphs selected in an earlier stage')
     args=parser.parse_args()
     out=Path(args.output_dir)
     if out.exists() and any(out.iterdir()):parser.error('Use a fresh output directory')
     tokenizer=BytePairTokenizer.load('tokenizer/tokenizer.json')
     if tokenizer.vocab_size>65536:raise ValueError('This stream format requires uint16 vocabulary IDs')
     revision=args.revision or HfApi().dataset_info('Salesforce/wikitext').sha
+    previous=None
+    if args.exclude_training_manifest:
+        previous=json.loads(Path(args.exclude_training_manifest).read_text(encoding='utf8'))
+        if previous['revision']!=revision or previous['tokenizer_sha256']!=sha('tokenizer/tokenizer.json'):
+            raise ValueError('Previous corpus revision/tokenizer differs; preserve a common data lineage')
     out.mkdir(parents=True,exist_ok=True)
     seen=set();protected=set();splits={}
     # Protect the selected held-out articles and paragraphs before preparing train.
     for index,split in enumerate(['validation','test','train']):
+        if split=='train' and previous:
+            protected.update(r['article'].casefold() for r in previous['splits']['train']['selection'])
+            seen.update(r['text_sha256'] for r in previous['splits']['train']['selection'])
         print(f'Preparing {split} from revision {revision}',flush=True)
         source=load_dataset('Salesforce/wikitext','wikitext-103-raw-v1',split=split,
                             revision=revision,streaming=True)
@@ -136,7 +146,10 @@ def main():
         dataset_url='https://huggingface.co/datasets/Salesforce/wikitext',
         source_license_tags=['cc-by-sa-3.0','gfdl'],seed=107,shuffle_buffer_paragraphs=4096,
         tokenizer_sha256=sha('tokenizer/tokenizer.json'),dtype='<u2',context_length=256,
-        protocol='Official source partitions; selected held-out titles and normalized exact paragraph hashes excluded from train. NFC/whitespace normalization and WikiText punctuation restoration. 1,000,000 counts supervised next-token positions, including boundary tokens. Final window is retained. No instruction QA is mixed into this quota. Historical pretraining overlap is not audited.',
+        excluded_training_manifest=args.exclude_training_manifest,
+        excluded_training_manifest_sha256=sha(args.exclude_training_manifest) if previous else None,
+        excluded_previous_training_articles=len({r['article'].casefold() for r in previous['splits']['train']['selection']}) if previous else 0,
+        protocol='Official source partitions; selected held-out titles and normalized exact paragraph hashes excluded from train. When an earlier training manifest is provided, its training articles/paragraphs are excluded from this stage. NFC/whitespace normalization and WikiText punctuation restoration. Target-token quota counts supervised next-token positions, including boundary tokens. Final window is retained. No instruction QA is mixed into this quota. Historical pretraining overlap is not audited.',
         splits=splits)
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf8')
     print('Prepared manifest:',out/'manifest.json',flush=True)

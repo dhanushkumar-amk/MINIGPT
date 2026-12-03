@@ -109,3 +109,20 @@ row indices, titles, hashes and tokenizer identity are recorded in
 `evaluation/results/wikitext_1m/data_manifest.json`. This is a small WikiText sample,
 not a full Wikipedia dump or a new QA annotation collection. Its before/after
 perplexity and trained-answer regression checks measure different behaviors.
+
+## Five-million-token Wikipedia continuation
+
+The next stage uses the same pinned WikiText-103 raw source and tokenizer, starting
+from the completed 1M Wikipedia checkpoint. It adds exactly 5,000,000 training
+targets from 14,501 paragraphs and 743 articles, for 6,000,000 Wikipedia targets in
+this experiment chain. All 265 articles selected for the first stage are excluded
+from this stage, yielding 1,008 distinct training article titles across the chain.
+This is not a claim of independent facts, uniform Wikipedia sampling or absence
+of overlap with all historical model training.
+
+Validation/test streams are identical to the first stage, and their selected
+article titles and exact paragraph hashes are excluded from the new training
+sample. They are repeated diagnostic evaluations, not fresh untouched test sets.
+`evaluation/results/wikitext_5m/data_manifest.json` records source revision, prior
+manifest hash, excluded article count, stream hashes and source selection indices.
+Source terms and local treatment of raw text/weights remain as described above.

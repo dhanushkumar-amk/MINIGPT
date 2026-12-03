@@ -10,15 +10,16 @@ from data.prepare_wikitext_pilot import ExactNextTokenDataset, paragraphs, write
 from data.sft_dataset import collate_sft_batch
 
 
-def test_exact_million_targets_including_short_final_batch(tmp_path):
+@pytest.mark.parametrize('quota',[1_000_000,5_000_000])
+def test_exact_budget_including_short_final_batch(tmp_path,quota):
     path=tmp_path/'tokens.bin'
     # Unique consecutive windows are checked separately; this tests the actual pilot quota.
-    (np.arange(1_000_001,dtype=np.int64)%8192).astype('<u2').tofile(path)
+    (np.arange(quota+1,dtype=np.int64)%8192).astype('<u2').tofile(path)
     data=ExactNextTokenDataset(path,context_length=256)
-    assert len(data)==3907
-    assert len(data[3906][0])==64
+    assert len(data)==(quota+255)//256
+    assert len(data[len(data)-1][0])==64
     loader=DataLoader(data,batch_size=4,collate_fn=partial(collate_sft_batch,pad_id=0))
-    assert sum(int(labels.ne(-100).sum()) for _,labels in loader)==1_000_000
+    assert sum(int(labels.ne(-100).sum()) for _,labels in loader)==quota
 
 
 def test_every_shifted_target_is_covered_once(tmp_path):
@@ -52,3 +53,15 @@ def test_headings_and_seeded_order():
     assert list(buffered_shuffle(range(100),seed=107,buffer_size=8))==list(buffered_shuffle(range(100),seed=107,buffer_size=8))
     assert sorted(buffered_shuffle(range(100),seed=107,buffer_size=8))==list(range(100))
     with pytest.raises(ValueError):write_budget([],None,'unused',target_tokens=0)
+
+
+def test_zero_correct_baseline_cannot_qualify_for_serving():
+    from training.wikitext_pilot import serving_eligible
+    before={'validation':{'loss':5.0}}
+    after={'validation':{'loss':4.0},'trained_qa_checks':{'results':[{'exact_match':False}]*13}}
+    assert not serving_eligible(before,after,13)
+    after['trained_qa_checks']['results']=[{'exact_match':True}]*13
+    assert serving_eligible(before,after,13)
+    assert not serving_eligible(before,after,14)
+    after['validation']['loss']=6.0
+    assert not serving_eligible(before,after,13)

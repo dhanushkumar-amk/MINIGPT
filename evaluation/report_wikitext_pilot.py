@@ -1,4 +1,5 @@
 """Export the measured Wikipedia pilot without raw text or weight binaries."""
+import argparse
 import csv
 import json
 from pathlib import Path
@@ -6,14 +7,20 @@ import shutil
 
 
 def main():
-    experiment=Path('experiments/wikitext_1m')
-    out=Path('evaluation/results/wikitext_1m');out.mkdir(parents=True,exist_ok=True)
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--experiment-dir',default='experiments/wikitext_1m')
+    parser.add_argument('--dataset',default='data/processed/wikitext_1m')
+    parser.add_argument('--output-dir',default='evaluation/results/wikitext_1m')
+    args=parser.parse_args()
+    experiment=Path(args.experiment_dir)
+    out=Path(args.output_dir);out.mkdir(parents=True,exist_ok=True)
     run=json.loads((experiment/'run.json').read_text(encoding='utf8'))
-    data=json.loads(Path('data/processed/wikitext_1m/manifest.json').read_text(encoding='utf8'))
-    assert run['training']['tokens']==1_000_000
+    data=json.loads((Path(args.dataset)/'manifest.json').read_text(encoding='utf8'))
+    quota=data['splits']['train']['target_tokens']
+    assert run['training']['tokens']==quota
     shutil.copyfile(experiment/'run.json',out/'run.json')
     shutil.copyfile(experiment/'protocol.json',out/'protocol.json')
-    shutil.copyfile('data/processed/wikitext_1m/manifest.json',out/'data_manifest.json')
+    shutil.copyfile(Path(args.dataset)/'manifest.json',out/'data_manifest.json')
     thermal=[]
     for stage,filename in [('baseline','baseline_thermal.jsonl'),('training','thermal.jsonl'),('evaluation','evaluation_thermal.jsonl')]:
         for line in (experiment/filename).read_text(encoding='utf8').splitlines():
@@ -22,6 +29,9 @@ def main():
         writer=csv.DictWriter(stream,fieldnames=list(thermal[0]));writer.writeheader();writer.writerows(thermal)
     train=run['training'];before=run['before'];after=run['after']
     summary=dict(training_target_tokens=train['tokens'],training_seconds=train['duration_seconds'],
+        cumulative_wikipedia_training_targets=run['protocol'].get('cumulative_wikipedia_training_targets',quota),
+        training_articles=data['splits']['train']['distinct_articles'],
+        excluded_previous_training_articles=data.get('excluded_previous_training_articles',0),
         training_tokens_per_second=train['tokens_per_second'],optimizer_updates=train['optimizer_updates'],
         peak_gpu_tensor_mib=train['peak_gpu_memory_mb'],
         sampled_gpu_temperature_c=dict(minimum=min(r['temperature_c'] for r in thermal),maximum=max(r['temperature_c'] for r in thermal),samples=len(thermal)),
@@ -31,16 +41,18 @@ def main():
         source_checkpoint_unchanged=run['source_checkpoint_unchanged'],
         serving_checkpoint_automatically_changed=run['serving_checkpoint_automatically_changed'])
     (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf8')
-    lines=['# One-million-token Wikipedia pilot','',
-        '**Completed exactly 1,000,000 supervised next-token training positions in one pass.**',
+    lines=[f'# {quota:,}-token Wikipedia continuation','',
+        f'**Completed exactly {quota:,} additional supervised next-token training positions in one pass.**',
         'This is Wikipedia-text continuation of the existing custom MiniGPT, not a new model trained from scratch and not question-answer fine-tuning.','',
         '## Data and protocol','',
         f"Source: [Salesforce/WikiText](https://huggingface.co/datasets/Salesforce/wikitext), `wikitext-103-raw-v1`, pinned revision `{data['revision']}`.",
         f"Training selects {data['splits']['train']['selected_paragraphs']:,} paragraphs from {data['splits']['train']['distinct_articles']} articles. It is a sample of Wikipedia-derived text, not all of Wikipedia.",
         'Each evaluation partition has 32,768 scored target tokens from its official source split. Selected held-out article titles and normalized exact paragraph hashes are excluded from training.',
-        'The existing 8,192-token tokenizer is retained. The stream stores 1,000,001 IDs (2,000,002 bytes as uint16), yielding exactly 1,000,000 shifted targets, including boundary tokens. The final short window is trained rather than dropped.',
+        f'The existing 8,192-token tokenizer is retained. The stream stores {quota+1:,} IDs ({2*(quota+1):,} bytes as uint16), yielding exactly {quota:,} shifted targets, including boundary tokens. The final short window is trained rather than dropped.',
         'Historical pretraining overlap is not audited. The same fixed validation and test samples are scored before and after; test results do not tune the run.',
-        f"Starting weights: `{run['protocol']['source_checkpoint']}`. Fresh optimizer and schedule; this is weight initialization, not exact resumption.",'',
+        f"Starting weights: `{run['protocol']['source_checkpoint']}`. Fresh optimizer and schedule; this is weight initialization, not exact resumption.",
+        f"Cumulative Wikipedia targets in this lineage: {run['protocol'].get('cumulative_wikipedia_training_targets',quota):,}.",
+        f"Earlier training articles excluded from this stage: {data.get('excluded_previous_training_articles',0)}.",'',
         '## Measured training','',
         '| Measurement | Result |','|---|---:|',
         f"| Target tokens | {train['tokens']:,} |",
@@ -49,7 +61,7 @@ def main():
         f"| Training throughput | {train['tokens_per_second']:,.1f} targets/s |",
         f"| Peak allocated GPU tensor memory | {train['peak_gpu_memory_mb']:.2f} MiB |",'',
         'Training duration includes the batch pacing, thermal checks, data loading within the loop and periodic checkpoint saves. It excludes corpus preparation, before/after evaluation and the final checkpoint export. Memory is the PyTorch allocated-tensor peak during training, not total device usage.',
-        f"GPU: {run.get('hardware',{}).get('gpu','not recorded')}. Settings: BF16 mixed precision, batch four, accumulation four, context 256, four CPU threads, peak LR 3e-5, 16-update warmup and cosine decay to 3e-6.",'',
+        f"GPU: {run.get('hardware',{}).get('gpu','not recorded')}. Settings: BF16 mixed precision, batch four, accumulation four, context 256, four CPU threads, peak LR 3e-5, {run['training_config']['warmup_steps']}-update warmup and cosine decay to 3e-6.",'',
         '## Before/after evaluation','',
         '| Partition | Before loss | After loss | Before perplexity | After perplexity |',
         '|---|---:|---:|---:|---:|']
@@ -65,13 +77,14 @@ def main():
         f"Eligible under the predeclared validation/QA preservation rule: **{run['eligible_for_serving_by_frozen_rule']}**.",
         'The existing playground checkpoint is preserved. The pilot does not automatically replace a running API model.']
     temp=summary['sampled_gpu_temperature_c']
+    guide='wikipedia_5m.md' if quota==5_000_000 else 'wikipedia_pilot.md'
     lines+=['',f"GPU temperature samples across preparation-independent evaluation/training stages: {temp['minimum']:.0f}-{temp['maximum']:.0f} C over {temp['samples']} readings. The guard pauses at 62 C, resumes at 52 C and stops at 72 C or telemetry failure. Samples may miss peaks; CPU temperature is not measured.",'',
         '## Reproducibility','',
         '- [Full run and per-probe outputs](run.json)',
         '- [Data selection, source revision and stream hashes](data_manifest.json)',
         '- [Frozen protocol](protocol.json)',
         '- [Temperature samples](thermal_samples.csv)',
-        '- [Commands and methodology](../../../docs/wikipedia_pilot.md)','']
+        f'- [Commands and methodology](../../../docs/{guide})','']
     (out/'report.md').write_text('\n'.join(lines),encoding='utf8')
     print(json.dumps(summary,indent=2))
 

@@ -1,4 +1,4 @@
-"""Run an exact 1M-target Wikipedia continuation with before/after evaluation."""
+"""Run an exact-budget Wikipedia continuation with before/after evaluation."""
 from __future__ import annotations
 
 import argparse
@@ -38,12 +38,20 @@ def trained_probes():
              'evaluation_kind':'trained_prompt_regression_check'} for q in questions]
 
 
+def serving_eligible(before,after,expected_probes):
+    results=after['trained_qa_checks']['results']
+    return (after['validation']['loss']<before['validation']['loss']
+            and expected_probes>0 and len(results)==expected_probes
+            and all(row['exact_match'] for row in results))
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dataset',default='data/processed/wikitext_1m')
     parser.add_argument('--initialize-from',default='experiments/general_technical_refined/best_checkpoint.pt')
     parser.add_argument('--training-config',default='configs/wikitext_1m.yaml')
     parser.add_argument('--output-dir',default='experiments/wikitext_1m')
+    parser.add_argument('--target-tokens',type=int,default=1_000_000)
     args=parser.parse_args()
     out=Path(args.output_dir)
     if out.exists() and any(out.iterdir()):parser.error('Use a fresh output directory')
@@ -67,9 +75,12 @@ def main():
         loaders[split]=DataLoader(data,batch_size=settings['micro_batch_size'],shuffle=False,
             collate_fn=partial(collate_sft_batch,pad_id=tokenizer.special_to_id['<pad>']))
     quota=manifest['splits']['train']['target_tokens']
-    if quota!=1_000_000:raise ValueError('This experiment requires exactly 1,000,000 training targets')
+    if args.target_tokens<1 or quota!=args.target_tokens:
+        raise ValueError('Prepared training targets differ from the explicitly requested budget')
     payload=torch.load(args.initialize_from,map_location='cpu',weights_only=False)
     if not config.matches_saved_dict(payload['model_config']):raise ValueError('Source model config mismatch')
+    source_extra=payload.get('extra',{})
+    prior_targets=source_extra.get('cumulative_wikipedia_training_targets',source_extra.get('training_target_tokens',0))
     model=GPTModel(config);model.load_state_dict(payload['model_state_dict']);del payload
     optimizer=create_adamw(model,learning_rate=settings['learning_rate'],weight_decay=settings['weight_decay'])
     total_updates=math.ceil(len(loaders['train'])/settings['gradient_accumulation_steps'])
@@ -80,10 +91,11 @@ def main():
         gradient_accumulation_steps=settings['gradient_accumulation_steps'],max_grad_norm=settings['max_grad_norm'],
         thermal_config={**settings['thermal'],'log_path':str(out/'baseline_thermal.jsonl')})
     protocol=dict(training_targets=quota,seed=seed,source_checkpoint=args.initialize_from,
+        previous_wikipedia_training_targets=prior_targets,cumulative_wikipedia_training_targets=prior_targets+quota,
         source_checkpoint_sha256=sha(args.initialize_from),dataset_manifest_sha256=sha(root/'manifest.json'),
         tokenizer_sha256=manifest['tokenizer_sha256'],source_revision=manifest['revision'],
         decoding='Fixed greedy, up to 96 new tokens, no retrieval.',
-        deployment_rule='Keep serving the existing checkpoint unless Wikipedia validation improves and all baseline-correct trained QA probes remain exact. No automatic replacement during this pilot.',
+        deployment_rule='Require improved Wikipedia validation and all 13 trained QA probes exact; a zero-correct source checkpoint cannot qualify vacuously. No automatic serving replacement.',
         warning='One short continuation experiment; not evidence of reliable Wikipedia factual question answering. Test used only for a fixed before/after comparison, never tuning.')
     (out/'protocol.json').write_text(json.dumps(protocol,indent=2)+'\n',encoding='utf8')
     probes=trained_probes()
@@ -115,16 +127,16 @@ def main():
     loss=trainer.train_epoch(loaders['train'],checkpoint_callback=lambda update,micro:progress(1,update,micro))
     stats=dict(trainer._last_train_stats)
     if stats['tokens']!=quota:raise RuntimeError(f'Token quota mismatch: {stats["tokens"]}')
-    checkpoint=out/'minigpt-medium_wikipedia_1m.pt'
+    label=f'{quota//1_000_000}m' if quota%1_000_000==0 else str(quota)
+    checkpoint=out/f'minigpt-medium_wikipedia_{label}.pt'
     save_checkpoint(checkpoint,model=model,optimizer=optimizer,scheduler=scheduler,scaler=trainer.scaler,
         epoch=1,global_step=trainer.global_step,micro_batches=0,in_epoch=False,model_config=config.to_dict(),
-        extra={'training_target_tokens':quota,'source_checkpoint':args.initialize_from})
+        extra={'training_target_tokens':quota,'cumulative_wikipedia_training_targets':prior_targets+quota,
+               'source_checkpoint':args.initialize_from})
     trainer.thermal_guard.path=out/'evaluation_thermal.jsonl'
-    print('Evaluating completed 1M-token checkpoint',flush=True)
+    print(f'Evaluating completed {quota:,}-token checkpoint',flush=True)
     after=assess()
-    baseline_correct={r['id'] for r in before['trained_qa_checks']['results'] if r['exact_match']}
-    final_correct={r['id'] for r in after['trained_qa_checks']['results'] if r['exact_match']}
-    approved=after['validation']['loss']<before['validation']['loss'] and baseline_correct.issubset(final_correct)
+    approved=serving_eligible(before,after,len(probes))
     result=dict(protocol=protocol,model_config=config.to_dict(),training_config=settings,
         hardware=dict(gpu=torch.cuda.get_device_name(0),pytorch=torch.__version__,cuda=torch.version.cuda,cpu_threads=torch.get_num_threads()),
         before=before,after=after,training=dict(loss=loss,optimizer_updates=trainer.global_step,**stats),
