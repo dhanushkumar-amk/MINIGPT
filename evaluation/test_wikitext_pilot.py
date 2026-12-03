@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from torch.utils.data import DataLoader
 
-from data.prepare_wikitext_pilot import ExactNextTokenDataset, paragraphs, write_budget, buffered_shuffle
+from data.prepare_wikitext_pilot import ExactNextTokenDataset, paragraphs, write_budget, buffered_shuffle, load_training_exclusions
 from data.sft_dataset import collate_sft_batch
 
 
@@ -65,3 +65,26 @@ def test_zero_correct_baseline_cannot_qualify_for_serving():
     assert not serving_eligible(before,after,14)
     after['validation']['loss']=6.0
     assert not serving_eligible(before,after,13)
+
+
+def test_all_ancestor_articles_and_repeated_passages_are_excluded(tmp_path):
+    import json
+    files=[]
+    for index,title in enumerate(['First article','Second article']):
+        path=tmp_path/f'ancestor{index}.json'
+        path.write_text(json.dumps(dict(revision='pinned',tokenizer_sha256='tokenizer',
+            splits={'train':{'selection':[dict(article=title,text_sha256=f'hash{index}')]}})))
+        files.append(path)
+    articles,hashes,sources=load_training_exclusions(files,revision='pinned',tokenizer_sha256='tokenizer')
+    class Tokenizer:
+        def encode(self,text,**kwargs):return [1]+[4]*len(text)+[2]
+    rows=[dict(article='FIRST ARTICLE',text='Old first passage',text_sha256='different0',row_index=0),
+          dict(article='Second article',text='Old second passage',text_sha256='different1',row_index=1),
+          dict(article='Third article',text='Repeated passage under another title',text_sha256='hash1',row_index=2),
+          dict(article='Fresh article',text='A genuinely new passage',text_sha256='fresh',row_index=3)]
+    result=write_budget(rows,Tokenizer(),tmp_path/'new.bin',target_tokens=9,
+                        protected_articles=articles,seen_hashes=hashes)
+    assert result['skipped_protected_or_duplicate']==3
+    assert result['selection'][0]['row_index']==3
+    assert len(sources)==2 and all(s['sha256'] for s in sources)
+    with pytest.raises(ValueError):load_training_exclusions(files,revision='wrong',tokenizer_sha256='tokenizer')

@@ -126,3 +126,19 @@ sample. They are repeated diagnostic evaluations, not fresh untouched test sets.
 `evaluation/results/wikitext_5m/data_manifest.json` records source revision, prior
 manifest hash, excluded article count, stream hashes and source selection indices.
 Source terms and local treatment of raw text/weights remain as described above.
+
+## Continuation to 11 million Wikipedia targets
+
+A third stage adds 5,000,000 targets from 14,413 paragraphs and 713 new articles,
+starting from the 6M cumulative checkpoint. Both previous selection manifests
+are supplied for exclusion, protecting all 1,008 earlier training article titles
+and their exact normalized paragraph hashes. The chain now covers 1,721 distinct
+training article titles and 11,000,000 Wikipedia target positions; these counts
+are not independent facts or a claim of complete article coverage.
+
+The fixed validation/test token streams and source revision remain unchanged.
+`evaluation/results/wikitext_11m/data_manifest.json` records the two ancestor
+manifest hashes, excluded article count and new selection. The article sample is
+buffer-shuffled, not uniformly sampled from all Wikipedia, and historical semantic
+overlap is not audited. Source terms and local treatment of raw text/weights are
+the same as the previous stages.

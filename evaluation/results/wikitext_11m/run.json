@@ -1,0 +1,352 @@
+{
+  "protocol": {
+    "training_targets": 5000000,
+    "seed": 107,
+    "source_checkpoint": "experiments/wikitext_5m/minigpt-medium_wikipedia_5m.pt",
+    "previous_wikipedia_training_targets": 6000000,
+    "cumulative_wikipedia_training_targets": 11000000,
+    "source_checkpoint_sha256": "797e7376d2e59cff9bf9a0b70fc8f6fcf7c87b2eb976188f358f9c33b58acd01",
+    "dataset_manifest_sha256": "a7fd35b6c7101a35af9a70b60edc3797519c5c640b068639ee087507aa5ca19d",
+    "tokenizer_sha256": "afd99884d9a886c22edae5c74eaa0063822b4a7f5fad2fb8d54c8de8e71f0bd1",
+    "source_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "decoding": "Fixed greedy, up to 96 new tokens, no retrieval.",
+    "deployment_rule": "Require improved Wikipedia validation and all 13 trained QA probes exact; a zero-correct source checkpoint cannot qualify vacuously. No automatic serving replacement.",
+    "warning": "One short continuation experiment; not evidence of reliable Wikipedia factual question answering. Test used only for a fixed before/after comparison, never tuning."
+  },
+  "model_config": {
+    "name": "minigpt-medium",
+    "vocab_size": 8192,
+    "context_length": 256,
+    "hidden_size": 384,
+    "num_layers": 6,
+    "num_heads": 6,
+    "intermediate_size": 1536,
+    "dropout": 0.1,
+    "bias": true,
+    "tie_embeddings": true,
+    "activation": "gelu",
+    "normalization": "layernorm",
+    "positional_encoding": "learned",
+    "feedforward_type": "mlp",
+    "attention_backend": "manual",
+    "num_kv_heads": null
+  },
+  "training_config": {
+    "seed": 107,
+    "device": "cuda",
+    "cpu_threads": 4,
+    "gpu_memory_fraction": 0.35,
+    "micro_batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "learning_rate": 3e-05,
+    "min_learning_rate": 3e-06,
+    "weight_decay": 0.1,
+    "warmup_steps": 64,
+    "max_grad_norm": 1.0,
+    "precision": "bf16",
+    "checkpoint_interval": 100,
+    "thermal": {
+      "pause_c": 62,
+      "resume_c": 52,
+      "stop_c": 72,
+      "poll_seconds": 2.0,
+      "batch_delay_seconds": 0.1,
+      "max_cooldown_seconds": 300
+    }
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3050",
+    "pytorch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cpu_threads": 4
+  },
+  "before": {
+    "validation": {
+      "loss": 3.3966589495539665,
+      "perplexity": 29.86415553037544,
+      "target_tokens": 32768
+    },
+    "test": {
+      "loss": 3.4380909353494644,
+      "perplexity": 31.127477043633906,
+      "target_tokens": 32768
+    },
+    "trained_qa_checks": {
+      "examples": 13,
+      "loss": 1.9643619390301694,
+      "perplexity": 7.130361532991886,
+      "exact_match_rate": 0.0,
+      "mean_overlap_f1": 0.0659186254193492,
+      "results": [
+        {
+          "id": "conversation:greeting:0:1",
+          "question": "hi",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , the first of the 19 , the first of the 19 of the 19 , the 19 of the 1999 of the 19 of the 199 . The 199 , the 19 of the 1999 , the 19 ",
+          "reference": "Hello! How can I help you with a technical question?",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        },
+        {
+          "id": "conversation:greeting:1:0",
+          "question": "hello",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , the first of the 19 , the first of the 19 of the 19 , the 19 of the 1999 of the 19 of the 199 . The 199 , the 19 of the 1999 , the 19 ",
+          "reference": "Hello! How can I help you with a technical question?",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        },
+        {
+          "id": "python:0",
+          "question": "What is Python?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": "PC ) , a produced for the Pery of the Parchity of the Pery of the Proer . The Pery of the Perth City , the City of the Pery , the Proer , the ",
+          "reference": "Python is a high-level programming language used for scripting, automation, web development and data analysis.",
+          "exact_match": false,
+          "overlap_f1": 0.08888888888888889
+        },
+        {
+          "id": "sql:0",
+          "question": "What is SQL?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": "CS ) , and the Comer , and the Comter of the Comle of the Comle of the Cony . The Comle of the City , the Comle of the Comle of the Comle , the Comle",
+          "reference": "SQL is a language for querying and managing relational databases.",
+          "exact_match": false,
+          "overlap_f1": 0.04878048780487805
+        },
+        {
+          "id": "api:0",
+          "question": "What is an API?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": "An API is an interface for the American American American in the American American in 199 . The American American American in the American American in the American A",
+          "reference": "An API is an interface that lets software components communicate.",
+          "exact_match": false,
+          "overlap_f1": 0.2631578947368421
+        },
+        {
+          "id": "git:0",
+          "question": "What is Git?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " is a distributed that the series of the Comm of the Comch of the Comle of the Comm of the Comm of the Comm . The Comle of the Comle of the Comle of the Comle",
+          "reference": "Git is a distributed version control system for tracking changes to files.",
+          "exact_match": false,
+          "overlap_f1": 0.1276595744680851
+        },
+        {
+          "id": "docker:0",
+          "question": "What is Docker?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " is a position of the Sery of the Sery , and the Comch , the City of the Comle of the Comm , the City of the Comle of the Comle of the Comle of the C",
+          "reference": "Docker is a platform for building and running applications in containers.",
+          "exact_match": false,
+          "overlap_f1": 0.13333333333333333
+        },
+        {
+          "id": "ram:0",
+          "question": "What is RAM?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the Comon of the Somth Comle of the Comle of the Comle of the Comle of the Comle of the Comon the Comle of the Comle of the Comle of the Com of the ",
+          "reference": "RAM is volatile working memory used by running programs.",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        },
+        {
+          "id": "ml:0",
+          "question": "What is machine learning?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": "MC , the Comon of the Comle of the Comle of the Comle , the Comon , the Comle , the Comm , the Comle of the Comle of the Comle of the Comle of the C",
+          "reference": "Machine learning trains models to learn patterns from data and make predictions.",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        },
+        {
+          "id": "database:0",
+          "question": "What is a database?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": "A ) , the American American American American American American is a process of the Sery of the American American A , and the Seran American American American in",
+          "reference": "A database is an organized collection of data that can be stored, queried and updated.",
+          "exact_match": false,
+          "overlap_f1": 0.1951219512195122
+        },
+        {
+          "id": "http:0",
+          "question": "What is HTTP?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , the Comle of the Comle of the Comle of the City of the Comle of the City , the City of the Comle of the Comle of the Comle of the Comle , the Comle",
+          "reference": "HTTP is a protocol for exchanging requests and responses between clients and servers.",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        },
+        {
+          "id": "json:0",
+          "question": "What is JSON?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , the Comle of the Comle of the Comle of the City of the Comle of the City , the City of the Comle of the Comle of the Comle of the Comle of the Comle",
+          "reference": "JSON is a text format for exchanging structured data using objects, arrays and simple values.",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        },
+        {
+          "id": "legacy:python_json:0:0",
+          "question": "How do I parse a JSON string in Python?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": "U S C ) , the Serman and South . The Con the South Comle , the Serman and the South , the South of the South of the South , the South of the South ,",
+          "reference": "Use json.loads() to parse a JSON string.",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        }
+      ]
+    }
+  },
+  "after": {
+    "validation": {
+      "loss": 3.184660889208317,
+      "perplexity": 24.1590944069562,
+      "target_tokens": 32768
+    },
+    "test": {
+      "loss": 3.2266807928681374,
+      "perplexity": 25.195887654019096,
+      "target_tokens": 32768
+    },
+    "trained_qa_checks": {
+      "examples": 13,
+      "loss": 2.4670632118000193,
+      "perplexity": 11.787777762041785,
+      "exact_match_rate": 0.0,
+      "mean_overlap_f1": 0.06260539630167027,
+      "results": [
+        {
+          "id": "conversation:greeting:0:1",
+          "question": "hi",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , the South , the South , the South Comp , and the Comp of the Comp , and the Comp , the Comp , and the Comp of the Comp of the Comp of the C",
+          "reference": "Hello! How can I help you with a technical question?",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        },
+        {
+          "id": "conversation:greeting:1:0",
+          "question": "hello",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , the South , the Comp of the Comp of the Comp , and the Comp of the Compion of the Comp . The Comp was the Comp of the Comp of the Comp of the ",
+          "reference": "Hello! How can I help you with a technical question?",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        },
+        {
+          "id": "python:0",
+          "question": "What is Python?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": "PC , and the Pro of the Pro of the Comp of the Comp . The Compion was the Comp of the Comp of the Comp of the Comp , and the Comp of the Comp of ",
+          "reference": "Python is a high-level programming language used for scripting, automation, web development and data analysis.",
+          "exact_match": false,
+          "overlap_f1": 0.04
+        },
+        {
+          "id": "sql:0",
+          "question": "What is SQL?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the Comm of the Comp of the Comp , and the Comp of the Comp , and the Comp of the Comp of the Comp . The Comp was the Comp of the Comp of",
+          "reference": "SQL is a language for querying and managing relational databases.",
+          "exact_match": false,
+          "overlap_f1": 0.046511627906976744
+        },
+        {
+          "id": "api:0",
+          "question": "What is an API?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": "An AP is a produced by the American American American American American American American American American American is interact of the American American American Americ",
+          "reference": "An API is an interface that lets software components communicate.",
+          "exact_match": false,
+          "overlap_f1": 0.11428571428571428
+        },
+        {
+          "id": "git:0",
+          "question": "What is Git?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the Compion of the Compion of the Comp , and the Compion of the Compion of the Comp of the Comp . The Comp was the Comp of the Comp of the Comp",
+          "reference": "Git is a distributed version control system for tracking changes to files.",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        },
+        {
+          "id": "docker:0",
+          "question": "What is Docker?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " is a \" , \" The \" is a \" \" , \" , \" , \" is \" , \" , \" , \" , \" \" , \" I \" , \" I was \" \" . \" The \" is a \" \" \" ,",
+          "reference": "Docker is a platform for building and running applications in containers.",
+          "exact_match": false,
+          "overlap_f1": 0.17391304347826086
+        },
+        {
+          "id": "ram:0",
+          "question": "What is RAM?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the Comm of the Comp of the Comp of the Comp , and the Comp of the Comp of the Comp . The Comp was the Comp of the Comp of the Comp of the",
+          "reference": "RAM is volatile working memory used by running programs.",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        },
+        {
+          "id": "ml:0",
+          "question": "What is machine learning?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the first time of the Comp of the Comp , and the Comp of the Comp . The Comp was a reported to the Comp of the Comp of the Comp of the Comp . The",
+          "reference": "Machine learning trains models to learn patterns from data and make predictions.",
+          "exact_match": false,
+          "overlap_f1": 0.08695652173913043
+        },
+        {
+          "id": "database:0",
+          "question": "What is a database?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": "A dual dual dual dule is a dual dual dule of the Gub 's development of the Green 's Comm . The Green was a represented by the Green A German , the",
+          "reference": "A database is an organized collection of data that can be stored, queried and updated.",
+          "exact_match": false,
+          "overlap_f1": 0.13043478260869565
+        },
+        {
+          "id": "http:0",
+          "question": "What is HTTP?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the Compion of the Compion of the Comp , and the Comp of the Comp of the Comp . The Comp was a represented to the Comp of the Comp of the Comp of",
+          "reference": "HTTP is a protocol for exchanging requests and responses between clients and servers.",
+          "exact_match": false,
+          "overlap_f1": 0.13043478260869565
+        },
+        {
+          "id": "json:0",
+          "question": "What is JSON?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the Compion of the Compion of the Comp of the Comp . The Compion was the Comp of the Comp of the Comp , the Comp of the Comp of the Comp of ",
+          "reference": "JSON is a text format for exchanging structured data using objects, arrays and simple values.",
+          "exact_match": false,
+          "overlap_f1": 0.0425531914893617
+        },
+        {
+          "id": "legacy:python_json:0:0",
+          "question": "How do I parse a JSON string in Python?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": "US , and South , and the South Comp , and the Comp of the Comp of the Comp . The Comp was a reported by the Comp of the Comp of the Comp of the C",
+          "reference": "Use json.loads() to parse a JSON string.",
+          "exact_match": false,
+          "overlap_f1": 0.04878048780487805
+        }
+      ]
+    }
+  },
+  "training": {
+    "loss": 3.364207753335571,
+    "optimizer_updates": 1221,
+    "tokens": 5000000,
+    "duration_seconds": 700.9643371999846,
+    "tokens_per_second": 7133.0305047651855,
+    "peak_gpu_memory_mb": 501.34033203125
+  },
+  "checkpoint": "experiments\\wikitext_11m\\minigpt-medium_wikipedia_11m.pt",
+  "checkpoint_sha256": "b88dbd53476bc47f3abf0969bdd8af644d3d744501e9c06fd57e1166a9c9e523",
+  "source_checkpoint_unchanged": true,
+  "eligible_for_serving_by_frozen_rule": false,
+  "serving_checkpoint_automatically_changed": false
+}

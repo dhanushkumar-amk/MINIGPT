@@ -52,7 +52,10 @@ def main():
     parser.add_argument('--training-config',default='configs/wikitext_1m.yaml')
     parser.add_argument('--output-dir',default='experiments/wikitext_1m')
     parser.add_argument('--target-tokens',type=int,default=1_000_000)
+    parser.add_argument('--checkpoint-name',default=None,help='Optional filename for the new checkpoint')
     args=parser.parse_args()
+    if args.checkpoint_name and Path(args.checkpoint_name).name!=args.checkpoint_name:
+        parser.error('--checkpoint-name must be a filename inside the output directory')
     out=Path(args.output_dir)
     if out.exists() and any(out.iterdir()):parser.error('Use a fresh output directory')
     settings=yaml.safe_load(Path(args.training_config).read_text(encoding='utf-8-sig'))['training']
@@ -128,7 +131,7 @@ def main():
     stats=dict(trainer._last_train_stats)
     if stats['tokens']!=quota:raise RuntimeError(f'Token quota mismatch: {stats["tokens"]}')
     label=f'{quota//1_000_000}m' if quota%1_000_000==0 else str(quota)
-    checkpoint=out/f'minigpt-medium_wikipedia_{label}.pt'
+    checkpoint=out/(args.checkpoint_name or f'minigpt-medium_wikipedia_{label}.pt')
     save_checkpoint(checkpoint,model=model,optimizer=optimizer,scheduler=scheduler,scaler=trainer.scaler,
         epoch=1,global_step=trainer.global_step,micro_batches=0,in_epoch=False,model_config=config.to_dict(),
         extra={'training_target_tokens':quota,'cumulative_wikipedia_training_targets':prior_targets+quota,

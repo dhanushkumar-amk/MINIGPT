@@ -11,6 +11,7 @@ def main():
     parser.add_argument('--experiment-dir',default='experiments/wikitext_1m')
     parser.add_argument('--dataset',default='data/processed/wikitext_1m')
     parser.add_argument('--output-dir',default='evaluation/results/wikitext_1m')
+    parser.add_argument('--guide',default=None,help='Optional methodology filename under docs/')
     args=parser.parse_args()
     experiment=Path(args.experiment_dir)
     out=Path(args.output_dir);out.mkdir(parents=True,exist_ok=True)
@@ -77,7 +78,7 @@ def main():
         f"Eligible under the predeclared validation/QA preservation rule: **{run['eligible_for_serving_by_frozen_rule']}**.",
         'The existing playground checkpoint is preserved. The pilot does not automatically replace a running API model.']
     temp=summary['sampled_gpu_temperature_c']
-    guide='wikipedia_5m.md' if quota==5_000_000 else 'wikipedia_pilot.md'
+    guide=args.guide or ('wikipedia_5m.md' if quota==5_000_000 else 'wikipedia_pilot.md')
     lines+=['',f"GPU temperature samples across preparation-independent evaluation/training stages: {temp['minimum']:.0f}-{temp['maximum']:.0f} C over {temp['samples']} readings. The guard pauses at 62 C, resumes at 52 C and stops at 72 C or telemetry failure. Samples may miss peaks; CPU temperature is not measured.",'',
         '## Reproducibility','',
         '- [Full run and per-probe outputs](run.json)',

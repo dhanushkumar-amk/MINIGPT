@@ -1,0 +1,56 @@
+{
+  "training_target_tokens": 5000000,
+  "training_seconds": 700.9643371999846,
+  "cumulative_wikipedia_training_targets": 11000000,
+  "training_articles": 713,
+  "excluded_previous_training_articles": 1008,
+  "training_tokens_per_second": 7133.0305047651855,
+  "optimizer_updates": 1221,
+  "peak_gpu_tensor_mib": 501.34033203125,
+  "sampled_gpu_temperature_c": {
+    "minimum": 40.0,
+    "maximum": 57.0,
+    "samples": 344
+  },
+  "before": {
+    "validation": {
+      "loss": 3.3966589495539665,
+      "perplexity": 29.86415553037544,
+      "target_tokens": 32768
+    },
+    "test": {
+      "loss": 3.4380909353494644,
+      "perplexity": 31.127477043633906,
+      "target_tokens": 32768
+    },
+    "trained_qa_checks": {
+      "examples": 13,
+      "loss": 1.9643619390301694,
+      "perplexity": 7.130361532991886,
+      "exact_match_rate": 0.0,
+      "mean_overlap_f1": 0.0659186254193492
+    }
+  },
+  "after": {
+    "validation": {
+      "loss": 3.184660889208317,
+      "perplexity": 24.1590944069562,
+      "target_tokens": 32768
+    },
+    "test": {
+      "loss": 3.2266807928681374,
+      "perplexity": 25.195887654019096,
+      "target_tokens": 32768
+    },
+    "trained_qa_checks": {
+      "examples": 13,
+      "loss": 2.4670632118000193,
+      "perplexity": 11.787777762041785,
+      "exact_match_rate": 0.0,
+      "mean_overlap_f1": 0.06260539630167027
+    }
+  },
+  "eligible_for_serving_by_frozen_rule": false,
+  "source_checkpoint_unchanged": true,
+  "serving_checkpoint_automatically_changed": false
+}
