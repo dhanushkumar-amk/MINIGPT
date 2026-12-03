@@ -209,14 +209,16 @@ Implementation details, supported devices, and checks: [inference runtime](evalu
 
 ## Phase 20: Documentation and Resume Preparation
 
-- [ ] Create detailed system architecture diagrams.
-- [ ] Document training and fine-tuning methodology.
-- [ ] Publish model checkpoints on Hugging Face.
-- [ ] Create a model card with limitations.
-- [ ] Document benchmark methodology and results.
-- [ ] Add benchmark comparison charts to README.
-- [ ] Record a project demonstration video.
-- [ ] Write resume bullets using measured improvements.
+[Architecture](docs/architecture.md), [methodology](docs/training_methodology.md), [model card](MODEL_CARD.md), and [resume evidence](docs/resume_bullets.md).
+
+- [x] Create detailed system architecture diagrams.
+- [x] Document training and fine-tuning methodology.
+- [ ] Publish model checkpoints on Hugging Face (validated package ready; waiting for local Hub authentication; [upload steps](docs/huggingface_release.md)).
+- [x] Create a model card with limitations.
+- [x] Document benchmark methodology and results.
+- [x] Add benchmark comparison charts to README.
+- [ ] Record a project demonstration video (deferred by user).
+- [x] Write resume bullets using measured improvements.
 
 ## Phase 21: Advanced CUDA Optimization (Later)
 

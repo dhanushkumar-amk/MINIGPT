@@ -8,6 +8,39 @@ The initial target is a model of about 14 million parameters. The project plan t
 
 This repository is in active development. The data loader supports local text, JSON, and JSONL files, plus the downloaded TinyStories dataset; it normalizes text and removes blank and duplicate documents by default. Model training, evaluation, a FastAPI inference service, and a React playground are implemented. See [`plan.md`](plan.md) for the full product requirements and [`checklist.md`](checklist.md) for tracked milestones.
 
+
+## Architecture, training and model release
+
+- [Detailed system diagrams](docs/architecture.md)
+- [Training and fine-tuning methodology](docs/training_methodology.md)
+- [Model card and limitations](MODEL_CARD.md)
+- [Benchmark methodology and evidence](docs/benchmark_methodology.md)
+- [Measured resume bullets](docs/resume_bullets.md)
+- [Prepared Hugging Face release and upload steps](docs/huggingface_release.md)
+
+Hugging Face upload is pending local authentication; the validated inference-only
+package is ready under `experiments/hf_release/`. The demonstration video is deferred.
+
+## Benchmark comparison charts
+
+![Direct inference throughput by device and backend](docs/assets/inference_throughput.png)
+
+The CPU and CUDA panels identify different devices. Twenty fixed-prompt runs with
+24 output tokens each exclude tokenization and network overhead. INT8/INT4 reduced
+weight storage but were slower than FP32 on this CPU workload.
+
+![CPU quantization size and test perplexity](docs/assets/quantization_size_quality.png)
+
+The quality axis is conditional answer-token perplexity on 61 TechQA test examples,
+not semantic answer accuracy. All formats had zero exact answer matches.
+
+![Short matched-budget architecture comparison](docs/assets/architecture_comparison.png)
+
+One seed, 16,384 training tokens per variant, approximately matched baseline/modern
+parameter counts. These short runs do not establish converged quality rankings.
+Regenerate the figures with `python -m evaluation.render_benchmark_charts` after
+installing `requirements-release.txt`.
+
 ## Model configurations
 
 | File | Layers | Hidden size | Heads | Context | Approx. parameters |
