@@ -11,6 +11,7 @@ MiniGPT covers data preparation, a custom byte-level BPE tokenizer, decoder-only
 ## Contents
 
 - [Features](#features)
+- [Build order](#build-order)
 - [Architecture](#architecture)
 - [Quick start](#quick-start)
 - [Technical demo](#technical-demo)
@@ -38,6 +39,10 @@ MiniGPT covers data preparation, a custom byte-level BPE tokenizer, decoder-only
 | Delivery | Docker and GitHub Actions test/build/container delivery workflow |
 
 Optional inference-only Triton kernels implement RMSNorm, SwiGLU activation and residual-normalization fusion. Their [microbenchmarks](evaluation/results/cuda_kernels/report.md) report both improvements and regressions.
+
+## Build order
+
+Follow the **[step-by-step build order](docs/build_order.md)** to implement the project from scratch: data preparation, tokenizer, baseline model, training, technical adaptation, inference runtime, API, playground, benchmarks and release. The guide lists the relevant files and the checks to pass at each stage.
 
 ## Architecture
 
@@ -375,6 +380,7 @@ MINI-GPT/
 | Topic | Reference |
 |---|---|
 | Scope and progress | [Plan](plan.md) · [Checklist](checklist.md) |
+| Implementation sequence | [Build order and stage checks](docs/build_order.md) |
 | Architecture | [Detailed diagrams](docs/architecture.md) |
 | Training | [Methodology](docs/training_methodology.md) · [Verification](evaluation/training_infrastructure_report.md) |
 | Technical adaptation | [v2 results](evaluation/results/technical_v2/report.md) · [v3 results](evaluation/results/technical_v3/report.md) |
