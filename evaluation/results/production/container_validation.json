@@ -1,0 +1,17 @@
+{
+  "image": "minigpt:validation",
+  "checkpoint": "C:\\Users\\dhanu\\Documents\\PROJECTS\\MINI-GPT\\experiments\\quality_full\\minigpt-medium_sft_checkpoint.pt",
+  "checks": {
+    "liveness": true,
+    "readiness": true,
+    "authentication": true,
+    "completion": true,
+    "metrics": true,
+    "non_root": true,
+    "readonly_checkpoint": true,
+    "docker_healthcheck_command": true
+  },
+  "success": true,
+  "image_id": "sha256:457ef76414680fe404c2434bbde345b8f40b17bbdfea66a08990009571381062",
+  "container_torch": "2.15.0+cpu"
+}

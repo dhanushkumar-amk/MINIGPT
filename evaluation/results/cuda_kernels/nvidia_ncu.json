@@ -1,0 +1,8 @@
+{
+  "tool": "ncu",
+  "tool_version": "2026.4.0.0",
+  "status": "permission_denied",
+  "error": "ERR_NVGPUCTRPERM",
+  "artifact_bytes": 0,
+  "note": "Windows denied GPU performance-counter access; the stalled owned profiling process was terminated. No Compute capture claimed."
+}

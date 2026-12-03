@@ -1,5 +1,62 @@
 {
   "tool": "nsys",
-  "status": "not_installed",
-  "note": "No Nsight capture was performed. CUDA-event benchmarks and PyTorch/CUPTI profiles are separate evidence."
+  "status": "captured",
+  "returncode": 0,
+  "command": [
+    "experiments/nsight_portable/app/host/target-windows-x64/nsys.exe",
+    "profile",
+    "--trace=cuda,nvtx",
+    "--force-overwrite=true",
+    "--output",
+    "experiments\\nvidia_profile\\kernels",
+    "C:\\Users\\dhanu\\Documents\\PROJECTS\\MINI-GPT\\.venv\\Scripts\\python.exe",
+    "-m",
+    "evaluation.benchmark_cuda_kernels",
+    "--profile-only"
+  ],
+  "artifact_directory": "experiments\\nvidia_profile",
+  "artifact": "experiments\\nvidia_profile\\kernels.nsys-rep",
+  "artifact_bytes": 219956,
+  "tool_version": "2026.4.0.0",
+  "installation": "Local portable extraction from winget-verified NVIDIA MSI; system-wide installer remained at UAC.",
+  "custom_kernel_statistics": [
+    {
+      "Time (%)": "9.2",
+      "Total Time (ns)": "2871745",
+      "Instances": "189",
+      "Avg (ns)": "15194.4",
+      "Med (ns)": "1888.0",
+      "Min (ns)": "1311",
+      "Max (ns)": "82367",
+      "StdDev (ns)": "21072.1",
+      "Name": "_residual_rms"
+    },
+    {
+      "Time (%)": "7.1",
+      "Total Time (ns)": "2223084",
+      "Instances": "189",
+      "Avg (ns)": "11762.3",
+      "Med (ns)": "1696.0",
+      "Min (ns)": "1184",
+      "Max (ns)": "58016",
+      "StdDev (ns)": "15988.2",
+      "Name": "_swiglu"
+    },
+    {
+      "Time (%)": "5.0",
+      "Total Time (ns)": "1566644",
+      "Instances": "189",
+      "Avg (ns)": "8289.1",
+      "Med (ns)": "1760.0",
+      "Min (ns)": "1376",
+      "Max (ns)": "32992",
+      "StdDev (ns)": "10363.9",
+      "Name": "_rms"
+    }
+  ],
+  "trace_sha256": "73e0c3fc22b85031c71f9a8b27b4e1d97183a9fc6379966ce4ccc11112a0b62f",
+  "limitations": [
+    "CPU sampling/context-switch tracing disabled without administrator privileges.",
+    "Nsight Compute hardware counters denied by Windows GPU performance-counter permissions."
+  ]
 }

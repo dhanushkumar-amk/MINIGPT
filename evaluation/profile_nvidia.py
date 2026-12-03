@@ -15,7 +15,7 @@ def main():
     args=parser.parse_args()
     output=Path(args.output_dir);output.mkdir(parents=True,exist_ok=True)
     executable=args.executable or shutil.which(args.tool)
-    summary=Path('evaluation/results/cuda_kernels/nvidia_profile.json')
+    summary=Path('evaluation/results/cuda_kernels')/f'nvidia_{args.tool}.json'
     summary.parent.mkdir(parents=True,exist_ok=True)
     if not executable:
         summary.write_text(json.dumps(dict(tool=args.tool,status='not_installed',
@@ -28,9 +28,15 @@ def main():
     else:
         command=[executable,'--set','basic','--launch-count','20','--force-overwrite','--export',str(output/'kernels'),*workload]
     result=subprocess.run(command,check=False)
-    summary.write_text(json.dumps(dict(tool=args.tool,status='captured' if result.returncode==0 else 'failed',
-        returncode=result.returncode,command=command,artifact_directory=str(output)),indent=2)+'\n',encoding='utf8')
-    raise SystemExit(result.returncode)
+    artifact=output/('kernels.nsys-rep' if args.tool=='nsys' else 'kernels.ncu-rep')
+    success=result.returncode==0 and artifact.is_file() and artifact.stat().st_size>0
+    record=dict(tool=args.tool,status='captured' if success else 'failed',
+        returncode=result.returncode,command=command,artifact_directory=str(output),
+        artifact=str(artifact),artifact_bytes=artifact.stat().st_size if artifact.is_file() else 0)
+    summary.write_text(json.dumps(record,indent=2)+'\n',encoding='utf8')
+    if success:
+        summary.with_name('nvidia_profile.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf8')
+    raise SystemExit(0 if success else result.returncode or 2)
 
 
 if __name__=='__main__':

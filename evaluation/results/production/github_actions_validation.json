@@ -1,0 +1,23 @@
+{
+  "repository": "dhanushkumar-amk/MINIGPT",
+  "head_sha": "fbd39fd601db64164c3a1f2c24dae76046e65cb4",
+  "run_id": 47044282457,
+  "url": "https://github.com/dhanushkumar-amk/MINIGPT/actions/runs/47044282457",
+  "workflow": "CI and container delivery",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 144040077467,
+      "name": "test",
+      "conclusion": "success"
+    },
+    {
+      "id": 144040413383,
+      "name": "container",
+      "conclusion": "success",
+      "image_push_step": "success"
+    }
+  ],
+  "verification": "Connected GitHub workflow run and job-step responses; not inferred from local tests."
+}
