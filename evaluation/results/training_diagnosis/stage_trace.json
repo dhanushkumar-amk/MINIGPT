@@ -1,0 +1,37 @@
+[
+  {
+    "wikipedia_training_tokens": 0,
+    "wikipedia_validation_perplexity": 1391.0271669083843,
+    "qa_exact": 1.0,
+    "qa_answer_loss": 0.004993434876093722,
+    "qa_answer_perplexity": 1.0050059228493327
+  },
+  {
+    "wikipedia_training_tokens": 1000000,
+    "wikipedia_validation_perplexity": 51.54846209636421,
+    "qa_exact": 0.0,
+    "qa_answer_loss": 0.9793626997205946,
+    "qa_answer_perplexity": 2.66275872419369
+  },
+  {
+    "wikipedia_training_tokens": 6000000,
+    "wikipedia_validation_perplexity": 29.86415553037544,
+    "qa_exact": 0.0,
+    "qa_answer_loss": 1.9643619390301694,
+    "qa_answer_perplexity": 7.130361532991886
+  },
+  {
+    "wikipedia_training_tokens": 11000000,
+    "wikipedia_validation_perplexity": 24.1590944069562,
+    "qa_exact": 0.0,
+    "qa_answer_loss": 2.4670632118000193,
+    "qa_answer_perplexity": 11.787777762041785
+  },
+  {
+    "wikipedia_training_tokens": 21000000,
+    "wikipedia_validation_perplexity": 18.793067719565588,
+    "qa_exact": 0.0,
+    "qa_answer_loss": 2.962440291770191,
+    "qa_answer_perplexity": 19.345121943869035
+  }
+]

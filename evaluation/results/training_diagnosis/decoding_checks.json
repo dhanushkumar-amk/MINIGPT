@@ -1,0 +1,82 @@
+{
+  "tested_checkpoint": "experiments/wikitext_21m/minigpt-medium_wikipedia_21m.pt",
+  "tested_checkpoint_sha256": "32f1a5abca22401fe757f9db4ba3a3538d7a4a51800175f9ac58d663eeacb931",
+  "device": "cpu",
+  "precision": "fp32",
+  "max_new_tokens": 64,
+  "seed": 42,
+  "checks": [
+    {
+      "prompt": "<bos>A computer is",
+      "settings": {
+        "name": "greedy",
+        "temperature": 0.0,
+        "top_k": null,
+        "top_p": 1.0,
+        "repetition_penalty": 1.0
+      },
+      "generated": " the first time of the American American American American American American American American American American Americ",
+      "repeated_trigram_rate": 0.5
+    },
+    {
+      "prompt": "<bos>A computer is",
+      "settings": {
+        "name": "greedy_penalty",
+        "temperature": 0.0,
+        "top_k": null,
+        "top_p": 1.0,
+        "repetition_penalty": 1.2
+      },
+      "generated": " the first time of the 198th Committ South .",
+      "repeated_trigram_rate": 0.0
+    },
+    {
+      "prompt": "<bos>A computer is",
+      "settings": {
+        "name": "sampling_penalty",
+        "temperature": 0.7,
+        "top_k": 40,
+        "top_p": 0.9,
+        "repetition_penalty": 1.2
+      },
+      "generated": " a number-section of San and Lorse-Bernon-MuA. , in the September 2013 , which was renamed by the Common Se",
+      "repeated_trigram_rate": 0.0
+    },
+    {
+      "prompt": "<bos>\n<user>\nWhat is SQL?\n<assistant>\n",
+      "settings": {
+        "name": "greedy",
+        "temperature": 0.0,
+        "top_k": null,
+        "top_p": 1.0,
+        "repetition_penalty": 1.0
+      },
+      "generated": " , and the South Committ Committed States , and the Company of the Company of the Company of the Committ .",
+      "repeated_trigram_rate": 0.3157894736842105
+    },
+    {
+      "prompt": "<bos>\n<user>\nWhat is SQL?\n<assistant>\n",
+      "settings": {
+        "name": "greedy_penalty",
+        "temperature": 0.0,
+        "top_k": null,
+        "top_p": 1.0,
+        "repetition_penalty": 1.2
+      },
+      "generated": " , and the Committ of the American War .",
+      "repeated_trigram_rate": 0.0
+    },
+    {
+      "prompt": "<bos>\n<user>\nWhat is SQL?\n<assistant>\n",
+      "settings": {
+        "name": "sampling_penalty",
+        "temperature": 0.7,
+        "top_k": 40,
+        "top_p": 0.9,
+        "repetition_penalty": 1.2
+      },
+      "generated": " within his performance .",
+      "repeated_trigram_rate": 0.0
+    }
+  ]
+}

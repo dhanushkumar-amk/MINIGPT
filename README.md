@@ -231,6 +231,7 @@ Downloaded datasets and checkpoints are ignored by Git. Experiment commands requ
 | Five-million-token Wikipedia continuation | [Data selection and commands](docs/wikipedia_5m.md) · [Measured results](evaluation/results/wikitext_5m/report.md) |
 | Next 5M tokens: 11M cumulative Wikipedia targets | [All-stage exclusions and commands](docs/wikipedia_11m.md) · [Measured results](evaluation/results/wikitext_11m/report.md) |
 | Next 10M tokens: 21M cumulative Wikipedia targets | [Data and reproduction](docs/wikipedia_21m.md) · [Measured results](evaluation/results/wikitext_21m/report.md) |
+| Why answers did not improve | [Training diagnosis and evidence](evaluation/results/training_diagnosis/report.md) |
 | Main benchmark | `python -m evaluation.benchmark_suite` |
 | SFT/LoRA quality comparison | `python -m evaluation.benchmark_technical_quality` |
 | Training/inference profiling | `python -m evaluation.profile_runtime` |

@@ -1,0 +1,42 @@
+[
+  {
+    "stage": "wikitext_1m",
+    "stored_ids": 1000001,
+    "counts": {
+      "<bos>": 2867,
+      "<eos>": 2866,
+      "<user>": 0,
+      "<assistant>": 0
+    }
+  },
+  {
+    "stage": "wikitext_5m",
+    "stored_ids": 5000001,
+    "counts": {
+      "<bos>": 14501,
+      "<eos>": 14500,
+      "<user>": 0,
+      "<assistant>": 0
+    }
+  },
+  {
+    "stage": "wikitext_11m",
+    "stored_ids": 5000001,
+    "counts": {
+      "<bos>": 14413,
+      "<eos>": 14412,
+      "<user>": 0,
+      "<assistant>": 0
+    }
+  },
+  {
+    "stage": "wikitext_21m",
+    "stored_ids": 10000001,
+    "counts": {
+      "<bos>": 28241,
+      "<eos>": 28240,
+      "<user>": 0,
+      "<assistant>": 0
+    }
+  }
+]
