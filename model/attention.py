@@ -88,13 +88,15 @@ class MultiHeadCausalSelfAttention(nn.Module):
         self.hidden_size = config.hidden_size
         self.num_heads = config.num_heads
         self.head_size = config.hidden_size // config.num_heads
+        self.num_kv_heads = config.num_kv_heads or config.num_heads
+        self.kv_width = self.num_kv_heads * self.head_size
         self.context_length = config.context_length
         self.positional_encoding = config.positional_encoding.lower()
         self.attention_backend = config.attention_backend.lower()
 
         self.qkv = nn.Linear(
             self.hidden_size,
-            3 * self.hidden_size,
+            self.hidden_size + 2 * self.kv_width,
             bias=config.bias,
         )
         self.output = nn.Linear(self.hidden_size, self.hidden_size, bias=config.bias)
@@ -138,13 +140,13 @@ class MultiHeadCausalSelfAttention(nn.Module):
                 f"last dimension must equal hidden_size={self.hidden_size}, got {hidden_size}"
             )
 
-        query, key, value = self.qkv(hidden_states).split(self.hidden_size, dim=-1)
+        query, key, value = self.qkv(hidden_states).split((self.hidden_size, self.kv_width, self.kv_width), dim=-1)
 
         def split_heads(tensor: Tensor) -> Tensor:
             return tensor.view(
                 batch_size,
                 sequence_length,
-                self.num_heads,
+                tensor.shape[-1] // self.head_size,
                 self.head_size,
             ).transpose(1, 2)
 
@@ -158,7 +160,7 @@ class MultiHeadCausalSelfAttention(nn.Module):
             else:
                 past_length = past_key_value[0].shape[2]
             past_key, past_value = (key[:, :, :0], value[:, :, :0]) if past_length == 0 else (past_key_value[0], past_key_value[1])
-            if past_key.shape[:2] != (batch_size, self.num_heads):
+            if past_key.shape[:2] != (batch_size, self.num_kv_heads):
                 raise ValueError("cached key batch/head dimensions do not match input")
             if past_key.shape[-1] != self.head_size or past_value.shape != past_key.shape:
                 raise ValueError("cached key/value dimensions do not match attention")
@@ -174,6 +176,12 @@ class MultiHeadCausalSelfAttention(nn.Module):
                 value = torch.cat((past_value, value), dim=2)
         if past_length + sequence_length > self.context_length:
             raise ValueError("cached sequence exceeds configured context length")
+
+        cached_key, cached_value = key, value
+        groups = self.num_heads // self.num_kv_heads
+        if groups > 1:
+            key = key.repeat_interleave(groups, dim=1)
+            value = value.repeat_interleave(groups, dim=1)
 
         query_positions = torch.arange(past_length, past_length + sequence_length, device=hidden_states.device)
         key_positions = torch.arange(past_length + sequence_length, device=hidden_states.device)
@@ -199,7 +207,7 @@ class MultiHeadCausalSelfAttention(nn.Module):
         )
         output = self.residual_dropout(self.output(attended))
         if use_cache:
-            return output, past_key_value if isinstance(past_key_value, LayerCache) else (key, value)
+            return output, past_key_value if isinstance(past_key_value, LayerCache) else (cached_key, cached_value)
         return output
 
     def _apply_rope(

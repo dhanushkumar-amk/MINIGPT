@@ -28,6 +28,7 @@ class GPTConfig:
     positional_encoding: str = "learned"
     feedforward_type: str = "mlp"
     attention_backend: str = "manual"
+    num_kv_heads: int | None = None
 
     def __post_init__(self) -> None:
         for field_name in (
@@ -40,6 +41,8 @@ class GPTConfig:
         ):
             if getattr(self, field_name) <= 0:
                 raise ValueError(f"{field_name} must be a positive integer")
+        if self.num_kv_heads is not None and (self.num_kv_heads <= 0 or self.num_heads % self.num_kv_heads):
+            raise ValueError("num_kv_heads must be positive and divide num_heads")
         if self.hidden_size % self.num_heads != 0:
             raise ValueError("hidden_size must be divisible by num_heads")
         if not 0.0 <= self.dropout < 1.0:
@@ -85,7 +88,8 @@ class GPTConfig:
         intermediate = self.intermediate_size
         layers = self.num_layers
 
-        attention_per_layer = 4 * d * d
+        kv_width = (self.num_kv_heads or self.num_heads) * (d // self.num_heads)
+        attention_per_layer = 2 * d * d + 2 * d * kv_width
         if self.feedforward_type.lower() == "swiglu":
             feedforward_per_layer = 3 * d * intermediate
             if self.bias:
@@ -98,7 +102,7 @@ class GPTConfig:
             2 * d if self.normalization.lower() == "rmsnorm" else (4 if self.bias else 2) * d
         )
         if self.bias:
-            attention_per_layer += 4 * d
+            attention_per_layer += 2 * d + 2 * kv_width
 
         output_head = 0 if self.tie_embeddings else self.vocab_size * d
         if not self.tie_embeddings and self.bias:

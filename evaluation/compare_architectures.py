@@ -20,12 +20,16 @@ from model import GPTConfig
 from training.experiment_tracking import create_experiment_id
 
 
-VARIANTS: dict[str, dict[str, str]] = {
+VARIANTS: dict[str, dict[str, Any]] = {
     "baseline": {},
     "rope": {"positional_encoding": "rope"},
     "rmsnorm": {"normalization": "rmsnorm"},
     "swiglu": {"feedforward_type": "swiglu"},
     "sdpa": {"attention_backend": "sdpa"},
+    "gqa": {"num_kv_heads": 2},
+    "modern": {"positional_encoding": "rope", "normalization": "rmsnorm",
+               "feedforward_type": "swiglu", "attention_backend": "sdpa",
+               "num_kv_heads": 2, "intermediate_size": 384},
 }
 
 
@@ -180,7 +184,7 @@ def main() -> None:
             "validation_indices": "random.Random(seed + 1).sample(range(split_size), validation_documents)",
             "shuffle": "fixed deterministic index sample for every variant",
         },
-        "design": "Each variant changes one model field from the baseline; all other settings are shared.",
+        "design": "Component ablations and a combined modern variant share data, context, tokenizer, micro-batches and optimizer updates. Parameter counts are reported; modern feed-forward width is adjusted for a similar parameter budget.",
         "note": "Short debug runs compare execution and recorded metrics; they are not converged quality experiments.",
         "experiments": experiment_results,
     }

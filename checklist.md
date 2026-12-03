@@ -153,12 +153,14 @@ Implementation details, supported devices, and checks: [inference runtime](evalu
 
 ## Phase 16: Modern Transformer Architecture
 
-- [ ] Implement Rotary Positional Embeddings (RoPE).
-- [ ] Implement RMSNorm.
-- [ ] Implement SwiGLU feed-forward network.
-- [ ] Implement Grouped Query Attention (GQA).
-- [ ] Implement configurable baseline and modern architectures.
-- [ ] Train and compare both architectures under matched budgets.
+[Matched-budget comparison and validation](evaluation/modern_architecture_report.md).
+
+- [x] Implement Rotary Positional Embeddings (RoPE).
+- [x] Implement RMSNorm.
+- [x] Implement SwiGLU feed-forward network.
+- [x] Implement Grouped Query Attention (GQA).
+- [x] Implement configurable baseline and modern architectures.
+- [x] Train and compare both architectures under matched budgets.
 
 ## Phase 17: Evaluation and Benchmarking
 

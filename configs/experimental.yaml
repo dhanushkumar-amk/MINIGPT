@@ -5,7 +5,7 @@ model:
   hidden_size: 128
   num_layers: 2
   num_heads: 4
-  intermediate_size: 512
+  intermediate_size: 384
   dropout: 0.1
   bias: true
   tie_embeddings: true
@@ -14,3 +14,4 @@ model:
   positional_encoding: rope
   feedforward_type: swiglu
   attention_backend: sdpa
+  num_kv_heads: 2

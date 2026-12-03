@@ -19,7 +19,7 @@ This repository is in active development. The data loader supports local text, J
 
 The debug, small, medium, and large baseline configurations use an 8,192-token vocabulary, four-times-width feed-forward layers, learned positional embeddings, GELU, LayerNorm, and tied input/output embeddings.
 
-The model YAMLs expose four swappable architecture choices: `positional_encoding` (`learned` or `rope`), `normalization` (`layernorm` or `rmsnorm`), `feedforward_type` (`mlp` or `swiglu`), and `attention_backend` (`manual` or `sdpa`). Defaults preserve the original architecture and checkpoint weights. [`configs/experimental.yaml`](configs/experimental.yaml) is a small debug-sized example that enables RoPE, RMSNorm, SwiGLU, and PyTorch scaled dot-product attention together. For useful comparisons, change one option at a time and train a checkpoint using that config; configurations that change parameter shapes cannot load checkpoints from a different architecture.
+The model YAMLs expose five swappable architecture choices: `positional_encoding` (`learned` or `rope`), `normalization` (`layernorm` or `rmsnorm`), `feedforward_type` (`mlp` or `swiglu`), `attention_backend` (`manual` or `sdpa`), and `num_kv_heads` (a positive divisor of `num_heads`; omitted for ordinary multi-head attention). Defaults preserve the original architecture and checkpoint weights. [`configs/experimental.yaml`](configs/experimental.yaml) is a small debug-sized example that enables RoPE, RMSNorm, SwiGLU, GQA, and PyTorch scaled dot-product attention together. For useful comparisons, change one option at a time and train a checkpoint using that config; configurations that change parameter shapes cannot load checkpoints from a different architecture.
 
 ## Requirements
 
@@ -469,3 +469,11 @@ The MiniGPT project plan specifies MIT for original project code. A `LICENSE` fi
 
 
 
+
+## Modern architecture comparison
+
+The [matched-budget report](evaluation/modern_architecture_report.md) compares the baseline, individual component changes, and the combined modern configuration. Reproduce it with:
+
+```powershell
+.\.venv\Scripts\python.exe -m evaluation.compare_architectures data/processed/tinystories/dataset tokenizer/tokenizer.json evaluation/results/modern_architecture_comparison.json --max-steps 64 --train-documents 256 --validation-documents 32
+```
