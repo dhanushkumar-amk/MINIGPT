@@ -99,6 +99,16 @@ Fine-tune the TinyStories medium checkpoint on GPU when CUDA is available:
 
 The 61-example test split was evaluated after fine-tuning. Validation loss fell from 4.78 to 4.37 over three epochs, but generated answers on the held-out set repeated fragments and were not usable. Results are in `experiments/techqa_medium_sft_v2/test_generation.json` (local experiment artifacts are ignored by Git). The playground therefore also has an opt-in **Search local TechQA support answers** option. On API startup, the server loads `data/raw/techqa/train.json` when present (override with `MINIGPT_TECHQA_PATH`). It retrieves a matching answer from the local TechQA records and displays its source; when there is no strong question-term match, generation falls back to the selected model. Retrieval only covers topics present in TechQA and is not general technical knowledge.
 
+### Technical quality benchmark
+
+Compare the matched full-fine-tuning and rank-8 LoRA runs, tune decoding on validation data, evaluate once on the held-out test split, and measure training-catalog retrieval coverage:
+
+```powershell
+.\.venv\Scripts\python.exe -m evaluation.benchmark_technical_quality
+```
+
+The tracked report and machine-readable results are in [`evaluation/results/technical_quality/`](evaluation/results/technical_quality/report.md). The benchmark uses lexical overlap and repetition proxies, so inspect its per-example generations before interpreting them as semantic answer-quality scores. Retrieval term coverage is a confidence heuristic, not a calibrated probability.
+
 ### Continue pretraining on technical documents
 
 Build technical-document splits and add a reproducible TinyStories replay sample:

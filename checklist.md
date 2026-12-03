@@ -130,10 +130,10 @@ Build the frontend after training and inference work:
 - [x] Verify instruction formatting and prompt-loss masking ([findings](evaluation/repetition_investigation.md)).
 - [x] Improve technical pretraining data with leakage-aware TechQA documentation splits and TinyStories replay ([report](evaluation/technical_continuation_report.md)).
 - [x] Implement and run continued pretraining on technical documents ([report](evaluation/technical_continuation_report.md)).
-- [ ] Compare full fine-tuning and LoRA.
-- [ ] Optimize temperature, top-k, top-p and repetition penalty.
-- [ ] Evaluate technical answers on held-out test data.
-- [ ] Evaluate retrieval accuracy and confidence thresholds.
+- [x] Compare full fine-tuning and LoRA ([benchmark](evaluation/results/technical_quality/report.md)).
+- [x] Tune temperature, top-k, top-p and repetition penalty on validation data ([benchmark](evaluation/results/technical_quality/report.md)).
+- [x] Evaluate technical answers on held-out test data ([benchmark](evaluation/results/technical_quality/report.md)).
+- [x] Evaluate retrieval accuracy proxies, coverage, answer overlap and confidence thresholds ([benchmark](evaluation/results/technical_quality/report.md)).
 
 ## Phase 15: Inference Engineering
 
