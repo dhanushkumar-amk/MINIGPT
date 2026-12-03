@@ -18,6 +18,8 @@ MiniGPT covers data preparation, a custom byte-level BPE tokenizer, decoder-only
 
 **Local direct-answer follow-up:** separate training runs adapt the custom model to greetings and technical questions without a reference passage. See the [training and startup guide](docs/general_technical_training.md), [first-phase results](evaluation/results/general_technical_v1/report.md) and [refinement results](evaluation/results/general_technical_refined/report.md). The new checkpoint is local; the published v3 release above remains unchanged. The playground now defaults to model generation; enable catalog mode explicitly when you want lookup answers.
 
+**Current local playground:** the 11M Wikipedia checkpoint is explicitly selected on port 8002. See the [setup and switch-back instructions](docs/wikipedia_11m.md#playground-setup). Auto input format uses text completion for this raw-text checkpoint; QA and repetition remain unresolved model-quality issues.
+
 ## Contents
 
 - [Features](#features)
@@ -239,7 +241,7 @@ The separate **1,000,000-token Wikipedia pilot** completed in 138 seconds. Wikip
 
 The [next 5,000,000-token stage](evaluation/results/wikitext_5m/report.md) used 743 additional articles, bringing this chain to **6,000,000 Wikipedia targets**. It completed in 11 minutes 35 seconds and reduced validation perplexity from 51.55 to 29.86. QA remained 0/13 exact, so the playground retains its separate QA checkpoint; further raw-text training has not restored instruction-following.
 
-The [following 5M-token stage](evaluation/results/wikitext_11m/report.md) adds 713 new articles while excluding all 1,008 earlier training articles, bringing the chain to **11M Wikipedia targets**. It completed in 11 minutes 41 seconds and reduced validation perplexity from 29.86 to 24.16. QA remained 0/13 exact; the new checkpoint is local and separate from the served QA model.
+The [following 5M-token stage](evaluation/results/wikitext_11m/report.md) adds 713 new articles while excluding all 1,008 earlier training articles, bringing the chain to **11M Wikipedia targets**. It completed in 11 minutes 41 seconds and reduced validation perplexity from 29.86 to 24.16. QA remained 0/13 exact. The candidate was not automatically deployed; it was later explicitly selected for local playground inspection, with the earlier QA backend preserved separately.
 
 Recent technical runs used four CPU threads, small batches, a memory cap and 100-ms pacing. The thermal guard pauses at 62°C, resumes at 52°C and stops at 72°C or telemetry failure. The v3 run sampled **41–47°C GPU temperature**. Sampling can miss peaks; CPU temperature is not measured.
 

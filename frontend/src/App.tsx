@@ -3,6 +3,8 @@ import { Activity, ArrowDownToLine, BarChart3, BookOpen, Check, ChevronDown, Cir
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { Badge, Button, Card, SectionTitle } from './components/ui'
 import { formatBytes, formatNumber } from './lib'
+import { formatGenerationPrompt, resolvePromptMode, wikipediaTrainingTokens } from './generation'
+import type { PromptMode } from './generation'
 
 type Page = 'Playground' | 'Tokenizer' | 'Training & benchmarks' | 'Model information'
 type Metric = { prompt_tokens?: number; generated_tokens?: number; retrieved_tokens?: number; elapsed_seconds?: number; tokens_per_second?: number; finish_reason?: string }
@@ -96,6 +98,14 @@ function Playground({ model, online }: { model: Record<string, any> | null; onli
   const [copied, setCopied] = useState(false)
   const [seed, setSeed] = useState<number | undefined>()
   const [useTechnical, setUseTechnical] = useState(false)
+  const [promptMode, setPromptMode] = useState<PromptMode>('auto')
+  const wikipediaTokens = wikipediaTrainingTokens(model)
+  const effectivePromptMode = resolvePromptMode(promptMode, model)
+  useEffect(() => {
+    if (resolvePromptMode('auto', model) === 'completion') {
+      setPrompt(current => current === 'How do I parse a JSON string in Python?' ? 'A computer is' : current)
+    }
+  }, [model?.checkpoint])
   const [retrievalSource, setRetrievalSource] = useState<{ source_id: string; source_title: string; term_coverage: number; source_url?: string; abstained?: boolean } | null>(null)
   const abortRef = useRef<AbortController | null>(null)
   const promptTokens = useMemo(() => model ? Math.ceil(new TextEncoder().encode(prompt).length / 2.48) : 0, [prompt, model])
@@ -107,7 +117,7 @@ function Playground({ model, online }: { model: Record<string, any> | null; onli
     try {
       const response = await fetch('/api/generate/stream', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
-        body: JSON.stringify({ prompt: `<bos>\n<user>\n${prompt.trim()}\n<assistant>\n`, max_new_tokens: maxTokens, temperature, top_p: topP, top_k: topK ? Number(topK) : null, repetition_penalty: repetition, seed, use_technical_retrieval: useTechnical && Boolean(model?.technical_retrieval_available) }),
+        body: JSON.stringify({ prompt: formatGenerationPrompt(prompt, promptMode, model, useTechnical && Boolean(model?.technical_retrieval_available)), max_new_tokens: maxTokens, temperature, top_p: topP, top_k: topK ? Number(topK) : null, repetition_penalty: repetition, seed, use_technical_retrieval: useTechnical && Boolean(model?.technical_retrieval_available) }),
       })
       if (!response.ok || !response.body) throw new Error(await errorMessage(response))
       const reader = response.body.getReader(); const decoder = new TextDecoder(); let buffer = ''
@@ -119,8 +129,8 @@ function Playground({ model, online }: { model: Record<string, any> | null; onli
           const data = JSON.parse(line.slice(6))
           if (data.error) throw new Error(data.error.message)
           if (data.retrieval) setRetrievalSource(data.retrieval)
+          if (typeof data.text === 'string') setOutput(data.text)
           if (data.done) setMetrics(data.metrics)
-          else setOutput(data.text)
         }
       }
     } catch (caught: any) { if (caught.name !== 'AbortError') setError(caught.message || 'Generation failed') }
@@ -132,6 +142,8 @@ function Playground({ model, online }: { model: Record<string, any> | null; onli
   return <>
     <SectionTitle eyebrow="Workspace / playground" title="Model playground" description="Explore generation with your MiniGPT checkpoint." action={<div className="flex items-center gap-2"><Badge tone={online ? 'green' : 'yellow'}>{online ? 'Ready to generate' : 'Connect the API'}</Badge><Button variant="outline" className="hidden sm:inline-flex" onClick={() => { setPrompt(''); setOutput(''); setMetrics(null); setRetrievalSource(null) }}><Plus size={15}/> New session</Button></div>} />
     {!online && <Notice message="The API is not connected. Start the FastAPI server to use generation and tokenization." />}
+    {wikipediaTokens > 0 && <div className="mb-4 rounded-xl border border-line bg-[#111a29] px-4 py-3 text-xs leading-6 text-muted"><strong className="text-ink">Wikipedia checkpoint: {formatNumber(wikipediaTokens / 1_000_000, 0)}M training tokens.</strong> This model continues text and has not recovered reliable question-answering. Catalog lookup is a separate option.</div>}
+    <div className="mb-4 flex flex-wrap items-center gap-3 text-xs text-muted"><label htmlFor="prompt-mode">Input format</label><select id="prompt-mode" className="select-field w-auto" value={promptMode} disabled={busy || useTechnical} onChange={event => setPromptMode(event.target.value as PromptMode)}><option value="auto">Auto ({resolvePromptMode('auto', model) === 'completion' ? 'text completion' : 'chat'})</option><option value="completion">Text completion</option><option value="chat">Chat</option></select><span>{useTechnical ? 'Catalog lookup returns an authored answer.' : effectivePromptMode === 'completion' ? 'Enter the beginning of a passage, such as “A computer is”.' : 'Enter a message for the assistant.'}</span></div>
     <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_310px]">
       <div className="space-y-5"><Card className="overflow-hidden"><div className="flex items-center justify-between border-b border-line px-5 py-4"><div className="flex items-center gap-3"><div className="rounded-xl bg-brand/10 p-2 text-brand"><WandSparkles size={17}/></div><div><div className="text-sm font-semibold">New generation</div><div className="mt-0.5 text-xs text-muted">Prompt and response</div></div></div><div className="flex items-center gap-2"><Badge tone="blue">{model?.name ?? 'Waiting for model'}</Badge><ChevronDown size={14} className="text-muted"/></div></div>
         <div className="p-5"><div className="mb-2 flex items-center justify-between"><label htmlFor="prompt" className="text-xs font-medium text-[#bdc7d8]">Prompt</label><span className="text-[11px] text-muted">~{promptTokens} tokens</span></div><textarea id="prompt" className="input-area min-h-[142px]" value={prompt} onChange={event => setPrompt(event.target.value)} placeholder="Write a prompt…" maxLength={100000}/><div className="mt-3 flex items-center gap-2 text-xs text-muted"><input id="techqa-retrieval" type="checkbox" className="accent-[#8b91ff]" checked={useTechnical} disabled={!model?.technical_retrieval_available} onChange={event => setUseTechnical(event.target.checked)}/><label htmlFor="techqa-retrieval">Use source-backed technical catalog</label>{!model?.technical_retrieval_available && <span>(catalog unavailable)</span>}</div><div className="mt-4 flex flex-wrap items-center justify-between gap-3"><div className="flex items-center gap-2 text-[11px] text-muted"><TerminalSquare size={14}/><span>Streaming response</span><span className="text-[#3d4a60]">·</span><span>Context {model?.max_context_tokens ?? '—'}</span></div><div className="flex gap-2">{busy ? <Button variant="outline" onClick={stop}><Square size={13} fill="currentColor"/> Stop</Button> : <Button onClick={() => void generate()} disabled={!online || !prompt.trim()}><Play size={14} fill="currentColor"/> Generate <span className="ml-1 text-[10px] opacity-70">⌘ ↵</span></Button>}</div></div></div>

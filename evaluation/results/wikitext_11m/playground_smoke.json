@@ -1,0 +1,44 @@
+{
+  "frontend": "http://127.0.0.1:5173",
+  "backend": "http://127.0.0.1:8002",
+  "checkpoint": "experiments/wikitext_11m/minigpt-medium_wikipedia_11m.pt",
+  "checkpoint_sha256": "b88dbd53476bc47f3abf0969bdd8af644d3d744501e9c06fd57e1166a9c9e523",
+  "wikipedia_training_targets": 11000000,
+  "mode": "BOS-prefixed text completion; greedy; no catalog lookup",
+  "note": "Streaming integration checks, not factual accuracy evaluations.",
+  "checks": [
+    {
+      "prompt": "A computer is",
+      "generated_text": " a definition of the American American American American American American is the Amer",
+      "metrics": {
+        "prompt_tokens": 6,
+        "generated_tokens": 48,
+        "elapsed_seconds": 0.2913096999982372,
+        "tokens_per_second": 164.77309200582906,
+        "finish_reason": "length"
+      }
+    },
+    {
+      "prompt": "Python is a",
+      "generated_text": " produced by the South South American American American American American American ",
+      "metrics": {
+        "prompt_tokens": 9,
+        "generated_tokens": 48,
+        "elapsed_seconds": 0.28194600000279024,
+        "tokens_per_second": 170.24536613225573,
+        "finish_reason": "length"
+      }
+    },
+    {
+      "prompt": "The solar system",
+      "generated_text": " , and the first of the American American American American American American American ",
+      "metrics": {
+        "prompt_tokens": 9,
+        "generated_tokens": 48,
+        "elapsed_seconds": 0.27268749999348074,
+        "tokens_per_second": 176.02567041447648,
+        "finish_reason": "length"
+      }
+    }
+  ]
+}

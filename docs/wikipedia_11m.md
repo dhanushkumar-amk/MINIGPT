@@ -57,3 +57,44 @@ metadata records 5M targets for this stage and 11M cumulative Wikipedia targets.
 The frozen serving gate requires improved Wikipedia validation loss and all 13
 trained QA regression probes correct. No checkpoint is automatically deployed.
 Source terms and baseline methodology are in the [1M guide](wikipedia_pilot.md).
+
+## Playground setup
+
+After the training evaluation, the 11M candidate was explicitly selected for local
+playground use. This is a manual choice to inspect the model, not approval by the
+quality gate. Its QA score remains 0/13 and sampled greedy completions repeat words;
+the new [streaming receipt](../evaluation/results/wikitext_11m/playground_smoke.json)
+records actual outputs rather than asserting factual correctness. Earlier weights
+are preserved and the QA backend can remain available on port 8001.
+
+The local playground uses port **8002** for this checkpoint. To start it after
+the current backend has stopped:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/start_wikipedia_backend.ps1
+```
+
+Set this line in `frontend/.env.local` (the local file is ignored by Git):
+
+```dotenv
+MINIGPT_API_TARGET=http://127.0.0.1:8002
+```
+
+Then run `npm run dev` from `frontend/` and open Vite's address, normally
+`http://127.0.0.1:5173`. Refresh an existing browser tab so model metadata reloads.
+The playground displays **11M Wikipedia training tokens** and automatically selects
+**text completion** for this checkpoint. Try `A computer is` as a passage beginning.
+Completion mode supplies BOS without the chat markers the raw-text stage did not
+train on. An explicit Chat option remains available for inspecting that behavior.
+Source-backed catalog lookup is separate and disabled by default.
+
+To return to the QA backend, point `MINIGPT_API_TARGET` back to
+`http://127.0.0.1:8001` and refresh. Input format Auto will select chat for that model.
+
+Prompt-format checks and a production build can be run with:
+
+```powershell
+cd frontend
+node --experimental-strip-types --test tests/generation.test.mjs
+npm run build
+```
