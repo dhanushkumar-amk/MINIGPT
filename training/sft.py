@@ -165,7 +165,7 @@ def main() -> None:
     micro_batches_per_epoch = min(len(train_loader), args.max_steps or len(train_loader))
     total_updates = max(
         1,
-        math.ceil(micro_batches_per_epoch * epochs / accumulation_steps),
+        math.ceil(micro_batches_per_epoch / accumulation_steps) * epochs,
     )
     warmup_steps = min(int(sft_config.get("warmup_steps", 0)), total_updates - 1)
     scheduler = create_warmup_cosine_scheduler(
@@ -192,12 +192,22 @@ def main() -> None:
         )
     experiment_id = args.experiment_id or create_experiment_id()
     logger = MetricsLogger(output_dir / "metrics.jsonl", output_dir / "metrics.csv")
+    def save_best(epoch: int, loss: float) -> None:
+        save_checkpoint(
+            output_dir / 'best_checkpoint.pt', model=model, optimizer=optimizer,
+            scheduler=scheduler, scaler=trainer.scaler, epoch=epoch,
+            global_step=trainer.global_step, micro_batches=0, in_epoch=False,
+            model_config=config.to_dict(), extra={'validation_loss': loss},
+        )
     history = trainer.fit(
         train_loader,
         validation_loader,
         epochs=epochs,
         max_steps_per_epoch=args.max_steps,
         logger=logger,
+        early_stopping_patience=sft_config.get('early_stopping_patience'),
+        early_stopping_min_delta=float(sft_config.get('early_stopping_min_delta', 0.0)),
+        best_checkpoint_callback=save_best,
     )
     if args.lora_rank is not None:
         checkpoint_path = output_dir / f"{config.name}_lora_adapter.pt"
@@ -217,7 +227,7 @@ def main() -> None:
             optimizer=optimizer,
             scheduler=scheduler,
             scaler=trainer.scaler,
-            epoch=epochs,
+            epoch=len(history),
             global_step=trainer.global_step,
             micro_batches=0,
             in_epoch=False,
@@ -295,6 +305,10 @@ def main() -> None:
         "parameter_counts": counts,
         "pretrained_checkpoint": args.pretrained_checkpoint,
         "metrics": metrics_as_dicts(history),
+        "completed_epochs": len(history),
+        "stopped_early": trainer.stopped_early,
+        "best_epoch": trainer.best_epoch,
+        "best_checkpoint": str(output_dir / 'best_checkpoint.pt'),
         "checkpoint": str(checkpoint_path),
         "sample_generation": str(sample_path),
     }

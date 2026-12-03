@@ -1,0 +1,109 @@
+{
+  "tests_passed": 24,
+  "tests_failed": 0,
+  "cuda_tests_executed": true,
+  "configured_experiment": {
+    "name": "debug_profiled",
+    "command": [
+      "C:\\Users\\dhanu\\Documents\\PROJECTS\\MINI-GPT\\.venv\\Scripts\\python.exe",
+      "-m",
+      "training.pretrain",
+      "data/processed/tinystories/dataset",
+      "tokenizer/tokenizer.json",
+      "--model-config",
+      "configs/debug.yaml",
+      "--training-config",
+      "configs/architecture_experiment_training.yaml",
+      "--max-steps",
+      "8",
+      "--train-documents",
+      "32",
+      "--validation-documents",
+      "8",
+      "--output-dir",
+      "experiments\\configured\\debug_profiled"
+    ],
+    "benchmark_status": "complete",
+    "benchmark_command": [
+      "C:\\Users\\dhanu\\Documents\\PROJECTS\\MINI-GPT\\.venv\\Scripts\\python.exe",
+      "-m",
+      "evaluation.profile_runtime",
+      "--output-dir",
+      "experiments/configured/debug_profiled/profiles"
+    ]
+  },
+  "configured_training": {
+    "experiment_id": "20261203T040550Z-c04a800de2",
+    "training_config": {
+      "seed": 42,
+      "device": "cuda",
+      "micro_batch_size": 2,
+      "gradient_accumulation_steps": 2,
+      "learning_rate": 0.0003,
+      "min_learning_rate": 0.0,
+      "weight_decay": 0.1,
+      "warmup_steps": 1,
+      "max_steps": 8,
+      "max_grad_norm": 1.0,
+      "precision": "fp32",
+      "checkpoint_interval": 100
+    },
+    "metrics": [
+      {
+        "epoch": 1,
+        "train_loss": 8.392244219779968,
+        "validation_loss": 7.831812169816759,
+        "learning_rate": 7.500000000000002e-05,
+        "tokens_per_second": 5683.697778001407,
+        "train_duration_seconds": 0.36032880001585,
+        "epoch_duration_seconds": 0.38706029998138547,
+        "peak_gpu_memory_mb": 70.28955078125
+      }
+    ]
+  },
+  "early_stopping": {
+    "experiment_id": "20261203T040615Z-2f8267f906",
+    "training_config": {
+      "seed": 42,
+      "device": "cuda",
+      "batch_size": 2,
+      "gradient_accumulation_steps": 2,
+      "epochs": 4,
+      "learning_rate": 1e-05,
+      "min_learning_rate": 1e-06,
+      "warmup_steps": 1,
+      "weight_decay": 0.01,
+      "max_grad_norm": 1.0,
+      "precision": "bf16",
+      "early_stopping_patience": 1,
+      "early_stopping_min_delta": 100.0,
+      "max_steps_per_epoch": 3
+    },
+    "completed_epochs": 2,
+    "stopped_early": true,
+    "best_epoch": 1,
+    "best_checkpoint": "experiments\\early_stopping_smoke\\best_checkpoint.pt",
+    "metrics": [
+      {
+        "epoch": 1,
+        "train_loss": 4.366102695465088,
+        "validation_loss": 4.2705661810059645,
+        "learning_rate": 1e-05,
+        "tokens_per_second": 953.4522806398334,
+        "train_duration_seconds": 0.44679739998537116,
+        "epoch_duration_seconds": 0.7816802999877837,
+        "peak_gpu_memory_mb": 324.72705078125
+      },
+      {
+        "epoch": 2,
+        "train_loss": 4.353854616388216,
+        "validation_loss": 4.272825447349767,
+        "learning_rate": 8.305704108364301e-06,
+        "tokens_per_second": 4480.612528249963,
+        "train_duration_seconds": 0.09351400000741705,
+        "epoch_duration_seconds": 0.37156500000855885,
+        "peak_gpu_memory_mb": 383.53173828125
+      }
+    ]
+  }
+}

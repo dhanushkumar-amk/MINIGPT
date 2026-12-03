@@ -187,6 +187,9 @@ def main() -> None:
         if saved_config is not None and not config.matches_saved_dict(saved_config):
             raise ValueError("checkpoint model configuration does not match the selected config")
         trainer.global_step = resume_metadata["global_step"]
+        saved_budget = resume_metadata.get('extra', {}).get('max_steps')
+        if saved_budget is not None and saved_budget != args.max_steps:
+            raise ValueError('Exact resumption requires the original --max-steps schedule budget; use --initialize-from for a new schedule')
         if resume_metadata["in_epoch"]:
             resume_micro_batches = resume_metadata["micro_batches"]
             if resume_micro_batches >= args.max_steps:

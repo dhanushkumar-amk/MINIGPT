@@ -487,3 +487,13 @@ The [benchmark report](evaluation/results/phase17/report.md) records TTFT, TPOT,
 ```
 
 The default run requires the local `experiments/quality_full/minigpt-medium_sft_checkpoint.pt` checkpoint and prepared TechQA splits. CPU quantization and CUDA precision timings identify their devices explicitly. Percentiles from 20 runs and in-process API load results describe this microbenchmark, not production network performance.
+
+## Training infrastructure
+
+[Phase 18 verification](evaluation/training_infrastructure_report.md) covers schedules, accumulation, mixed precision, exact fixed-order checkpoint resumption, early stopping, experiment manifests and CPU/CUDA profiling. Run YAML-configured training plus automatic profiling with:
+
+```powershell
+.\.venv\Scripts\python.exe -m training.run_experiments configs/training_experiments.yaml
+```
+
+Choose a new experiment name/output directory for each run. In SFT YAML, set `early_stopping_patience` and `early_stopping_min_delta` to enable early stopping; the best training checkpoint and final checkpoint are saved separately. Detailed profile traces remain under ignored `experiments/`; summaries and validation evidence are tracked under `evaluation/results/training_infrastructure/`.

@@ -93,6 +93,8 @@ class Trainer:
         self._last_learning_rate = float(self.optimizer.param_groups[0]["lr"])
         self._last_train_stats: dict[str, float | int | None] = {}
         self.global_step = 0
+        self.stopped_early = False
+        self.best_epoch: int | None = None
 
     def _resolve_precision(self, precision: str) -> str:
         precision = precision.lower()
@@ -293,11 +295,21 @@ class Trainer:
         logger: MetricsLogger | None = None,
         resume_micro_batches: int = 0,
         checkpoint_callback: Callable[[int, int, int], None] | None = None,
+        early_stopping_patience: int | None = None,
+        early_stopping_min_delta: float = 0.0,
+        best_checkpoint_callback: Callable[[int, float], None] | None = None,
     ) -> list[EpochMetrics]:
         """Train for multiple epochs and evaluate on validation after each."""
         if epochs <= 0:
             raise ValueError("epochs must be positive")
+        if early_stopping_patience is not None and early_stopping_patience < 1:
+            raise ValueError("early_stopping_patience must be positive")
+        if early_stopping_min_delta < 0:
+            raise ValueError("early_stopping_min_delta must be nonnegative")
 
+        self.stopped_early = False
+        best_loss = float('inf')
+        bad_epochs = 0
         history: list[EpochMetrics] = []
         for epoch_index in range(epochs):
             epoch_start = time.perf_counter()
@@ -325,6 +337,17 @@ class Trainer:
             history.append(metrics)
             if logger is not None:
                 logger.log(metrics)
+            if validation_loss < best_loss - early_stopping_min_delta:
+                best_loss = validation_loss
+                self.best_epoch = epoch_index + 1
+                bad_epochs = 0
+                if best_checkpoint_callback is not None:
+                    best_checkpoint_callback(epoch_index + 1, validation_loss)
+            else:
+                bad_epochs += 1
+                if early_stopping_patience is not None and bad_epochs >= early_stopping_patience:
+                    self.stopped_early = True
+                    break
         return history
 
 

@@ -180,4 +180,6 @@ def create_dataloader(
         shuffle=shuffle,
         drop_last=drop_last,
         num_workers=num_workers,
+        # Iterator worker-seed generation must not consume the model/dropout RNG.
+        generator=torch.Generator().manual_seed(42),
     )

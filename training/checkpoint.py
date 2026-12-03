@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import random
+import os
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -50,7 +52,15 @@ def save_checkpoint(
             "cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None,
         },
     }
-    torch.save(state, destination)
+    # A failed write must not destroy the previous resumable checkpoint.
+    descriptor, temporary = tempfile.mkstemp(dir=destination.parent, suffix='.tmp')
+    os.close(descriptor)
+    try:
+        torch.save(state, temporary)
+        os.replace(temporary, destination)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
     return destination
 
 

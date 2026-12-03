@@ -1,0 +1,22 @@
+output_dir: experiments/configured
+experiments:
+  - name: debug_profiled
+    stage: pretrain
+    arguments:
+      - data/processed/tinystories/dataset
+      - tokenizer/tokenizer.json
+      - --model-config
+      - configs/debug.yaml
+      - --training-config
+      - configs/architecture_experiment_training.yaml
+      - --max-steps
+      - '8'
+      - --train-documents
+      - '32'
+      - --validation-documents
+      - '8'
+    benchmark:
+      module: evaluation.profile_runtime
+      arguments:
+        - --output-dir
+        - experiments/configured/debug_profiled/profiles

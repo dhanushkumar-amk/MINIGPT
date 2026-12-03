@@ -183,13 +183,15 @@ Implementation details, supported devices, and checks: [inference runtime](evalu
 
 ## Phase 18: Training Infrastructure
 
-- [ ] Verify learning rate warmup and cosine scheduling.
-- [ ] Verify gradient accumulation and mixed precision.
-- [ ] Verify checkpoint resumption correctness.
-- [ ] Implement early stopping.
-- [ ] Implement configurable training experiments.
-- [ ] Implement automatic benchmark logging.
-- [ ] Implement training and inference GPU profiling.
+[Verification, profiling, and run evidence](evaluation/training_infrastructure_report.md).
+
+- [x] Verify learning rate warmup and cosine scheduling.
+- [x] Verify gradient accumulation and mixed precision.
+- [x] Verify checkpoint resumption correctness.
+- [x] Implement early stopping.
+- [x] Implement configurable training experiments.
+- [x] Implement automatic benchmark logging.
+- [x] Implement training and inference GPU profiling.
 
 ## Phase 19: Production Readiness
 

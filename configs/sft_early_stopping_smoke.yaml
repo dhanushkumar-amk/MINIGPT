@@ -1,0 +1,14 @@
+sft:
+  seed: 42
+  device: auto
+  batch_size: 2
+  gradient_accumulation_steps: 2
+  epochs: 4
+  learning_rate: 0.00001
+  min_learning_rate: 0.000001
+  warmup_steps: 1
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  precision: auto
+  early_stopping_patience: 1
+  early_stopping_min_delta: 100.0 # deliberately force stopping for this control-flow check
