@@ -230,6 +230,7 @@ Downloaded datasets and checkpoints are ignored by Git. Experiment commands requ
 | One-million-token Wikipedia pilot | [Methodology and commands](docs/wikipedia_pilot.md) · [Measured results](evaluation/results/wikitext_1m/report.md) |
 | Five-million-token Wikipedia continuation | [Data selection and commands](docs/wikipedia_5m.md) · [Measured results](evaluation/results/wikitext_5m/report.md) |
 | Next 5M tokens: 11M cumulative Wikipedia targets | [All-stage exclusions and commands](docs/wikipedia_11m.md) · [Measured results](evaluation/results/wikitext_11m/report.md) |
+| Next 10M tokens: 21M cumulative Wikipedia targets | [Data and reproduction](docs/wikipedia_21m.md) · [Measured results](evaluation/results/wikitext_21m/report.md) |
 | Main benchmark | `python -m evaluation.benchmark_suite` |
 | SFT/LoRA quality comparison | `python -m evaluation.benchmark_technical_quality` |
 | Training/inference profiling | `python -m evaluation.profile_runtime` |
@@ -242,6 +243,8 @@ The separate **1,000,000-token Wikipedia pilot** completed in 138 seconds. Wikip
 The [next 5,000,000-token stage](evaluation/results/wikitext_5m/report.md) used 743 additional articles, bringing this chain to **6,000,000 Wikipedia targets**. It completed in 11 minutes 35 seconds and reduced validation perplexity from 51.55 to 29.86. QA remained 0/13 exact, so the playground retains its separate QA checkpoint; further raw-text training has not restored instruction-following.
 
 The [following 5M-token stage](evaluation/results/wikitext_11m/report.md) adds 713 new articles while excluding all 1,008 earlier training articles, bringing the chain to **11M Wikipedia targets**. It completed in 11 minutes 41 seconds and reduced validation perplexity from 29.86 to 24.16. QA remained 0/13 exact. The candidate was not automatically deployed; it was later explicitly selected for local playground inspection, with the earlier QA backend preserved separately.
+
+The [next 10M-token stage](evaluation/results/wikitext_21m/report.md) adds 1,276 new articles while excluding all 1,721 earlier training articles, bringing the chain to **21M Wikipedia targets**. It completed in 23 minutes 9 seconds and reduced validation perplexity from 24.16 to 18.79. QA remained 0/13 exact, so this training run preserved the playground's explicitly selected 11M checkpoint.
 
 Recent technical runs used four CPU threads, small batches, a memory cap and 100-ms pacing. The thermal guard pauses at 62°C, resumes at 52°C and stops at 72°C or telemetry failure. The v3 run sampled **41–47°C GPU temperature**. Sampling can miss peaks; CPU temperature is not measured.
 

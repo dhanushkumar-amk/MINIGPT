@@ -142,3 +142,18 @@ manifest hashes, excluded article count and new selection. The article sample is
 buffer-shuffled, not uniformly sampled from all Wikipedia, and historical semantic
 overlap is not audited. Source terms and local treatment of raw text/weights are
 the same as the previous stages.
+
+## Continuation to 21 million Wikipedia targets
+
+The fourth stage adds 10,000,000 targets from 28,241 paragraphs and 1,276 new
+articles, initializing from the 11M cumulative checkpoint. All three ancestor
+selection manifests are supplied for exclusion, protecting 1,721 earlier training
+article titles and their normalized exact paragraph hashes. The chain has 2,997
+distinct selected training article titles and 21,000,000 Wikipedia target positions.
+Those counts do not mean complete article coverage or independent factual annotations.
+
+Source revision, tokenizer and validation/test streams remain unchanged. The latter
+are repeated diagnostic samples, not fresh untouched benchmarks. The manifest at
+`evaluation/results/wikitext_21m/data_manifest.json` records all three ancestor
+hashes and the new selection. Historical semantic overlap is not audited, and
+source terms and local treatment of raw text/weights remain as described above.

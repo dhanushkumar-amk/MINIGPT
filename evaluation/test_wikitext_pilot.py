@@ -10,14 +10,14 @@ from data.prepare_wikitext_pilot import ExactNextTokenDataset, paragraphs, write
 from data.sft_dataset import collate_sft_batch
 
 
-@pytest.mark.parametrize('quota',[1_000_000,5_000_000])
+@pytest.mark.parametrize('quota',[1_000_000,5_000_000,10_000_000])
 def test_exact_budget_including_short_final_batch(tmp_path,quota):
     path=tmp_path/'tokens.bin'
     # Unique consecutive windows are checked separately; this tests the actual pilot quota.
     (np.arange(quota+1,dtype=np.int64)%8192).astype('<u2').tofile(path)
     data=ExactNextTokenDataset(path,context_length=256)
     assert len(data)==(quota+255)//256
-    assert len(data[len(data)-1][0])==64
+    assert len(data[len(data)-1][0])==(quota%256 or 256)
     loader=DataLoader(data,batch_size=4,collate_fn=partial(collate_sft_batch,pad_id=0))
     assert sum(int(labels.ne(-100).sum()) for _,labels in loader)==quota
 

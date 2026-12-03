@@ -1,0 +1,14 @@
+{
+  "training_targets": 10000000,
+  "seed": 107,
+  "source_checkpoint": "experiments/wikitext_11m/minigpt-medium_wikipedia_11m.pt",
+  "previous_wikipedia_training_targets": 11000000,
+  "cumulative_wikipedia_training_targets": 21000000,
+  "source_checkpoint_sha256": "b88dbd53476bc47f3abf0969bdd8af644d3d744501e9c06fd57e1166a9c9e523",
+  "dataset_manifest_sha256": "a0d5f69ff95bbec3d69b6d8144acfc2dd1cd265a106b351eabf05edf605781c1",
+  "tokenizer_sha256": "afd99884d9a886c22edae5c74eaa0063822b4a7f5fad2fb8d54c8de8e71f0bd1",
+  "source_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "decoding": "Fixed greedy, up to 96 new tokens, no retrieval.",
+  "deployment_rule": "Require improved Wikipedia validation and all 13 trained QA probes exact; a zero-correct source checkpoint cannot qualify vacuously. No automatic serving replacement.",
+  "warning": "One short continuation experiment; not evidence of reliable Wikipedia factual question answering. Test used only for a fixed before/after comparison, never tuning."
+}
