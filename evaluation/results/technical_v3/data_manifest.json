@@ -1,0 +1,222 @@
+{
+  "seed": 73,
+  "sources": [
+    {
+      "id": "python_functions",
+      "url": "https://docs.python.org/3.11/library/functions.html",
+      "split": "train",
+      "html_sha256": "1c30fc0318ac3ad84e35b6ea62e7d7668388ae7d33cebfa9169c3827de6d729f"
+    },
+    {
+      "id": "python_json",
+      "url": "https://docs.python.org/3.11/library/json.html",
+      "split": "train",
+      "html_sha256": "2411c1af7ac71fc1dc0fe4f525de951584e871a48310683dd4b90e7bcba1b8e8"
+    },
+    {
+      "id": "python_subprocess",
+      "url": "https://docs.python.org/3.11/library/subprocess.html",
+      "split": "train",
+      "html_sha256": "782d5221aa03c2519c4ef66ef4689c4adfd8b8459cd41770f8d97b1f277516ef"
+    },
+    {
+      "id": "python_os",
+      "url": "https://docs.python.org/3.11/library/os.html",
+      "split": "train",
+      "html_sha256": "5121e6404a2320178b883874a1b9a087ea70ec445f4ad338be09dd410a0f78b6"
+    },
+    {
+      "id": "python_sqlite",
+      "url": "https://docs.python.org/3.11/library/sqlite3.html",
+      "split": "train",
+      "html_sha256": "d85840c64dce31026a463e64234e4d395bfaa71fadc3475a9d3eec50f9fba61a"
+    },
+    {
+      "id": "python_exceptions",
+      "url": "https://docs.python.org/3.11/library/exceptions.html",
+      "split": "train",
+      "html_sha256": "3a4c1a26eb1eb48971a95f0c6e825085216e0b8c89498905680eb260509c1cfb"
+    },
+    {
+      "id": "python_io",
+      "url": "https://docs.python.org/3.11/library/io.html",
+      "split": "train",
+      "html_sha256": "307b9d9ce96fb7274be355ae6868deb5f9bea8310b0475340e3c9be0b2942af8"
+    },
+    {
+      "id": "python_collections",
+      "url": "https://docs.python.org/3.11/library/collections.html",
+      "split": "train",
+      "html_sha256": "a5b5c45f5fde589c8f6529909781689d10352c8b3513f3aa9c03be58a14ef30e"
+    },
+    {
+      "id": "python_logging",
+      "url": "https://docs.python.org/3.11/library/logging.html",
+      "split": "train",
+      "html_sha256": "7668a43a7341e67f0e48f01d507996541503d26735ad17aa6aeb4141d17cef30"
+    },
+    {
+      "id": "python_asyncio",
+      "url": "https://docs.python.org/3.11/library/asyncio-task.html",
+      "split": "train",
+      "html_sha256": "4fdb2bb3b67c235de14eedc8e6552ffae6ca93517d5f42824829d5999a62f84b"
+    },
+    {
+      "id": "python_contextlib",
+      "url": "https://docs.python.org/3.11/library/contextlib.html",
+      "split": "train",
+      "html_sha256": "02b400057a7d5e36c0ae6b72a4f59cbdea789cc394d66809439d40e0ec98c471"
+    },
+    {
+      "id": "sql_select",
+      "url": "https://www.postgresql.org/docs/18/tutorial-select.html",
+      "split": "train",
+      "html_sha256": "4b446537c0b5aef19bdbb1a21b28826e05a5adfdc8db7f0f956b7928ddecdd93"
+    },
+    {
+      "id": "sql_joins",
+      "url": "https://www.postgresql.org/docs/18/tutorial-join.html",
+      "split": "train",
+      "html_sha256": "10f960b112d10a1e8642bea89c4d2a3ffe1d997950cbc8eff36b081e4f9f180e"
+    },
+    {
+      "id": "math",
+      "url": "https://docs.python.org/3.11/library/math.html",
+      "split": "train",
+      "html_sha256": "84830c2f0f755df07bceab057e426743ffb190a32b7c417b43fbace434006c38"
+    },
+    {
+      "id": "datetime",
+      "url": "https://docs.python.org/3.11/library/datetime.html",
+      "split": "train",
+      "html_sha256": "9bba47a70b26fff1a2e6fe2e342296f62572991f296474cbc0925aa620102776"
+    },
+    {
+      "id": "time",
+      "url": "https://docs.python.org/3.11/library/time.html",
+      "split": "train",
+      "html_sha256": "1a222716340a33b003544a0414467a2b29102f0c299cbcbd5f96600cf6b24df6"
+    },
+    {
+      "id": "re",
+      "url": "https://docs.python.org/3.11/library/re.html",
+      "split": "train",
+      "html_sha256": "879c9abd5a38c881a7731e911e473f2355fb40fcef431f5192a18677d0eeac6b"
+    },
+    {
+      "id": "hashlib",
+      "url": "https://docs.python.org/3.11/library/hashlib.html",
+      "split": "train",
+      "html_sha256": "e094db0e215740a68b03ba39400027bc16128b2ffacfbec5d05d9c43c633a88b"
+    },
+    {
+      "id": "shutil",
+      "url": "https://docs.python.org/3.11/library/shutil.html",
+      "split": "train",
+      "html_sha256": "4ac6530476e6c262f8f3268874c321f6703aebbf18be57d6582231c2e7e35997"
+    },
+    {
+      "id": "functools",
+      "url": "https://docs.python.org/3.11/library/functools.html",
+      "split": "train",
+      "html_sha256": "06c80a0b6bf8237c161697f5041be2300d637e3e25a1f2562727aa8fffd71a4d"
+    },
+    {
+      "id": "itertools",
+      "url": "https://docs.python.org/3.11/library/itertools.html",
+      "split": "train",
+      "html_sha256": "d8ddcabf93c63234a89202fd005482e26c2ad980b7bcf4f13e729b875b5acfd9"
+    },
+    {
+      "id": "http.client",
+      "url": "https://docs.python.org/3.11/library/http.client.html",
+      "split": "train",
+      "html_sha256": "748486fb0960e1c9f1bfa0a4443f027921c8386c7bae1939cc59f987a375fb9e"
+    },
+    {
+      "id": "urllib.parse",
+      "url": "https://docs.python.org/3.11/library/urllib.parse.html",
+      "split": "train",
+      "html_sha256": "4600c013a05d359400cdebcd590a5e12b3a8e8d253098f86523a93a027aed680"
+    },
+    {
+      "id": "textwrap",
+      "url": "https://docs.python.org/3.11/library/textwrap.html",
+      "split": "train",
+      "html_sha256": "132bb44591da66617783d6be0b1591a8f413607e28376825b24e5bc15ef12c06"
+    },
+    {
+      "id": "dataclasses",
+      "url": "https://docs.python.org/3.11/library/dataclasses.html",
+      "split": "train",
+      "html_sha256": "3c96216eeca33c020c21bec0580e6ff67bd69a0a974317cdd16c8203e7168dec"
+    },
+    {
+      "id": "enum",
+      "url": "https://docs.python.org/3.11/library/enum.html",
+      "split": "train",
+      "html_sha256": "02fc6e9e4850aecb34faf340b9cfdd34d4d0be7df60f12125290d79df5d92e6a"
+    },
+    {
+      "id": "statistics",
+      "url": "https://docs.python.org/3.11/library/statistics.html",
+      "split": "validation",
+      "html_sha256": "cce349b8d6a7997c0f982ba245c59374c5ed4965eaa6702a7f54330b4942f1dc"
+    },
+    {
+      "id": "heapq",
+      "url": "https://docs.python.org/3.11/library/heapq.html",
+      "split": "validation",
+      "html_sha256": "1b40b47d5d88e9f2ebc42a5a64e6b03bc2e633b8bc72a1e3ebd4340576989ccb"
+    },
+    {
+      "id": "random",
+      "url": "https://docs.python.org/3.11/library/random.html",
+      "split": "validation",
+      "html_sha256": "b526b8b4b21510da6b9cea0d67a8584e1baf9617738c8a8e9e8ee628ad6f1106"
+    },
+    {
+      "id": "fractions",
+      "url": "https://docs.python.org/3.11/library/fractions.html",
+      "split": "test",
+      "html_sha256": "c4b548192e974df9083d9793d4c771382c205c42478364ee9cd47b94908fa618"
+    },
+    {
+      "id": "zipfile",
+      "url": "https://docs.python.org/3.11/library/zipfile.html",
+      "split": "test",
+      "html_sha256": "f03cafc50933718c0370488167ae7e71a68e6e76aef0c68e8f346069837bc66a"
+    },
+    {
+      "id": "tempfile",
+      "url": "https://docs.python.org/3.11/library/tempfile.html",
+      "split": "test",
+      "html_sha256": "c494eed8072c1699fe2c0a8de67d6a33b02f9e2a9cf439c3254c0757964695ce"
+    },
+    {
+      "id": "uuid",
+      "url": "https://docs.python.org/3.11/library/uuid.html",
+      "split": "test",
+      "html_sha256": "4d105e60443da07ad65f1f87dde86134e09af09143a3adb3a97e843974177874"
+    }
+  ],
+  "counts": {
+    "train": 754,
+    "validation": 15,
+    "test": 20
+  },
+  "refusal_counts": {
+    "train": 26,
+    "validation": 3,
+    "test": 4
+  },
+  "catalog_facts": 91,
+  "effective_unique_train_facts": 91,
+  "source_split_policy": "New validation/test pages disjoint from training and v2 source inventory; v2 validation/test sources excluded from v3 training.",
+  "split_sha256": {
+    "train": "d912a7660684be95542e5c746676ded32f039d8de39155a6d73f22aeb673e804",
+    "validation": "4054724baf2139aa92a06ab3da77a464ad396f075705a836af74993a1280f79b",
+    "test": "32b28207296d832ebc8353ca05a0169cb3fac3855c36c8e400ba9664924cf872"
+  },
+  "note": "Synthetic project-authored QA, context variants are augmentation rather than independent facts. Fresh final test remains unused until configuration is frozen."
+}

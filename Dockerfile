@@ -9,6 +9,7 @@ COPY inference inference
 COPY model model
 COPY tokenizer tokenizer
 COPY data/*.py data/
+COPY data/technical_catalog.json data/
 COPY configs configs
 RUN useradd --create-home minigpt
 USER minigpt

@@ -1,0 +1,639 @@
+[
+  {
+    "id": "python_functions:0",
+    "question": "What does len return?",
+    "answer": "The number of items in an object.",
+    "source_url": "https://docs.python.org/3.11/library/functions.html",
+    "source_title": "python_functions official documentation"
+  },
+  {
+    "id": "python_functions:1",
+    "question": "Which function converts a string to an integer?",
+    "answer": "Use int() to convert a numeric string to an integer.",
+    "source_url": "https://docs.python.org/3.11/library/functions.html",
+    "source_title": "python_functions official documentation"
+  },
+  {
+    "id": "python_functions:2",
+    "question": "Which function opens a file?",
+    "answer": "Use open() to open a file.",
+    "source_url": "https://docs.python.org/3.11/library/functions.html",
+    "source_title": "python_functions official documentation"
+  },
+  {
+    "id": "python_json:0",
+    "question": "How do I parse a JSON string in Python?",
+    "answer": "Use json.loads() to parse a JSON string.",
+    "source_url": "https://docs.python.org/3.11/library/json.html",
+    "source_title": "python_json official documentation"
+  },
+  {
+    "id": "python_json:1",
+    "question": "How do I turn a Python object into a JSON string?",
+    "answer": "Use json.dumps() to create a JSON string.",
+    "source_url": "https://docs.python.org/3.11/library/json.html",
+    "source_title": "python_json official documentation"
+  },
+  {
+    "id": "python_json:2",
+    "question": "What error can invalid JSON raise?",
+    "answer": "Invalid JSON can raise json.JSONDecodeError.",
+    "source_url": "https://docs.python.org/3.11/library/json.html",
+    "source_title": "python_json official documentation"
+  },
+  {
+    "id": "python_subprocess:0",
+    "question": "How can I run an external command in Python?",
+    "answer": "Use subprocess.run() with a list of arguments.",
+    "source_url": "https://docs.python.org/3.11/library/subprocess.html",
+    "source_title": "python_subprocess official documentation"
+  },
+  {
+    "id": "python_subprocess:1",
+    "question": "What does check=True do in subprocess.run?",
+    "answer": "It raises CalledProcessError when the command exits with a nonzero status.",
+    "source_url": "https://docs.python.org/3.11/library/subprocess.html",
+    "source_title": "python_subprocess official documentation"
+  },
+  {
+    "id": "python_subprocess:2",
+    "question": "How can I limit how long a subprocess runs?",
+    "answer": "Pass a timeout in seconds to subprocess.run().",
+    "source_url": "https://docs.python.org/3.11/library/subprocess.html",
+    "source_title": "python_subprocess official documentation"
+  },
+  {
+    "id": "python_os:0",
+    "question": "How do I read an environment variable?",
+    "answer": "Use os.getenv() to read an environment variable.",
+    "source_url": "https://docs.python.org/3.11/library/os.html",
+    "source_title": "python_os official documentation"
+  },
+  {
+    "id": "python_os:1",
+    "question": "How do I find the current working directory?",
+    "answer": "Use os.getcwd() to get the current working directory.",
+    "source_url": "https://docs.python.org/3.11/library/os.html",
+    "source_title": "python_os official documentation"
+  },
+  {
+    "id": "python_os:2",
+    "question": "How do I list entries in a directory?",
+    "answer": "Use os.listdir() to list directory entries.",
+    "source_url": "https://docs.python.org/3.11/library/os.html",
+    "source_title": "python_os official documentation"
+  },
+  {
+    "id": "python_sqlite:0",
+    "question": "How do I open a SQLite database in Python?",
+    "answer": "Use sqlite3.connect() to open a database connection.",
+    "source_url": "https://docs.python.org/3.11/library/sqlite3.html",
+    "source_title": "python_sqlite official documentation"
+  },
+  {
+    "id": "python_sqlite:1",
+    "question": "How should values be passed to a SQL query?",
+    "answer": "Use parameter placeholders and pass values separately.",
+    "source_url": "https://docs.python.org/3.11/library/sqlite3.html",
+    "source_title": "python_sqlite official documentation"
+  },
+  {
+    "id": "python_sqlite:2",
+    "question": "Which connection method saves a transaction?",
+    "answer": "Use commit() to commit the pending transaction.",
+    "source_url": "https://docs.python.org/3.11/library/sqlite3.html",
+    "source_title": "python_sqlite official documentation"
+  },
+  {
+    "id": "python_exceptions:0",
+    "question": "Which error indicates that a file does not exist?",
+    "answer": "FileNotFoundError indicates that a file or directory does not exist.",
+    "source_url": "https://docs.python.org/3.11/library/exceptions.html",
+    "source_title": "python_exceptions official documentation"
+  },
+  {
+    "id": "python_exceptions:1",
+    "question": "What can cause a KeyError?",
+    "answer": "Looking up a missing key in a dictionary can raise KeyError.",
+    "source_url": "https://docs.python.org/3.11/library/exceptions.html",
+    "source_title": "python_exceptions official documentation"
+  },
+  {
+    "id": "python_exceptions:2",
+    "question": "What does a TypeError usually indicate?",
+    "answer": "An operation received an object of an inappropriate type.",
+    "source_url": "https://docs.python.org/3.11/library/exceptions.html",
+    "source_title": "python_exceptions official documentation"
+  },
+  {
+    "id": "python_io:0",
+    "question": "Does binary I/O read strings or bytes?",
+    "answer": "Binary I/O reads and writes bytes-like objects.",
+    "source_url": "https://docs.python.org/3.11/library/io.html",
+    "source_title": "python_io official documentation"
+  },
+  {
+    "id": "python_io:1",
+    "question": "Does text I/O encode and decode text?",
+    "answer": "Yes, text I/O handles encoding and decoding of strings.",
+    "source_url": "https://docs.python.org/3.11/library/io.html",
+    "source_title": "python_io official documentation"
+  },
+  {
+    "id": "python_io:2",
+    "question": "How can I specify a text file encoding?",
+    "answer": "Pass the encoding argument when opening a text file.",
+    "source_url": "https://docs.python.org/3.11/library/io.html",
+    "source_title": "python_io official documentation"
+  },
+  {
+    "id": "python_collections:0",
+    "question": "Which collection counts hashable objects?",
+    "answer": "collections.Counter counts hashable objects.",
+    "source_url": "https://docs.python.org/3.11/library/collections.html",
+    "source_title": "python_collections official documentation"
+  },
+  {
+    "id": "python_collections:1",
+    "question": "Which collection supports efficient operations at both ends?",
+    "answer": "collections.deque supports efficient appends and pops at both ends.",
+    "source_url": "https://docs.python.org/3.11/library/collections.html",
+    "source_title": "python_collections official documentation"
+  },
+  {
+    "id": "python_collections:2",
+    "question": "What does defaultdict provide?",
+    "answer": "It supplies a default value for a missing key through a factory.",
+    "source_url": "https://docs.python.org/3.11/library/collections.html",
+    "source_title": "python_collections official documentation"
+  },
+  {
+    "id": "python_logging:0",
+    "question": "How do I get a named logger?",
+    "answer": "Call logging.getLogger() with the logger name.",
+    "source_url": "https://docs.python.org/3.11/library/logging.html",
+    "source_title": "python_logging official documentation"
+  },
+  {
+    "id": "python_logging:1",
+    "question": "Which logging level is more severe: ERROR or DEBUG?",
+    "answer": "ERROR is more severe than DEBUG.",
+    "source_url": "https://docs.python.org/3.11/library/logging.html",
+    "source_title": "python_logging official documentation"
+  },
+  {
+    "id": "python_logging:2",
+    "question": "Which method logs a warning?",
+    "answer": "Use logger.warning() to log a warning.",
+    "source_url": "https://docs.python.org/3.11/library/logging.html",
+    "source_title": "python_logging official documentation"
+  },
+  {
+    "id": "python_asyncio:0",
+    "question": "How do I run a coroutine as an asyncio task?",
+    "answer": "Use asyncio.create_task() to schedule a coroutine as a task.",
+    "source_url": "https://docs.python.org/3.11/library/asyncio-task.html",
+    "source_title": "python_asyncio official documentation"
+  },
+  {
+    "id": "python_asyncio:1",
+    "question": "Does asyncio.sleep block the event loop?",
+    "answer": "No, awaiting asyncio.sleep() lets other tasks run.",
+    "source_url": "https://docs.python.org/3.11/library/asyncio-task.html",
+    "source_title": "python_asyncio official documentation"
+  },
+  {
+    "id": "python_asyncio:2",
+    "question": "Which function runs an asyncio program?",
+    "answer": "asyncio.run() runs an asyncio program.",
+    "source_url": "https://docs.python.org/3.11/library/asyncio-task.html",
+    "source_title": "python_asyncio official documentation"
+  },
+  {
+    "id": "python_contextlib:0",
+    "question": "Which decorator helps create context managers?",
+    "answer": "Use contextlib.contextmanager to create a context manager from a generator.",
+    "source_url": "https://docs.python.org/3.11/library/contextlib.html",
+    "source_title": "python_contextlib official documentation"
+  },
+  {
+    "id": "python_contextlib:1",
+    "question": "What does a context manager help manage?",
+    "answer": "It manages setup and cleanup around a with block.",
+    "source_url": "https://docs.python.org/3.11/library/contextlib.html",
+    "source_title": "python_contextlib official documentation"
+  },
+  {
+    "id": "python_contextlib:2",
+    "question": "Which class manages multiple context managers?",
+    "answer": "contextlib.ExitStack manages multiple context managers.",
+    "source_url": "https://docs.python.org/3.11/library/contextlib.html",
+    "source_title": "python_contextlib official documentation"
+  },
+  {
+    "id": "sql_select:0",
+    "question": "Which SQL command reads rows from a table?",
+    "answer": "Use SELECT to read rows from a table.",
+    "source_url": "https://www.postgresql.org/docs/18/tutorial-select.html",
+    "source_title": "sql_select official documentation"
+  },
+  {
+    "id": "sql_select:1",
+    "question": "Which SQL clause filters rows?",
+    "answer": "Use WHERE to filter rows.",
+    "source_url": "https://www.postgresql.org/docs/18/tutorial-select.html",
+    "source_title": "sql_select official documentation"
+  },
+  {
+    "id": "sql_select:2",
+    "question": "Which SQL clause sorts results?",
+    "answer": "Use ORDER BY to sort results.",
+    "source_url": "https://www.postgresql.org/docs/18/tutorial-select.html",
+    "source_title": "sql_select official documentation"
+  },
+  {
+    "id": "sql_joins:0",
+    "question": "What does a SQL join combine?",
+    "answer": "A join combines rows from multiple tables using a matching condition.",
+    "source_url": "https://www.postgresql.org/docs/18/tutorial-join.html",
+    "source_title": "sql_joins official documentation"
+  },
+  {
+    "id": "sql_joins:1",
+    "question": "What does an inner join return?",
+    "answer": "An inner join returns rows that satisfy the join condition.",
+    "source_url": "https://www.postgresql.org/docs/18/tutorial-join.html",
+    "source_title": "sql_joins official documentation"
+  },
+  {
+    "id": "sql_joins:2",
+    "question": "Does a left outer join keep unmatched left rows?",
+    "answer": "Yes, it keeps left rows and fills unmatched right columns with nulls.",
+    "source_url": "https://www.postgresql.org/docs/18/tutorial-join.html",
+    "source_title": "sql_joins official documentation"
+  },
+  {
+    "id": "math:0",
+    "question": "Which function computes a square root?",
+    "answer": "math.sqrt()",
+    "source_url": "https://docs.python.org/3.11/library/math.html",
+    "source_title": "math official documentation"
+  },
+  {
+    "id": "math:1",
+    "question": "Which function rounds up to an integer?",
+    "answer": "math.ceil()",
+    "source_url": "https://docs.python.org/3.11/library/math.html",
+    "source_title": "math official documentation"
+  },
+  {
+    "id": "math:2",
+    "question": "Which function computes a greatest common divisor?",
+    "answer": "math.gcd()",
+    "source_url": "https://docs.python.org/3.11/library/math.html",
+    "source_title": "math official documentation"
+  },
+  {
+    "id": "math:3",
+    "question": "Which constant represents pi?",
+    "answer": "math.pi",
+    "source_url": "https://docs.python.org/3.11/library/math.html",
+    "source_title": "math official documentation"
+  },
+  {
+    "id": "datetime:0",
+    "question": "Which class represents a calendar date?",
+    "answer": "datetime.date",
+    "source_url": "https://docs.python.org/3.11/library/datetime.html",
+    "source_title": "datetime official documentation"
+  },
+  {
+    "id": "datetime:1",
+    "question": "Which class represents a duration?",
+    "answer": "datetime.timedelta",
+    "source_url": "https://docs.python.org/3.11/library/datetime.html",
+    "source_title": "datetime official documentation"
+  },
+  {
+    "id": "datetime:2",
+    "question": "Which method formats a datetime as ISO text?",
+    "answer": "datetime.isoformat()",
+    "source_url": "https://docs.python.org/3.11/library/datetime.html",
+    "source_title": "datetime official documentation"
+  },
+  {
+    "id": "datetime:3",
+    "question": "Which class represents a date and time?",
+    "answer": "datetime.datetime",
+    "source_url": "https://docs.python.org/3.11/library/datetime.html",
+    "source_title": "datetime official documentation"
+  },
+  {
+    "id": "time:0",
+    "question": "Which clock is suitable for elapsed-time measurements?",
+    "answer": "time.perf_counter()",
+    "source_url": "https://docs.python.org/3.11/library/time.html",
+    "source_title": "time official documentation"
+  },
+  {
+    "id": "time:1",
+    "question": "Which function pauses the calling thread?",
+    "answer": "time.sleep()",
+    "source_url": "https://docs.python.org/3.11/library/time.html",
+    "source_title": "time official documentation"
+  },
+  {
+    "id": "time:2",
+    "question": "Which clock does not go backwards?",
+    "answer": "time.monotonic()",
+    "source_url": "https://docs.python.org/3.11/library/time.html",
+    "source_title": "time official documentation"
+  },
+  {
+    "id": "time:3",
+    "question": "Which function returns seconds since the epoch?",
+    "answer": "time.time()",
+    "source_url": "https://docs.python.org/3.11/library/time.html",
+    "source_title": "time official documentation"
+  },
+  {
+    "id": "re:0",
+    "question": "Which function searches anywhere in a string?",
+    "answer": "re.search()",
+    "source_url": "https://docs.python.org/3.11/library/re.html",
+    "source_title": "re official documentation"
+  },
+  {
+    "id": "re:1",
+    "question": "Which function requires the whole string to match?",
+    "answer": "re.fullmatch()",
+    "source_url": "https://docs.python.org/3.11/library/re.html",
+    "source_title": "re official documentation"
+  },
+  {
+    "id": "re:2",
+    "question": "Which function replaces pattern matches?",
+    "answer": "re.sub()",
+    "source_url": "https://docs.python.org/3.11/library/re.html",
+    "source_title": "re official documentation"
+  },
+  {
+    "id": "re:3",
+    "question": "Which function compiles a regular expression?",
+    "answer": "re.compile()",
+    "source_url": "https://docs.python.org/3.11/library/re.html",
+    "source_title": "re official documentation"
+  },
+  {
+    "id": "hashlib:0",
+    "question": "Which constructor creates a SHA-256 hash?",
+    "answer": "hashlib.sha256()",
+    "source_url": "https://docs.python.org/3.11/library/hashlib.html",
+    "source_title": "hashlib official documentation"
+  },
+  {
+    "id": "hashlib:1",
+    "question": "Which method returns a hexadecimal hash digest?",
+    "answer": "hexdigest()",
+    "source_url": "https://docs.python.org/3.11/library/hashlib.html",
+    "source_title": "hashlib official documentation"
+  },
+  {
+    "id": "hashlib:2",
+    "question": "Which method adds bytes to a hash?",
+    "answer": "update()",
+    "source_url": "https://docs.python.org/3.11/library/hashlib.html",
+    "source_title": "hashlib official documentation"
+  },
+  {
+    "id": "hashlib:3",
+    "question": "Which method returns raw digest bytes?",
+    "answer": "digest()",
+    "source_url": "https://docs.python.org/3.11/library/hashlib.html",
+    "source_title": "hashlib official documentation"
+  },
+  {
+    "id": "shutil:0",
+    "question": "Which function copies file contents?",
+    "answer": "shutil.copyfile()",
+    "source_url": "https://docs.python.org/3.11/library/shutil.html",
+    "source_title": "shutil official documentation"
+  },
+  {
+    "id": "shutil:1",
+    "question": "Which function copies a directory tree?",
+    "answer": "shutil.copytree()",
+    "source_url": "https://docs.python.org/3.11/library/shutil.html",
+    "source_title": "shutil official documentation"
+  },
+  {
+    "id": "shutil:2",
+    "question": "Which function locates an executable on PATH?",
+    "answer": "shutil.which()",
+    "source_url": "https://docs.python.org/3.11/library/shutil.html",
+    "source_title": "shutil official documentation"
+  },
+  {
+    "id": "shutil:3",
+    "question": "Which function reports disk usage?",
+    "answer": "shutil.disk_usage()",
+    "source_url": "https://docs.python.org/3.11/library/shutil.html",
+    "source_title": "shutil official documentation"
+  },
+  {
+    "id": "functools:0",
+    "question": "Which decorator caches function results with an LRU policy?",
+    "answer": "functools.lru_cache()",
+    "source_url": "https://docs.python.org/3.11/library/functools.html",
+    "source_title": "functools official documentation"
+  },
+  {
+    "id": "functools:1",
+    "question": "Which function fixes some function arguments?",
+    "answer": "functools.partial()",
+    "source_url": "https://docs.python.org/3.11/library/functools.html",
+    "source_title": "functools official documentation"
+  },
+  {
+    "id": "functools:2",
+    "question": "Which decorator preserves wrapped function metadata?",
+    "answer": "functools.wraps()",
+    "source_url": "https://docs.python.org/3.11/library/functools.html",
+    "source_title": "functools official documentation"
+  },
+  {
+    "id": "functools:3",
+    "question": "Which function cumulatively applies a two-argument function?",
+    "answer": "functools.reduce()",
+    "source_url": "https://docs.python.org/3.11/library/functools.html",
+    "source_title": "functools official documentation"
+  },
+  {
+    "id": "itertools:0",
+    "question": "Which function joins several iterables in order?",
+    "answer": "itertools.chain()",
+    "source_url": "https://docs.python.org/3.11/library/itertools.html",
+    "source_title": "itertools official documentation"
+  },
+  {
+    "id": "itertools:1",
+    "question": "Which function repeats an object?",
+    "answer": "itertools.repeat()",
+    "source_url": "https://docs.python.org/3.11/library/itertools.html",
+    "source_title": "itertools official documentation"
+  },
+  {
+    "id": "itertools:2",
+    "question": "Which function generates a Cartesian product?",
+    "answer": "itertools.product()",
+    "source_url": "https://docs.python.org/3.11/library/itertools.html",
+    "source_title": "itertools official documentation"
+  },
+  {
+    "id": "itertools:3",
+    "question": "Which function selects a slice from an iterator?",
+    "answer": "itertools.islice()",
+    "source_url": "https://docs.python.org/3.11/library/itertools.html",
+    "source_title": "itertools official documentation"
+  },
+  {
+    "id": "http.client:0",
+    "question": "Which class makes HTTP connections?",
+    "answer": "http.client.HTTPConnection",
+    "source_url": "https://docs.python.org/3.11/library/http.client.html",
+    "source_title": "http.client official documentation"
+  },
+  {
+    "id": "http.client:1",
+    "question": "Which class makes HTTPS connections?",
+    "answer": "http.client.HTTPSConnection",
+    "source_url": "https://docs.python.org/3.11/library/http.client.html",
+    "source_title": "http.client official documentation"
+  },
+  {
+    "id": "http.client:2",
+    "question": "Which method sends an HTTP request?",
+    "answer": "request()",
+    "source_url": "https://docs.python.org/3.11/library/http.client.html",
+    "source_title": "http.client official documentation"
+  },
+  {
+    "id": "http.client:3",
+    "question": "Which method obtains the HTTP response?",
+    "answer": "getresponse()",
+    "source_url": "https://docs.python.org/3.11/library/http.client.html",
+    "source_title": "http.client official documentation"
+  },
+  {
+    "id": "urllib.parse:0",
+    "question": "Which function parses URL components?",
+    "answer": "urllib.parse.urlparse()",
+    "source_url": "https://docs.python.org/3.11/library/urllib.parse.html",
+    "source_title": "urllib.parse official documentation"
+  },
+  {
+    "id": "urllib.parse:1",
+    "question": "Which function encodes a mapping as a query string?",
+    "answer": "urllib.parse.urlencode()",
+    "source_url": "https://docs.python.org/3.11/library/urllib.parse.html",
+    "source_title": "urllib.parse official documentation"
+  },
+  {
+    "id": "urllib.parse:2",
+    "question": "Which function parses a query string into lists?",
+    "answer": "urllib.parse.parse_qs()",
+    "source_url": "https://docs.python.org/3.11/library/urllib.parse.html",
+    "source_title": "urllib.parse official documentation"
+  },
+  {
+    "id": "urllib.parse:3",
+    "question": "Which function joins a base URL and relative URL?",
+    "answer": "urllib.parse.urljoin()",
+    "source_url": "https://docs.python.org/3.11/library/urllib.parse.html",
+    "source_title": "urllib.parse official documentation"
+  },
+  {
+    "id": "textwrap:0",
+    "question": "Which function removes common leading whitespace?",
+    "answer": "textwrap.dedent()",
+    "source_url": "https://docs.python.org/3.11/library/textwrap.html",
+    "source_title": "textwrap official documentation"
+  },
+  {
+    "id": "textwrap:1",
+    "question": "Which function wraps text into a list of lines?",
+    "answer": "textwrap.wrap()",
+    "source_url": "https://docs.python.org/3.11/library/textwrap.html",
+    "source_title": "textwrap official documentation"
+  },
+  {
+    "id": "textwrap:2",
+    "question": "Which function wraps text into one newline-separated string?",
+    "answer": "textwrap.fill()",
+    "source_url": "https://docs.python.org/3.11/library/textwrap.html",
+    "source_title": "textwrap official documentation"
+  },
+  {
+    "id": "textwrap:3",
+    "question": "Which function prefixes selected lines?",
+    "answer": "textwrap.indent()",
+    "source_url": "https://docs.python.org/3.11/library/textwrap.html",
+    "source_title": "textwrap official documentation"
+  },
+  {
+    "id": "dataclasses:0",
+    "question": "Which decorator generates data-class methods?",
+    "answer": "dataclasses.dataclass",
+    "source_url": "https://docs.python.org/3.11/library/dataclasses.html",
+    "source_title": "dataclasses official documentation"
+  },
+  {
+    "id": "dataclasses:1",
+    "question": "Which function converts a dataclass instance into a dictionary?",
+    "answer": "dataclasses.asdict()",
+    "source_url": "https://docs.python.org/3.11/library/dataclasses.html",
+    "source_title": "dataclasses official documentation"
+  },
+  {
+    "id": "dataclasses:2",
+    "question": "Which function returns dataclass field descriptions?",
+    "answer": "dataclasses.fields()",
+    "source_url": "https://docs.python.org/3.11/library/dataclasses.html",
+    "source_title": "dataclasses official documentation"
+  },
+  {
+    "id": "dataclasses:3",
+    "question": "Which function makes a changed copy of a dataclass instance?",
+    "answer": "dataclasses.replace()",
+    "source_url": "https://docs.python.org/3.11/library/dataclasses.html",
+    "source_title": "dataclasses official documentation"
+  },
+  {
+    "id": "enum:0",
+    "question": "Which base class defines enumerated constants?",
+    "answer": "enum.Enum",
+    "source_url": "https://docs.python.org/3.11/library/enum.html",
+    "source_title": "enum official documentation"
+  },
+  {
+    "id": "enum:1",
+    "question": "Which base class defines integer-valued enumeration members?",
+    "answer": "enum.IntEnum",
+    "source_url": "https://docs.python.org/3.11/library/enum.html",
+    "source_title": "enum official documentation"
+  },
+  {
+    "id": "enum:2",
+    "question": "Which helper assigns automatic enumeration values?",
+    "answer": "enum.auto()",
+    "source_url": "https://docs.python.org/3.11/library/enum.html",
+    "source_title": "enum official documentation"
+  },
+  {
+    "id": "enum:3",
+    "question": "Which decorator rejects duplicate enumeration values?",
+    "answer": "enum.unique",
+    "source_url": "https://docs.python.org/3.11/library/enum.html",
+    "source_title": "enum official documentation"
+  }
+]

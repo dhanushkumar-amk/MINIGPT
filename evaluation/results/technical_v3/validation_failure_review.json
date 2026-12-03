@@ -1,0 +1,169 @@
+{
+  "scope": "v2 validation only; fresh v3 test outputs were not reviewed",
+  "answerable_examples": 9,
+  "exact_matches": 0,
+  "refusal_like_on_answerable": 2,
+  "findings": [
+    "Malformed technical API names and words",
+    "Refusal wording used on answerable references",
+    "Long templates and short context compete with answer tokens"
+  ],
+  "changes": [
+    "Short extractive answers",
+    "91 distinct training facts across 26 source groups",
+    "Reduced training refusal proportion",
+    "Fresh disjoint validation/test source pages"
+  ],
+  "examples": [
+    {
+      "id": "python_csv:0:0",
+      "answerable": true,
+      "generated": "U the doccent does not provide enough in the SE to reat the SS SSS SS SS S SS",
+      "reference": "Use the csv module to read CSV files.",
+      "exact_match": false,
+      "overlap_precision": 0.21052631578947367,
+      "overlap_f1": 0.22857142857142856,
+      "repeated_trigram_rate": 0.0
+    },
+    {
+      "id": "python_csv:1:0",
+      "answerable": true,
+      "generated": "Use SEE and SEEEE are not able to reat the SE SS SS SS SSS SS S",
+      "reference": "csv.DictReader returns each row as a dictionary.",
+      "exact_match": false,
+      "overlap_precision": 0.0,
+      "overlap_f1": 0.0,
+      "repeated_trigram_rate": 0.0
+    },
+    {
+      "id": "python_csv:2:0",
+      "answerable": true,
+      "generated": "Use taty in the SEE and the SS SS SS SS SS SS SS SS is the S",
+      "reference": "Open the file with newline=\"\" for the csv module.",
+      "exact_match": false,
+      "overlap_precision": 0.16666666666666666,
+      "overlap_f1": 0.1904761904761905,
+      "repeated_trigram_rate": 0.3125
+    },
+    {
+      "id": "python_csv:unanswerable:0",
+      "answerable": false,
+      "generated": "The document does not provide enough infora to answer.",
+      "reference": "The documentation does not provide enough information to answer.",
+      "exact_match": false,
+      "overlap_precision": 0.7777777777777778,
+      "overlap_f1": 0.7777777777777778,
+      "repeated_trigram_rate": 0.0
+    },
+    {
+      "id": "python_csv:unanswerable:1",
+      "answerable": false,
+      "generated": "The document does not provide enough infora to answer.",
+      "reference": "The documentation does not provide enough information to answer.",
+      "exact_match": false,
+      "overlap_precision": 0.7777777777777778,
+      "overlap_f1": 0.7777777777777778,
+      "repeated_trigram_rate": 0.0
+    },
+    {
+      "id": "python_socket:0:0",
+      "answerable": true,
+      "generated": "U a few time in the ",
+      "reference": "SOCK_STREAM is commonly used for TCP connections.",
+      "exact_match": false,
+      "overlap_precision": 0.0,
+      "overlap_f1": 0.0,
+      "repeated_trigram_rate": 0.0
+    },
+    {
+      "id": "python_socket:1:0",
+      "answerable": true,
+      "generated": "The do not provide enough infora dation to answer.",
+      "reference": "Use socket.settimeout() to set a timeout in seconds.",
+      "exact_match": false,
+      "overlap_precision": 0.1111111111111111,
+      "overlap_f1": 0.1111111111111111,
+      "repeated_trigram_rate": 0.0
+    },
+    {
+      "id": "python_socket:2:0",
+      "answerable": true,
+      "generated": "Use SEE to open a conat the Saty SEE and SS SE are in the SE and SE ",
+      "reference": "Use listen() on a bound stream socket.",
+      "exact_match": false,
+      "overlap_precision": 0.1111111111111111,
+      "overlap_f1": 0.16,
+      "repeated_trigram_rate": 0.0
+    },
+    {
+      "id": "python_socket:unanswerable:0",
+      "answerable": false,
+      "generated": "The document does not provide enough infora conumation to answer.",
+      "reference": "The documentation does not provide enough information to answer.",
+      "exact_match": false,
+      "overlap_precision": 0.7,
+      "overlap_f1": 0.7368421052631577,
+      "repeated_trigram_rate": 0.0
+    },
+    {
+      "id": "python_socket:unanswerable:1",
+      "answerable": false,
+      "generated": "The document does not provide enough infora conumation to answer.",
+      "reference": "The documentation does not provide enough information to answer.",
+      "exact_match": false,
+      "overlap_precision": 0.7,
+      "overlap_f1": 0.7368421052631577,
+      "repeated_trigram_rate": 0.0
+    },
+    {
+      "id": "sql_aggregate:0:0",
+      "answerable": true,
+      "generated": "Use SEE to open a install the dation and the SE of the SE and SS SS SS ",
+      "reference": "COUNT(*) counts rows.",
+      "exact_match": false,
+      "overlap_precision": 0.0,
+      "overlap_f1": 0.0,
+      "repeated_trigram_rate": 0.0
+    },
+    {
+      "id": "sql_aggregate:1:0",
+      "answerable": true,
+      "generated": "U the document does not provide enough infora conument of a conumion to answer.",
+      "reference": "Use GROUP BY to form groups for aggregation.",
+      "exact_match": false,
+      "overlap_precision": 0.07142857142857142,
+      "overlap_f1": 0.09090909090909091,
+      "repeated_trigram_rate": 0.0
+    },
+    {
+      "id": "sql_aggregate:2:0",
+      "answerable": true,
+      "generated": "Use SEE and SEEE are in the ",
+      "reference": "Use HAVING to filter groups after aggregation.",
+      "exact_match": false,
+      "overlap_precision": 0.14285714285714285,
+      "overlap_f1": 0.14285714285714285,
+      "repeated_trigram_rate": 0.0
+    },
+    {
+      "id": "sql_aggregate:unanswerable:0",
+      "answerable": false,
+      "generated": "The documentation does not provide enough infora way to answer.",
+      "reference": "The documentation does not provide enough information to answer.",
+      "exact_match": false,
+      "overlap_precision": 0.8,
+      "overlap_f1": 0.8421052631578948,
+      "repeated_trigram_rate": 0.0
+    },
+    {
+      "id": "sql_aggregate:unanswerable:1",
+      "answerable": false,
+      "generated": "The documentation does not provide enough infora way to answer.",
+      "reference": "The documentation does not provide enough information to answer.",
+      "exact_match": false,
+      "overlap_precision": 0.8,
+      "overlap_f1": 0.8421052631578948,
+      "repeated_trigram_rate": 0.0
+    }
+  ]
+}

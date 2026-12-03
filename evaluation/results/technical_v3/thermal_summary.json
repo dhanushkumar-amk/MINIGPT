@@ -1,0 +1,14 @@
+{
+  "training": {
+    "samples": 84,
+    "minimum_c": 41.0,
+    "maximum_c": 47.0,
+    "maximum_observed_gpu_memory_mib": 1277.0
+  },
+  "evaluation": {
+    "samples": 11,
+    "minimum_c": 45.0,
+    "maximum_c": 47.0,
+    "maximum_observed_gpu_memory_mib": 976.0
+  }
+}

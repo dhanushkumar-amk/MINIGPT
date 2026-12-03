@@ -1,0 +1,133 @@
+{
+  "experiment_id": "20261203T062059Z-51b6a69923",
+  "run_type": "sft",
+  "output_dir": "experiments\\technical_v3_full",
+  "stage": "sft",
+  "model": "minigpt-medium",
+  "model_config": {
+    "name": "minigpt-medium",
+    "vocab_size": 8192,
+    "context_length": 256,
+    "hidden_size": 384,
+    "num_layers": 6,
+    "num_heads": 6,
+    "intermediate_size": 1536,
+    "dropout": 0.1,
+    "bias": true,
+    "tie_embeddings": true,
+    "activation": "gelu",
+    "normalization": "layernorm",
+    "positional_encoding": "learned",
+    "feedforward_type": "mlp",
+    "attention_backend": "manual",
+    "num_kv_heads": null
+  },
+  "training_config": {
+    "seed": 73,
+    "device": "cuda",
+    "cpu_threads": 4,
+    "gpu_memory_fraction": 0.35,
+    "batch_size": 1,
+    "gradient_accumulation_steps": 4,
+    "epochs": 8,
+    "learning_rate": 0.0001,
+    "min_learning_rate": 1e-06,
+    "weight_decay": 0.01,
+    "warmup_steps": 16,
+    "max_grad_norm": 1.0,
+    "precision": "bf16",
+    "early_stopping_patience": 3,
+    "early_stopping_min_delta": 0.01,
+    "thermal": {
+      "pause_c": 62,
+      "resume_c": 52,
+      "stop_c": 72,
+      "poll_seconds": 2.0,
+      "batch_delay_seconds": 0.1,
+      "max_cooldown_seconds": 300
+    },
+    "max_steps_per_epoch": 256
+  },
+  "dataset_config": {
+    "dataset_path": "data/processed/technical_v3/train.jsonl",
+    "tokenizer_path": "tokenizer/tokenizer.json",
+    "pretrained_checkpoint": "experiments/technical_v2_full/best_checkpoint.pt",
+    "seed": 73,
+    "validation_dataset_path": "data/processed/technical_v3/validation.jsonl",
+    "split_method": "explicit train and validation JSONL files",
+    "validation_fraction": null,
+    "training_examples": 754,
+    "validation_examples": 15
+  },
+  "seed": 73,
+  "training_examples": 754,
+  "validation_examples": 15,
+  "prompt_loss_masking": true,
+  "fine_tuning_method": "full_sft",
+  "lora_rank": null,
+  "lora_alpha": null,
+  "parameter_counts": {
+    "trainable_parameters": 13891584,
+    "total_parameters": 13891584,
+    "trainable_fraction": 1.0
+  },
+  "pretrained_checkpoint": "experiments/technical_v2_full/best_checkpoint.pt",
+  "metrics": [
+    {
+      "epoch": 1,
+      "train_loss": 3.9242016804588844,
+      "validation_loss": 4.4387797026117894,
+      "learning_rate": 9.782280327576006e-05,
+      "tokens_per_second": 119.00063966529038,
+      "train_duration_seconds": 33.25192209999659,
+      "epoch_duration_seconds": 35.03283559999545,
+      "peak_gpu_memory_mb": 315.3623046875
+    },
+    {
+      "epoch": 2,
+      "train_loss": 2.8909480201196147,
+      "validation_loss": 4.141838941604468,
+      "learning_rate": 8.826199445951673e-05,
+      "tokens_per_second": 121.28457662620767,
+      "train_duration_seconds": 33.846018300013384,
+      "epoch_duration_seconds": 35.52688310001395,
+      "peak_gpu_memory_mb": 317.748046875
+    },
+    {
+      "epoch": 3,
+      "train_loss": 2.2878783402702845,
+      "validation_loss": 4.317173137786282,
+      "learning_rate": 7.258055630610548e-05,
+      "tokens_per_second": 113.68102316778129,
+      "train_duration_seconds": 33.56760780001059,
+      "epoch_duration_seconds": 35.32534250000026,
+      "peak_gpu_memory_mb": 318.8291015625
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.850307357773753,
+      "validation_loss": 4.335916829242069,
+      "learning_rate": 5.332020494531523e-05,
+      "tokens_per_second": 112.67991298217285,
+      "train_duration_seconds": 33.51085300001432,
+      "epoch_duration_seconds": 35.237108300003456,
+      "peak_gpu_memory_mb": 316.42041015625
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.5213924020197322,
+      "validation_loss": 4.386843609202439,
+      "learning_rate": 3.36027424236294e-05,
+      "tokens_per_second": 118.63935249692234,
+      "train_duration_seconds": 33.34475379998912,
+      "epoch_duration_seconds": 35.07493339999928,
+      "peak_gpu_memory_mb": 313.83642578125
+    }
+  ],
+  "completed_epochs": 5,
+  "stopped_early": true,
+  "best_epoch": 2,
+  "best_checkpoint": "experiments\\technical_v3_full\\best_checkpoint.pt",
+  "checkpoint": "experiments\\technical_v3_full\\minigpt-medium_sft_checkpoint.pt",
+  "sample_generation": "experiments\\technical_v3_full\\samples.json"
+}

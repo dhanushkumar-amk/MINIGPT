@@ -572,3 +572,21 @@ Training used BF16, small batches, four CPU threads, a 100-ms batch delay, a GPU
 allocation cap and temperature-triggered pause/stop controls. Sampled GPU temperature
 was 39-48 C across this cycle; CPU temperature was not measured. Raw thermal samples,
 configs, split/source hashes and per-example generations are saved with the report.
+
+## Source-backed technical demo and v3 research model
+
+The [v3 report](evaluation/results/technical_v3/report.md) records a validation-failure
+review, 754 augmented training examples from 91 distinct facts, reduced refusal
+frequency, fresh source-held-out evaluation and temperature-monitored training.
+The checkpoint remains experimental: fresh answerable exact match was zero.
+
+The playground's **Use source-backed technical catalog** option returns concise
+authored answers and official documentation links from a finite 91-fact catalog.
+Unsupported questions get an explicit catalog miss. Uncheck it to inspect raw
+model generation. These lookup answers are separate from model accuracy.
+Native `/generate`, `/chat` and `/generate/stream` requests enable it with
+`use_technical_retrieval: true`; `/model` reports availability. The catalog ships
+with Docker, and `MINIGPT_TECHNICAL_CATALOG` can override its path.
+
+The prepared v3 Hub package uses custom MiniGPT safetensors and includes its
+limitations in the [research model card](docs/technical_v3_model_card.md).

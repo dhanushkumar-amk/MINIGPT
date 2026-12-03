@@ -25,6 +25,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from fastapi.middleware.cors import CORSMiddleware
 
 from data.techqa_retrieval import TechQARetriever
+from data.technical_retrieval import TechnicalRetriever
 from inference.scheduler import Scheduler, QueueFull
 from inference.runtime import configure_inference
 from inference.generation import generate_tokens
@@ -43,6 +44,7 @@ class GenerationRequest(BaseModel):
     repetition_penalty: float = Field(default=1.0, gt=0.0, le=5.0)
     seed: int | None = None
     use_techqa_retrieval: bool = False
+    use_technical_retrieval: bool = False
 
 
 class ChatRequest(GenerationRequest):
@@ -147,6 +149,8 @@ def create_app(
         app.state.techqa_retriever = (
             TechQARetriever.load(techqa_path) if techqa_path.is_file() else None
         )
+        catalog_path = Path(os.getenv('MINIGPT_TECHNICAL_CATALOG', 'data/technical_catalog.json'))
+        app.state.technical_retriever = TechnicalRetriever.load(catalog_path) if catalog_path.is_file() else None
         app.state.max_context_tokens = min(max_context_tokens or config.context_length, config.context_length)
         app.state.max_generation_tokens = max_generation_tokens
         try:
@@ -274,6 +278,12 @@ def create_app(
     async def metrics():
         return Response(generate_latest(telemetry.registry), media_type=CONTENT_TYPE_LATEST)
 
+    def technical_lookup(request, query):
+        retriever = request.app.state.technical_retriever
+        if retriever is None:
+            raise HTTPException(503, detail='Technical answer catalog is unavailable')
+        return retriever.search(query)
+
     @app.get("/model")
     async def model_info(request: Request) -> dict[str, Any]:
         model, _ = runtime(request)
@@ -288,6 +298,7 @@ def create_app(
             "checkpoint": request.app.state.checkpoint,
             "checkpoint_metadata": request.app.state.model_info,
             "techqa_retrieval_available": request.app.state.techqa_retriever is not None,
+            "technical_retrieval_available": request.app.state.technical_retriever is not None,
         }
 
     @app.get("/dashboard/data")
@@ -335,17 +346,20 @@ def create_app(
             if body.use_techqa_retrieval and retriever is not None
             else None
         )
+        if body.use_technical_retrieval:
+            generation_options(request, body)
+            retrieval = technical_lookup(request, _last_user_text(body.prompt))
         if retrieval is not None:
             return {
                 "text": retrieval["answer"],
-                "retrieval": {"matched": True, **retrieval},
+                "retrieval": {"matched": not retrieval.get("abstained", False), **retrieval},
                 "metrics": {
                     "prompt_tokens": prompt_tokens,
                     "generated_tokens": 0,
                     "retrieved_tokens": len(tokenizer.encode(retrieval["answer"])),
                     "elapsed_seconds": 0.0,
                     "tokens_per_second": 0.0,
-                    "finish_reason": "retrieval",
+                    "finish_reason": "retrieval_abstention" if retrieval.get("abstained", False) else "retrieval",
                 },
             }
         options = generation_options(request, body)
@@ -385,18 +399,21 @@ def create_app(
             if body.use_techqa_retrieval and retriever is not None
             else None
         )
+        if body.use_technical_retrieval:
+            generation_options(request, body)
+            retrieval = technical_lookup(request, body.messages[-1].content)
         if retrieval is not None:
             return {
                 "role": "assistant",
                 "content": retrieval["answer"],
-                "retrieval": {"matched": True, **retrieval},
+                "retrieval": {"matched": not retrieval.get("abstained", False), **retrieval},
                 "metrics": {
                     "prompt_tokens": prompt_tokens,
                     "generated_tokens": 0,
                     "retrieved_tokens": len(tokenizer.encode(retrieval["answer"])),
                     "elapsed_seconds": 0.0,
                     "tokens_per_second": 0.0,
-                    "finish_reason": "retrieval",
+                    "finish_reason": "retrieval_abstention" if retrieval.get("abstained", False) else "retrieval",
                 },
             }
         options = generation_options(request, body)
@@ -428,6 +445,9 @@ def create_app(
             else None
         )
 
+        if body.use_technical_retrieval:
+            retrieval = technical_lookup(request, _last_user_text(body.prompt))
+
         job = None if retrieval is not None else submit(request, input_ids, options)
 
         async def events() -> AsyncIterator[str]:
@@ -435,21 +455,21 @@ def create_app(
             if retrieval is not None:
                 answer = retrieval["answer"]
                 yield "data: " + json.dumps(
-                    {"text": answer, "retrieval": {"matched": True, **retrieval}},
+                    {"text": answer, "retrieval": {"matched": not retrieval.get("abstained", False), **retrieval}},
                     ensure_ascii=False,
                 ) + "\n\n"
                 elapsed = time.perf_counter() - started
                 yield "data: " + json.dumps(
                     {
                         "done": True,
-                        "retrieval": {"matched": True, **retrieval},
+                        "retrieval": {"matched": not retrieval.get("abstained", False), **retrieval},
                         "metrics": {
                             "prompt_tokens": prompt_tokens,
                             "generated_tokens": 0,
                             "retrieved_tokens": len(tokenizer.encode(answer)),
                             "elapsed_seconds": elapsed,
                             "tokens_per_second": 0.0,
-                            "finish_reason": "retrieval",
+                            "finish_reason": "retrieval_abstention" if retrieval.get("abstained", False) else "retrieval",
                         },
                     },
                     ensure_ascii=False,

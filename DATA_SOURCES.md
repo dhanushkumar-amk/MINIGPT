@@ -49,3 +49,25 @@ New validation/test source pages are excluded from continued pretraining and SFT
 General-text replay uses 128 TinyStories training documents, alongside 32 documents
 from the existing leakage-aware technical training partition. The QA set is small
 and synthetic, with no claim of independent expert annotation or broad coverage.
+
+## Technical v3 follow-up (2026-12-03)
+
+`data/technical_v3_seed.py` adds short project-authored Python API questions tied to
+20 additional Python 3.11 documentation pages. Thirteen new training groups join
+13 retained v2 training groups. New validation pages are statistics, heapq and random;
+new final test pages are fractions, zipfile, tempfile and uuid. Neither fresh set
+was included in v2 or v3 training. Existing v2 validation/test groups were excluded
+from the new training collection. No new raw-document pretraining was performed
+in this cycle; adaptation starts from the v2 full-SFT best checkpoint.
+
+The 754 augmented training examples represent 91 distinct authored factual pairs,
+not 754 independent annotations. Training has 26 refusal examples (3.4%); validation
+has 15 examples and fresh test has 20. Prompt/reference variants are source-grouped.
+The train-only attributed demo catalog is `data/technical_catalog.json` and contains
+those same 91 factual pairs. It excludes all held-out source groups. Generated source
+manifests retain URLs and hashes under `evaluation/results/technical_v3/`.
+
+Python documentation source terms and local raw-copy treatment are as above. The
+finite catalog is an authored question/answer collection with official reference
+links; it does not contain downloaded source pages. Its closed-catalog lookup
+checks do not measure the language model's generated-answer accuracy.

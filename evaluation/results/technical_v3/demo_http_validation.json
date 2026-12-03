@@ -1,0 +1,72 @@
+{
+  "transport": "Real loopback HTTP/Uvicorn, CPU serving, temporary process",
+  "success": true,
+  "positive": {
+    "text": "Use json.loads() to parse a JSON string.",
+    "retrieval": {
+      "matched": true,
+      "answer": "Use json.loads() to parse a JSON string.",
+      "source_id": "python_json:0",
+      "source_title": "python_json official documentation",
+      "matched_question": "How do I parse a JSON string in Python?",
+      "term_coverage": 1.0,
+      "bm25_score": 14.825438292874116,
+      "source_url": "https://docs.python.org/3.11/library/json.html",
+      "abstained": false,
+      "answer_kind": "catalog_lookup"
+    },
+    "metrics": {
+      "prompt_tokens": 25,
+      "generated_tokens": 0,
+      "retrieved_tokens": 23,
+      "elapsed_seconds": 0.0,
+      "tokens_per_second": 0.0,
+      "finish_reason": "retrieval"
+    }
+  },
+  "negative": {
+    "text": "No sufficiently matching answer was found in the technical catalog.",
+    "retrieval": {
+      "matched": false,
+      "answer": "No sufficiently matching answer was found in the technical catalog.",
+      "source_id": "",
+      "source_title": "Technical catalog",
+      "source_url": null,
+      "matched_question": "",
+      "term_coverage": 0.0,
+      "bm25_score": 0.0,
+      "abstained": true
+    },
+    "metrics": {
+      "prompt_tokens": 20,
+      "generated_tokens": 0,
+      "retrieved_tokens": 28,
+      "elapsed_seconds": 0.0,
+      "tokens_per_second": 0.0,
+      "finish_reason": "retrieval_abstention"
+    }
+  },
+  "stream_completion": {
+    "done": true,
+    "retrieval": {
+      "matched": true,
+      "answer": "Use json.loads() to parse a JSON string.",
+      "source_id": "python_json:0",
+      "source_title": "python_json official documentation",
+      "matched_question": "How do I parse a JSON string in Python?",
+      "term_coverage": 1.0,
+      "bm25_score": 8.89673783910307,
+      "source_url": "https://docs.python.org/3.11/library/json.html",
+      "abstained": false,
+      "answer_kind": "catalog_lookup"
+    },
+    "metrics": {
+      "prompt_tokens": 5,
+      "generated_tokens": 0,
+      "retrieved_tokens": 23,
+      "elapsed_seconds": 0.0001897999900393188,
+      "tokens_per_second": 0.0,
+      "finish_reason": "retrieval"
+    }
+  }
+}

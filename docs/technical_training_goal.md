@@ -64,3 +64,7 @@ Run sequentially and choose fresh output directories when repeating completed ru
 Old checkpoints and raw data are local prerequisites. The QA seed definitions,
 preparation/evaluation code and config files are tracked; raw source documents and
 checkpoints remain in ignored directories.
+
+## Answer-focused v3 follow-up
+
+A later run expanded short-answer data and reduced refusal frequency. See the [v3 report](../evaluation/results/technical_v3/report.md). The model still failed exact answer generation on the fresh test set. A separate finite, attributed technical catalog now supplies source-backed demo answers and abstains on weak matches. That lookup behavior does not satisfy or replace the model-quality goal above.

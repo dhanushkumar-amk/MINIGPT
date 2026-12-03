@@ -1,0 +1,1187 @@
+{
+  "training_seed": 73,
+  "decoding_seed": 42,
+  "protocol": "All validation choices frozen before either fresh test evaluation. Exact/lexical QA measures are not expert semantic grades.",
+  "models": {
+    "v2_baseline": {
+      "checkpoint": "experiments/technical_v2_full/best_checkpoint.pt",
+      "validation_candidates": [
+        {
+          "settings": {
+            "temperature": 0.0,
+            "top_k": null,
+            "top_p": 1.0,
+            "repetition_penalty": 1.0
+          },
+          "examples": 15,
+          "answer_tokens": 157,
+          "loss": 5.986348048896547,
+          "perplexity": 397.9586275081241,
+          "exact_match_rate": 0.0,
+          "mean_overlap_precision": 0.04026936026936027,
+          "mean_overlap_f1": 0.05733821733821734,
+          "repeated_trigram_rate": 0.025185185185185185,
+          "exact_refusal_rate": 0.0,
+          "answerable_exact_match_rate": 0.0,
+          "answerable_overlap_f1": 0.0,
+          "results": [
+            {
+              "id": "statistics:0:0",
+              "answerable": true,
+              "generated": "Use a in a in a cum of jumation of a Sp.",
+              "reference": "statistics.mean()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.1
+            },
+            {
+              "id": "statistics:1:0",
+              "answerable": true,
+              "generated": "Use dum to answer.",
+              "reference": "statistics.median()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "statistics:2:0",
+              "answerable": true,
+              "generated": "Use a in the doccccc of a cont.",
+              "reference": "statistics.variance()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "statistics:3:0",
+              "answerable": true,
+              "generated": "Use to answer.",
+              "reference": "statistics.pstdev()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "statistics:missing",
+              "answerable": false,
+              "generated": "The document does not provide enough infora to answer.",
+              "reference": "Not in the documentation.",
+              "exact_match": false,
+              "overlap_precision": 0.2222222222222222,
+              "overlap_f1": 0.30769230769230765,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "heapq:0:0",
+              "answerable": true,
+              "generated": "The document does not provide enough infora dumion to answer.",
+              "reference": "heapq.heappush()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "heapq:1:0",
+              "answerable": true,
+              "generated": "Uit does not provide enough in a dum to answer.",
+              "reference": "heapq.heappop()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "heapq:2:0",
+              "answerable": true,
+              "generated": "The document does not provide enough infora dumion to answer.",
+              "reference": "heapq.heapify()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "heapq:3:0",
+              "answerable": true,
+              "generated": "Uit does not provide enough in a dum pumion to answer.",
+              "reference": "heapq.nlargest()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "heapq:missing",
+              "answerable": false,
+              "generated": "The document does not provide enough infora infora dumation to answer.",
+              "reference": "Not in the documentation.",
+              "exact_match": false,
+              "overlap_precision": 0.18181818181818182,
+              "overlap_f1": 0.26666666666666666,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "random:0:0",
+              "answerable": true,
+              "generated": "Use tumation to answer.",
+              "reference": "random.choice()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "random:1:0",
+              "answerable": true,
+              "generated": "Use a incall of a inccccent cument cumation to answer.",
+              "reference": "random.sample()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "random:2:0",
+              "answerable": true,
+              "generated": "Use dum to answer.",
+              "reference": "random.shuffle()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "random:3:0",
+              "answerable": true,
+              "generated": "Uit the document does not provide enough in a dat a dum of a dum of a dum of a ",
+              "reference": "random.random()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.2777777777777778
+            },
+            {
+              "id": "random:missing",
+              "answerable": false,
+              "generated": "The document does not provide enough infora infora cument time.",
+              "reference": "Not in the documentation.",
+              "exact_match": false,
+              "overlap_precision": 0.2,
+              "overlap_f1": 0.28571428571428575,
+              "repeated_trigram_rate": 0.0
+            }
+          ]
+        },
+        {
+          "settings": {
+            "temperature": 0.5,
+            "top_k": 20,
+            "top_p": 0.85,
+            "repetition_penalty": 1.2
+          },
+          "examples": 15,
+          "answer_tokens": 157,
+          "loss": 5.986348048896547,
+          "perplexity": 397.9586275081241,
+          "exact_match_rate": 0.0,
+          "mean_overlap_precision": 0.06481481481481481,
+          "mean_overlap_f1": 0.06495726495726495,
+          "repeated_trigram_rate": 0.0,
+          "exact_refusal_rate": 0.0,
+          "answerable_exact_match_rate": 0.0,
+          "answerable_overlap_f1": 0.0,
+          "results": [
+            {
+              "id": "statistics:0:0",
+              "answerable": true,
+              "generated": "The documation does not provide enough to answer.",
+              "reference": "statistics.mean()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "statistics:1:0",
+              "answerable": true,
+              "generated": "The documation does not provide enough infora to answer.",
+              "reference": "statistics.median()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "statistics:2:0",
+              "answerable": true,
+              "generated": "The documation does not provide enough to answer.",
+              "reference": "statistics.variance()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "statistics:3:0",
+              "answerable": true,
+              "generated": "Uit does not provide enough infora dliion.",
+              "reference": "statistics.pstdev()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "statistics:missing",
+              "answerable": false,
+              "generated": "The doed.",
+              "reference": "Not in the documentation.",
+              "exact_match": false,
+              "overlap_precision": 0.5,
+              "overlap_f1": 0.3333333333333333,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "heapq:0:0",
+              "answerable": true,
+              "generated": "The documation does not provide enough infora conigent to answer.",
+              "reference": "heapq.heappush()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "heapq:1:0",
+              "answerable": true,
+              "generated": "The documation does not provide enough infora conuention to answer.",
+              "reference": "heapq.heappop()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "heapq:2:0",
+              "answerable": true,
+              "generated": "The documation does not provide enough infora conuent to answer.",
+              "reference": "heapq.heapify()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "heapq:3:0",
+              "answerable": true,
+              "generated": "The documation does not provide enough infora conuention to answer.",
+              "reference": "heapq.nlargest()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "heapq:missing",
+              "answerable": false,
+              "generated": "The documation does not provide enough to answer.",
+              "reference": "Not in the documentation.",
+              "exact_match": false,
+              "overlap_precision": 0.25,
+              "overlap_f1": 0.3333333333333333,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "random:0:0",
+              "answerable": true,
+              "generated": "The documation does not provide enough inforall the dation to answer.",
+              "reference": "random.choice()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "random:1:0",
+              "answerable": true,
+              "generated": "The doed.",
+              "reference": "random.sample()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "random:2:0",
+              "answerable": true,
+              "generated": "The documation does not provide enough infora conigent to answer.",
+              "reference": "random.shuffle()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "random:3:0",
+              "answerable": true,
+              "generated": "The documpation does not provide enough for an in Saty to rein a RDMEOO COB ITL ",
+              "reference": "random.random()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "random:missing",
+              "answerable": false,
+              "generated": "The documation does not provide enough infora to answer.",
+              "reference": "Not in the documentation.",
+              "exact_match": false,
+              "overlap_precision": 0.2222222222222222,
+              "overlap_f1": 0.30769230769230765,
+              "repeated_trigram_rate": 0.0
+            }
+          ]
+        }
+      ],
+      "selected_settings": {
+        "temperature": 0.5,
+        "top_k": 20,
+        "top_p": 0.85,
+        "repetition_penalty": 1.2
+      },
+      "validation_score": 0.06495726495726495,
+      "test": {
+        "examples": 20,
+        "answer_tokens": 194,
+        "loss": 5.5018543066437715,
+        "perplexity": 245.14608708090967,
+        "exact_match_rate": 0.0,
+        "mean_overlap_precision": 0.05234487734487734,
+        "mean_overlap_f1": 0.0564957264957265,
+        "repeated_trigram_rate": 0.0,
+        "exact_refusal_rate": 0.0,
+        "answerable_exact_match_rate": 0.0,
+        "answerable_overlap_f1": 0.0,
+        "results": [
+          {
+            "id": "fractions:0:0",
+            "answerable": true,
+            "generated": "The documpation does not provide enough for an inforSuumy.",
+            "reference": "fractions.Fraction",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "fractions:1:0",
+            "answerable": true,
+            "generated": "The documation does not provide enough infora conuent to answer.",
+            "reference": "numerator",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "fractions:2:0",
+            "answerable": true,
+            "generated": "The documation does not provide enough infora conuent to answer.",
+            "reference": "denominator",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "fractions:3:0",
+            "answerable": true,
+            "generated": "The documation does not provide enough infora to answer.",
+            "reference": "limit_denominator()",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "fractions:missing",
+            "answerable": false,
+            "generated": "The documpation does not provide enough for a deatices to answer.",
+            "reference": "Not in the documentation.",
+            "exact_match": false,
+            "overlap_precision": 0.18181818181818182,
+            "overlap_f1": 0.26666666666666666,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "zipfile:0:0",
+            "answerable": true,
+            "generated": "Uit is a deaty Eatccdliion.",
+            "reference": "zipfile.ZipFile",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "zipfile:1:0",
+            "answerable": true,
+            "generated": "Uit does not provide enough infora daticion.",
+            "reference": "namelist()",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "zipfile:2:0",
+            "answerable": true,
+            "generated": "The documpation does not provide enough for an inforSur to answer.",
+            "reference": "zipfile.is_zipfile()",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "zipfile:3:0",
+            "answerable": true,
+            "generated": "The documation does not provide enough to answer.",
+            "reference": "read()",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "zipfile:missing",
+            "answerable": false,
+            "generated": "The documpation does not provide enough for a datice, or a bata corent conuumer.",
+            "reference": "Not in the documentation.",
+            "exact_match": false,
+            "overlap_precision": 0.14285714285714285,
+            "overlap_f1": 0.22222222222222224,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "tempfile:0:0",
+            "answerable": true,
+            "generated": "The do not provide enough for an inforfor an inforicer.",
+            "reference": "tempfile.TemporaryFile()",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "tempfile:1:0",
+            "answerable": true,
+            "generated": "Uit is a deatation of a dliion.",
+            "reference": "tempfile.TemporaryDirectory()",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "tempfile:2:0",
+            "answerable": true,
+            "generated": "The doed.",
+            "reference": "tempfile.gettempdir()",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "tempfile:3:0",
+            "answerable": true,
+            "generated": "Uit is not an AEB to dat-all the SOT PAL IR EDMEER COO MM I",
+            "reference": "tempfile.mkstemp()",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "tempfile:missing",
+            "answerable": false,
+            "generated": "The doed.",
+            "reference": "Not in the documentation.",
+            "exact_match": false,
+            "overlap_precision": 0.5,
+            "overlap_f1": 0.3333333333333333,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "uuid:0:0",
+            "answerable": true,
+            "generated": "Us to use a PEBMRLSAT MV SOT is not able to pack the RSCOE to conind",
+            "reference": "uuid.uuid4()",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "uuid:1:0",
+            "answerable": true,
+            "generated": "The documpation does not provide enough for an inforSEAPB to answer.",
+            "reference": "uuid.UUID",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "uuid:2:0",
+            "answerable": true,
+            "generated": "Us to use a PEB RLOMTE can be able to get a deatation of the CUE to conind",
+            "reference": "uuid.uuid5()",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "uuid:3:0",
+            "answerable": true,
+            "generated": "Uit is not an AEB to data conuent of a exication to open a FRSTOOPM LE",
+            "reference": "hex",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "uuid:missing",
+            "answerable": false,
+            "generated": "The documation does not provide enough infora to answer.",
+            "reference": "Not in the documentation.",
+            "exact_match": false,
+            "overlap_precision": 0.2222222222222222,
+            "overlap_f1": 0.30769230769230765,
+            "repeated_trigram_rate": 0.0
+          }
+        ]
+      }
+    },
+    "v3": {
+      "checkpoint": "experiments/technical_v3_full/best_checkpoint.pt",
+      "validation_candidates": [
+        {
+          "settings": {
+            "temperature": 0.0,
+            "top_k": null,
+            "top_p": 1.0,
+            "repetition_penalty": 1.0
+          },
+          "examples": 15,
+          "answer_tokens": 157,
+          "loss": 4.14151860802037,
+          "perplexity": 62.89826677122928,
+          "exact_match_rate": 0.0,
+          "mean_overlap_precision": 0.07519607843137255,
+          "mean_overlap_f1": 0.10011594202898551,
+          "repeated_trigram_rate": 0.05111111111111111,
+          "exact_refusal_rate": 0.0,
+          "answerable_exact_match_rate": 0.0,
+          "answerable_overlap_f1": 0.0,
+          "results": [
+            {
+              "id": "statistics:0:0",
+              "answerable": true,
+              "generated": "itertools.parp.urp.dat()",
+              "reference": "statistics.mean()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "statistics:1:0",
+              "answerable": true,
+              "generated": "itertools.dat()",
+              "reference": "statistics.median()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "statistics:2:0",
+              "answerable": true,
+              "generated": "dat()",
+              "reference": "statistics.variance()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "statistics:3:0",
+              "answerable": true,
+              "generated": "dataclum.()",
+              "reference": "statistics.pstdev()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "statistics:missing",
+              "answerable": false,
+              "generated": "Not in the documentent of the documentent of the document of the document as a num ",
+              "reference": "Not in the documentation.",
+              "exact_match": false,
+              "overlap_precision": 0.375,
+              "overlap_f1": 0.5,
+              "repeated_trigram_rate": 0.21428571428571427
+            },
+            {
+              "id": "heapq:0:0",
+              "answerable": true,
+              "generated": "iterdoescum an in the document of a () to open a file.",
+              "reference": "heapq.heappush()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "heapq:1:0",
+              "answerable": true,
+              "generated": "itertools.dat()",
+              "reference": "heapq.heappop()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "heapq:2:0",
+              "answerable": true,
+              "generated": "iterdoescum not an in the document of a () of a () to open a data dataclas",
+              "reference": "heapq.heapify()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "heapq:3:0",
+              "answerable": true,
+              "generated": "itertools.dat()",
+              "reference": "heapq.nlargest()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "heapq:missing",
+              "answerable": false,
+              "generated": "Not in the documentent of the document of the document of the document as a num as",
+              "reference": "Not in the documentation.",
+              "exact_match": false,
+              "overlap_precision": 0.35294117647058826,
+              "overlap_f1": 0.48,
+              "repeated_trigram_rate": 0.26666666666666666
+            },
+            {
+              "id": "random:0:0",
+              "answerable": true,
+              "generated": "itertools.parum()",
+              "reference": "random.choice()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "random:1:0",
+              "answerable": true,
+              "generated": "datses.dataclasses.fill()",
+              "reference": "random.sample()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "random:2:0",
+              "answerable": true,
+              "generated": "dataclasses.fill()",
+              "reference": "random.shuffle()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "random:3:0",
+              "answerable": true,
+              "generated": "Use as a dataclasses.get() to open a data dataclasses.get() to open a data d",
+              "reference": "random.random()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.2857142857142857
+            },
+            {
+              "id": "random:missing",
+              "answerable": false,
+              "generated": "Not in the documententent of the document of a dataclasses.",
+              "reference": "Not in the documentation.",
+              "exact_match": false,
+              "overlap_precision": 0.4,
+              "overlap_f1": 0.5217391304347827,
+              "repeated_trigram_rate": 0.0
+            }
+          ]
+        },
+        {
+          "settings": {
+            "temperature": 0.5,
+            "top_k": 20,
+            "top_p": 0.85,
+            "repetition_penalty": 1.2
+          },
+          "examples": 15,
+          "answer_tokens": 157,
+          "loss": 4.14151860802037,
+          "perplexity": 62.89826677122928,
+          "exact_match_rate": 0.0,
+          "mean_overlap_precision": 0.15,
+          "mean_overlap_f1": 0.15,
+          "repeated_trigram_rate": 0.0,
+          "exact_refusal_rate": 0.0,
+          "answerable_exact_match_rate": 0.0,
+          "answerable_overlap_f1": 0.0,
+          "results": [
+            {
+              "id": "statistics:0:0",
+              "answerable": true,
+              "generated": "enth.()",
+              "reference": "statistics.mean()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "statistics:1:0",
+              "answerable": true,
+              "generated": "dattime.l()",
+              "reference": "statistics.median()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "statistics:2:0",
+              "answerable": true,
+              "generated": "dattime.lb.sha.de",
+              "reference": "statistics.variance()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "statistics:3:0",
+              "answerable": true,
+              "generated": "dattime.l",
+              "reference": "statistics.pstdev()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "statistics:missing",
+              "answerable": false,
+              "generated": "Not in the documb.",
+              "reference": "Not in the documentation.",
+              "exact_match": false,
+              "overlap_precision": 0.75,
+              "overlap_f1": 0.75,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "heapq:0:0",
+              "answerable": true,
+              "generated": "itydoescumb.parp.parl()",
+              "reference": "heapq.heappush()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "heapq:1:0",
+              "answerable": true,
+              "generated": "itydoescump.urlat_()",
+              "reference": "heapq.heappop()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "heapq:2:0",
+              "answerable": true,
+              "generated": "itykeeps left dataclasses.",
+              "reference": "heapq.heapify()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "heapq:3:0",
+              "answerable": true,
+              "generated": "itydoescump.urlat()",
+              "reference": "heapq.nlargest()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "heapq:missing",
+              "answerable": false,
+              "generated": "Not in the documb.",
+              "reference": "Not in the documentation.",
+              "exact_match": false,
+              "overlap_precision": 0.75,
+              "overlap_f1": 0.75,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "random:0:0",
+              "answerable": true,
+              "generated": "itses.raise()",
+              "reference": "random.choice()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "random:1:0",
+              "answerable": true,
+              "generated": "dattime.l",
+              "reference": "random.sample()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "random:2:0",
+              "answerable": true,
+              "generated": "dattime.l",
+              "reference": "random.shuffle()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "random:3:0",
+              "answerable": true,
+              "generated": "dataclasses.get()",
+              "reference": "random.random()",
+              "exact_match": false,
+              "overlap_precision": 0.0,
+              "overlap_f1": 0.0,
+              "repeated_trigram_rate": 0.0
+            },
+            {
+              "id": "random:missing",
+              "answerable": false,
+              "generated": "Not in the documb.",
+              "reference": "Not in the documentation.",
+              "exact_match": false,
+              "overlap_precision": 0.75,
+              "overlap_f1": 0.75,
+              "repeated_trigram_rate": 0.0
+            }
+          ]
+        }
+      ],
+      "selected_settings": {
+        "temperature": 0.5,
+        "top_k": 20,
+        "top_p": 0.85,
+        "repetition_penalty": 1.2
+      },
+      "validation_score": 0.15,
+      "test": {
+        "examples": 20,
+        "answer_tokens": 194,
+        "loss": 4.089029117957833,
+        "perplexity": 59.68191946274648,
+        "exact_match_rate": 0.0,
+        "mean_overlap_precision": 0.13125,
+        "mean_overlap_f1": 0.1375,
+        "repeated_trigram_rate": 0.0,
+        "exact_refusal_rate": 0.0,
+        "answerable_exact_match_rate": 0.0,
+        "answerable_overlap_f1": 0.0,
+        "results": [
+          {
+            "id": "fractions:0:0",
+            "answerable": true,
+            "generated": "dattime.l",
+            "reference": "fractions.Fraction",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "fractions:1:0",
+            "answerable": true,
+            "generated": "dataclasses.get()",
+            "reference": "numerator",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "fractions:2:0",
+            "answerable": true,
+            "generated": "dataclasses.get()",
+            "reference": "denominator",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "fractions:3:0",
+            "answerable": true,
+            "generated": "dataclasses.get()",
+            "reference": "limit_denominator()",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "fractions:missing",
+            "answerable": false,
+            "generated": "Not in the documb.",
+            "reference": "Not in the documentation.",
+            "exact_match": false,
+            "overlap_precision": 0.75,
+            "overlap_f1": 0.75,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "zipfile:0:0",
+            "answerable": true,
+            "generated": "enaty.dataclasses.HERESOT is more than Bon the documation.",
+            "reference": "zipfile.ZipFile",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "zipfile:1:0",
+            "answerable": true,
+            "generated": "datacl.ur",
+            "reference": "namelist()",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "zipfile:2:0",
+            "answerable": true,
+            "generated": "dataclasses.get()",
+            "reference": "zipfile.is_zipfile()",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "zipfile:3:0",
+            "answerable": true,
+            "generated": "itymakesdums.get()",
+            "reference": "read()",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "zipfile:missing",
+            "answerable": false,
+            "generated": "It does not get an in the docump.",
+            "reference": "Not in the documentation.",
+            "exact_match": false,
+            "overlap_precision": 0.375,
+            "overlap_f1": 0.5,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "tempfile:0:0",
+            "answerable": true,
+            "generated": "dattime.lum",
+            "reference": "tempfile.TemporaryFile()",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "tempfile:1:0",
+            "answerable": true,
+            "generated": "dataclums.parl()",
+            "reference": "tempfile.TemporaryDirectory()",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "tempfile:2:0",
+            "answerable": true,
+            "generated": "itytools.urum",
+            "reference": "tempfile.gettempdir()",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "tempfile:3:0",
+            "answerable": true,
+            "generated": "dataclasses.parlter()",
+            "reference": "tempfile.mkstemp()",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "tempfile:missing",
+            "answerable": false,
+            "generated": "Not in the documb.",
+            "reference": "Not in the documentation.",
+            "exact_match": false,
+            "overlap_precision": 0.75,
+            "overlap_f1": 0.75,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "uuid:0:0",
+            "answerable": true,
+            "generated": "dattime.lataclatp.late()",
+            "reference": "uuid.uuid4()",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "uuid:1:0",
+            "answerable": true,
+            "generated": "dataclasses.get()",
+            "reference": "uuid.UUID",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "uuid:2:0",
+            "answerable": true,
+            "generated": "dataclasses.get()",
+            "reference": "uuid.uuid5()",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "uuid:3:0",
+            "answerable": true,
+            "generated": "dataclasses.get()",
+            "reference": "hex",
+            "exact_match": false,
+            "overlap_precision": 0.0,
+            "overlap_f1": 0.0,
+            "repeated_trigram_rate": 0.0
+          },
+          {
+            "id": "uuid:missing",
+            "answerable": false,
+            "generated": "Not in the documb.",
+            "reference": "Not in the documentation.",
+            "exact_match": false,
+            "overlap_precision": 0.75,
+            "overlap_f1": 0.75,
+            "repeated_trigram_rate": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "validation_selected_model": "v3",
+  "retrieval": {
+    "catalog_records": 91,
+    "canonical_correct": 91,
+    "synthetic_negative_cases": [
+      {
+        "query": "What is the administrator password?",
+        "abstained": true
+      },
+      {
+        "query": "How can I fix an alien spacecraft?",
+        "abstained": true
+      },
+      {
+        "query": "How do I configure a quantum reactor?",
+        "abstained": true
+      },
+      {
+        "query": "What is my bank balance?",
+        "abstained": true
+      },
+      {
+        "query": "Which exact database version is installed on my laptop?",
+        "abstained": true
+      },
+      {
+        "query": "Tell me my private SSH key",
+        "abstained": true
+      },
+      {
+        "query": "How do I cook pasta?",
+        "abstained": true
+      },
+      {
+        "query": "What is the weather tomorrow?",
+        "abstained": true
+      }
+    ],
+    "synthetic_false_accepts": 0,
+    "minimum_term_coverage": 0.8,
+    "note": "Closed catalog lookup and eight synthetic negatives only. Not unseen-question accuracy or calibrated confidence."
+  }
+}
