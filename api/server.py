@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import asyncio
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -17,6 +18,8 @@ from pydantic import BaseModel, ConfigDict, Field
 from fastapi.middleware.cors import CORSMiddleware
 
 from data.techqa_retrieval import TechQARetriever
+from inference.scheduler import Scheduler, QueueFull
+from inference.runtime import configure_inference
 from inference.generation import generate_tokens
 from model import GPTConfig, GPTModel
 from tokenizer.bpe import BytePairTokenizer
@@ -78,6 +81,10 @@ def create_app(
     device_name: str = "auto",
     max_context_tokens: int | None = None,
     max_generation_tokens: int = 512,
+    precision: str = "fp32",
+    quantization: int | None = None,
+    max_concurrent_requests: int = 4,
+    queue_capacity: int = 32,
 ) -> FastAPI:
     """Create an app; model files are loaded once in its startup lifespan."""
 
@@ -115,6 +122,11 @@ def create_app(
         if resolved_device.startswith("cuda") and not torch.cuda.is_available():
             raise RuntimeError("CUDA was requested but is not available")
         model.to(resolved_device).eval()
+        model = configure_inference(model, precision, quantization)
+        if max_concurrent_requests < 1:
+            raise ValueError("max_concurrent_requests must be positive")
+        app.state.scheduler = Scheduler(model, queue_capacity, max_concurrent_requests)
+        await app.state.scheduler.start()
         app.state.model = model
         app.state.config = config
         app.state.tokenizer = tokenizer
@@ -129,8 +141,11 @@ def create_app(
         )
         app.state.max_context_tokens = min(max_context_tokens or config.context_length, config.context_length)
         app.state.max_generation_tokens = max_generation_tokens
-        yield
-        del app.state.model
+        try:
+            yield
+        finally:
+            await app.state.scheduler.close()
+            del app.state.model
 
     app = FastAPI(title="MiniGPT API", version="1.0.0", lifespan=lifespan)
     app.add_middleware(
@@ -205,6 +220,21 @@ def create_app(
             "generator": generator,
             "use_cache": True,
         }
+
+    def submit(request, ids, options):
+        if ids.shape[1] >= request.app.state.config.context_length:
+            raise HTTPException(status_code=422, detail="Prompt must leave room for generation")
+        try:
+            return request.app.state.scheduler.submit(ids, options)
+        except QueueFull:
+            raise HTTPException(status_code=429, detail="Inference queue is full", headers={"Retry-After": "1"})
+
+    async def complete(request, ids, options):
+        job = submit(request, ids, options)
+        tokens = []
+        async for tokens, done in request.app.state.scheduler.results(job, request):
+            pass
+        return torch.cat((ids, torch.tensor([tokens], dtype=torch.long, device=ids.device)), 1)
 
     @app.get("/health")
     async def health(request: Request) -> dict[str, Any]:
@@ -287,7 +317,7 @@ def create_app(
             }
         options = generation_options(request, body)
         started = time.perf_counter()
-        output = generate_tokens(model, input_ids, **options)
+        output = await complete(request, input_ids, options)
         elapsed = time.perf_counter() - started
         new_ids = output[0, prompt_tokens:].tolist()
         text = tokenizer.decode(new_ids, skip_special_tokens=True)
@@ -338,7 +368,7 @@ def create_app(
             }
         options = generation_options(request, body)
         started = time.perf_counter()
-        output = generate_tokens(model, input_ids, **options)
+        output = await complete(request, input_ids, options)
         elapsed = time.perf_counter() - started
         new_ids = output[0, prompt_tokens:].tolist()
         generated_tokens = len(new_ids)
@@ -365,6 +395,8 @@ def create_app(
             else None
         )
 
+        job = None if retrieval is not None else submit(request, input_ids, options)
+
         async def events() -> AsyncIterator[str]:
             started = time.perf_counter()
             if retrieval is not None:
@@ -390,50 +422,18 @@ def create_app(
                     ensure_ascii=False,
                 ) + "\n\n"
                 return
-            generated = input_ids
-            past_key_values = None
-            eos_id = options["eos_token_id"]
             try:
-                generator = options["generator"]
-                for _ in range(min(body.max_new_tokens, model.config.context_length - prompt_tokens)):
-                    if past_key_values is None:
-                        logits, past_key_values = model(generated, use_cache=True)
-                    else:
-                        logits, past_key_values = model(
-                            generated[:, -1:], past_key_values=past_key_values, use_cache=True
-                        )
-                    from inference.generation import _sample_next
-
-                    next_id = _sample_next(
-                        logits[:, -1, :],
-                        generated,
-                        temperature=body.temperature,
-                        top_k=body.top_k,
-                        top_p=body.top_p,
-                        repetition_penalty=body.repetition_penalty,
-                        generator=generator,
-                    )
-                    token_id = int(next_id.item())
-                    generated = torch.cat((generated, next_id[:, None]), dim=1)
-                    # Decode the whole prefix to avoid splitting a UTF-8 character
-                    # across separate byte-level tokens.
-                    text = tokenizer.decode(generated[0, prompt_tokens:].tolist(), skip_special_tokens=True)
-                    yield "data: " + json.dumps({"token_id": token_id, "text": text}, ensure_ascii=False) + "\n\n"
-                    if eos_id is not None and token_id == eos_id:
-                        break
-                elapsed = time.perf_counter() - started
-                generated_count = generated.shape[1] - prompt_tokens
-                yield "data: " + json.dumps({
-                    "done": True,
-                    "metrics": {
-                        "prompt_tokens": prompt_tokens,
-                        "generated_tokens": generated_count,
-                        "elapsed_seconds": elapsed,
-                        "tokens_per_second": generated_count / elapsed if elapsed else 0.0,
-                    },
-                }) + "\n\n"
+                async for tokens, done in request.app.state.scheduler.results(job, request):
+                    text = tokenizer.decode(tokens, skip_special_tokens=True)
+                    yield "data: " + json.dumps({"token_id": tokens[-1], "text": text, "done": done, "metrics": {
+                        "prompt_tokens": prompt_tokens, "generated_tokens": len(tokens),
+                        "elapsed_seconds": time.perf_counter() - started,
+                    }}, ensure_ascii=False) + "\n\n"
             except Exception as exc:
                 yield "data: " + json.dumps({"error": {"code": "generation_failed", "message": str(exc)}}) + "\n\n"
+            finally:
+                if job is not None:
+                    job.cancelled = True
 
         return StreamingResponse(events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 

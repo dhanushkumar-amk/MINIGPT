@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import math
 
+from model.cache import LayerCache
+
 import torch
 from torch import Tensor, nn
 from torch.nn import functional as F
@@ -151,7 +153,11 @@ class MultiHeadCausalSelfAttention(nn.Module):
         value = split_heads(value)
         past_length = 0
         if past_key_value is not None:
-            past_key, past_value = past_key_value
+            if isinstance(past_key_value, LayerCache) and past_key_value.length == 0:
+                past_length = 0
+            else:
+                past_length = past_key_value[0].shape[2]
+            past_key, past_value = (key[:, :, :0], value[:, :, :0]) if past_length == 0 else (past_key_value[0], past_key_value[1])
             if past_key.shape[:2] != (batch_size, self.num_heads):
                 raise ValueError("cached key batch/head dimensions do not match input")
             if past_key.shape[-1] != self.head_size or past_value.shape != past_key.shape:
@@ -160,9 +166,12 @@ class MultiHeadCausalSelfAttention(nn.Module):
         if self.positional_encoding == "rope":
             query, key = self._apply_rope(query, key, start_position=past_length)
         if past_key_value is not None:
-            past_key, past_value = past_key_value
-            key = torch.cat((past_key, key), dim=2)
-            value = torch.cat((past_value, value), dim=2)
+            if isinstance(past_key_value, LayerCache):
+                key, value = past_key_value.append(key, value)
+            else:
+                past_key, past_value = past_key_value
+                key = torch.cat((past_key, key), dim=2)
+                value = torch.cat((past_value, value), dim=2)
         if past_length + sequence_length > self.context_length:
             raise ValueError("cached sequence exceeds configured context length")
 
@@ -190,7 +199,7 @@ class MultiHeadCausalSelfAttention(nn.Module):
         )
         output = self.residual_dropout(self.output(attended))
         if use_cache:
-            return output, (key, value)
+            return output, past_key_value if isinstance(past_key_value, LayerCache) else (key, value)
         return output
 
     def _apply_rope(

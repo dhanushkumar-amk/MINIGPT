@@ -137,17 +137,19 @@ Build the frontend after training and inference work:
 
 ## Phase 15: Inference Engineering
 
-- [ ] Implement KV cache.
-- [ ] Implement separate prefill and decode phases.
-- [ ] Implement efficient KV cache memory management.
-- [ ] Integrate PyTorch Scaled Dot-Product Attention (SDPA).
-- [ ] Implement FP16 and BF16 inference.
-- [ ] Implement INT8 weight quantization.
-- [ ] Implement INT4 quantization (optional).
-- [ ] Implement request queuing.
-- [ ] Implement continuous batching.
-- [ ] Implement concurrent request handling.
-- [ ] Implement streaming request cancellation.
+Implementation details, supported devices, and checks: [inference runtime](evaluation/inference_runtime_report.md).
+
+- [x] Implement KV cache.
+- [x] Implement separate prefill and decode phases.
+- [x] Implement efficient KV cache memory management.
+- [x] Integrate PyTorch Scaled Dot-Product Attention (SDPA).
+- [x] Implement FP16 and BF16 inference.
+- [x] Implement INT8 weight quantization.
+- [x] Implement INT4 quantization (optional).
+- [x] Implement request queuing.
+- [x] Implement continuous batching.
+- [x] Implement concurrent request handling.
+- [x] Implement streaming request cancellation.
 
 ## Phase 16: Modern Transformer Architecture
 

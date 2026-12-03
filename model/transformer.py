@@ -123,7 +123,9 @@ class GPTModel(nn.Module):
             raise ValueError("past_key_values must contain one key/value pair per block")
         start_position = 0
         if past_key_values is not None:
-            start_position = past_key_values[0][0].shape[2]
+            start_position = getattr(past_key_values[0], "length", None)
+            if start_position is None:
+                start_position = past_key_values[0][0].shape[2]
         hidden_states = self.token_embedding(token_ids)
         if self.position_embedding is not None:
             hidden_states = hidden_states + self.position_embedding(
