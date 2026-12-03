@@ -71,3 +71,23 @@ Python documentation source terms and local raw-copy treatment are as above. The
 finite catalog is an authored question/answer collection with official reference
 links; it does not contain downloaded source pages. Its closed-catalog lookup
 checks do not measure the language model's generated-answer accuracy.
+
+## Direct-answer technical follow-up
+
+`data/general_technical_seed.py` contains 104 project-authored educational technical
+fact pairs and five conversational intents. These examples are synthetic seed data,
+not an independently annotated benchmark. Eight new concepts are withheld for a
+small final test; four are validation-only. The remaining 92 concepts provide 552
+training prompt variants. Reformatting the previously trained 91 catalog facts
+adds 273 direct-answer examples, retaining their existing provenance and terms.
+Conversation examples are explicitly repeated for weighting, giving 300 records
+but only five intents. Total training size is 1,125 records, not 1,125 independent
+facts. No supplied reference passages are included in these prompts.
+
+Validation includes 92 seen-concept paraphrases, five seen-intent paraphrases and
+four unseen concepts. Results on seen concepts must not be described as unseen
+knowledge accuracy. The eight concept IDs held out by the new preparation script
+may still have related information in the model's historical pretraining; no
+global semantic contamination audit is claimed. Preparation records source and
+split hashes. Wikipedia/SQuAD preparation and a downloaded Dolly candidate set
+were not used in this training run.

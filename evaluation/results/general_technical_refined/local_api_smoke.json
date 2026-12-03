@@ -1,0 +1,69 @@
+{
+  "frontend": "http://127.0.0.1:5173",
+  "backend": "http://127.0.0.1:8001",
+  "checkpoint": "experiments/general_technical_refined/best_checkpoint.pt",
+  "checkpoint_sha256": "dbdb38b655a7a58dea9cc1799f6403d63f8082c0d8a66a7241ecf4050f08fa80",
+  "protocol": "Real streaming HTTP through the running Vite proxy; greedy generation; catalog disabled. These are trained-prompt checks, not unseen accuracy.",
+  "checks": [
+    {
+      "question": "hi",
+      "text": "Hello! How can I help you with a technical question?",
+      "exact_match": true,
+      "metrics": {
+        "prompt_tokens": 8,
+        "generated_tokens": 25,
+        "elapsed_seconds": 0.1474420000158716,
+        "tokens_per_second": 169.55819913802608,
+        "finish_reason": "eos"
+      }
+    },
+    {
+      "question": "What is Python?",
+      "text": "Python is a high-level programming language used for scripting, automation, web development and data analysis.",
+      "exact_match": true,
+      "metrics": {
+        "prompt_tokens": 16,
+        "generated_tokens": 54,
+        "elapsed_seconds": 0.3434735999908298,
+        "tokens_per_second": 157.21732325698892,
+        "finish_reason": "eos"
+      }
+    },
+    {
+      "question": "What is SQL?",
+      "text": "SQL is a language for querying and managing relational databases.",
+      "exact_match": true,
+      "metrics": {
+        "prompt_tokens": 15,
+        "generated_tokens": 33,
+        "elapsed_seconds": 0.1865772000164725,
+        "tokens_per_second": 176.87048576721327,
+        "finish_reason": "eos"
+      }
+    },
+    {
+      "question": "What is an API?",
+      "text": "An API is an interface that lets software components communicate.",
+      "exact_match": true,
+      "metrics": {
+        "prompt_tokens": 17,
+        "generated_tokens": 31,
+        "elapsed_seconds": 0.1749598999740556,
+        "tokens_per_second": 177.1834574928136,
+        "finish_reason": "eos"
+      }
+    },
+    {
+      "question": "How do I parse a JSON string in Python?",
+      "text": "Use json.loads() to parse a JSON string.",
+      "exact_match": true,
+      "metrics": {
+        "prompt_tokens": 32,
+        "generated_tokens": 24,
+        "elapsed_seconds": 0.1435631999920588,
+        "tokens_per_second": 167.1737604158138,
+        "finish_reason": "eos"
+      }
+    }
+  ]
+}

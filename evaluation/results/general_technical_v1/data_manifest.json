@@ -1,0 +1,37 @@
+{
+  "seed": 103,
+  "counts": {
+    "train": 1125,
+    "validation": 101,
+    "test": 8
+  },
+  "kinds": {
+    "train": {
+      "training": 552,
+      "weighted_training": 300,
+      "previously_trained_catalog_fact": 273
+    },
+    "validation": {
+      "seen_concept_paraphrase": 92,
+      "seen_intent_paraphrase": 5,
+      "unseen_concept": 4
+    },
+    "test": {
+      "unseen_concept": 8
+    }
+  },
+  "independent_new_technical_facts": 104,
+  "conversation_intents": 5,
+  "dropped_for_length": {},
+  "protocol": "Direct question to answer, no supplied reference. Validation mixes seen-concept paraphrases with four unseen concepts; only test measures eight held-out new concepts. Greetings are trained examples, not held-out proof of general conversation. Legacy catalog facts were previously trained in v3. No Wikipedia/SQuAD or Dolly data is used.",
+  "source_sha256": {
+    "data/general_technical_seed.py": "45000902e4d22511d871ed2811407c2c903bf56b10e7d41fe45b4d6f68a1ca7f",
+    "data/technical_catalog.json": "4594a499ffe36af025ca78b5cc554805262913f1809744b54e4afe890b60319b",
+    "tokenizer/tokenizer.json": "afd99884d9a886c22edae5c74eaa0063822b4a7f5fad2fb8d54c8de8e71f0bd1"
+  },
+  "split_sha256": {
+    "train": "8aa7c7f19ce1950c21878973398f65bf7e7640b2bfd3cbfeb64f7c58bccef56b",
+    "validation": "596cf9cd2a37289e2a3080cde7533080d9d873bebf1949d1a40d7be23198c164",
+    "test": "b3d01fbe2cec456b8b9f1b8a88dd7fd626bdbca53838a6e963adf3b853af76f4"
+  }
+}

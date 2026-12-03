@@ -1,0 +1,835 @@
+{
+  "protocol": {
+    "decoding": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "top_k": null,
+      "repetition_penalty": 1.0,
+      "max_new_tokens": 96
+    },
+    "groups": {
+      "trained_prompt_checks": [
+        "conversation:greeting:0:1",
+        "conversation:greeting:1:0",
+        "python:0",
+        "sql:0",
+        "api:0",
+        "git:0",
+        "docker:0",
+        "ram:0",
+        "ml:0",
+        "database:0",
+        "http:0",
+        "json:0",
+        "legacy:python_json:0:0"
+      ],
+      "heldout_unseen_concepts": [
+        "integration_test",
+        "interpreter",
+        "ssd",
+        "foreign_key",
+        "udp",
+        "embedding",
+        "batch",
+        "authorization"
+      ],
+      "heldout_seen_concept_paraphrases": [
+        "404:paraphrase",
+        "500:paraphrase",
+        "ai:paraphrase",
+        "algorithm:paraphrase",
+        "api:paraphrase",
+        "attention:paraphrase",
+        "authentication:paraphrase",
+        "backend:paraphrase",
+        "binary:paraphrase",
+        "bit:paraphrase",
+        "boolean:paraphrase",
+        "branch:paraphrase"
+      ],
+      "heldout_seen_intent_paraphrases": [
+        "conversation:identity:paraphrase",
+        "conversation:greeting:paraphrase",
+        "conversation:thanks:paraphrase",
+        "conversation:help:paraphrase",
+        "conversation:goodbye:paraphrase"
+      ]
+    },
+    "candidate": "experiments/general_technical_refined/best_checkpoint.pt",
+    "baseline": "experiments/technical_v3_full/best_checkpoint.pt",
+    "selection": "Candidate selected by training validation loss; decoding fixed, no test tuning.",
+    "warning": "Small authored diagnostics. Seen-fact checks are not evidence of broad technical generalization. Training histories may contain related concepts.",
+    "additional_note": "Repeated small diagnostics after continuation chosen from trained-prompt inspection; not a new untouched test benchmark."
+  },
+  "device": "cuda",
+  "models": {
+    "v3_baseline": {
+      "checkpoint": "experiments/technical_v3_full/best_checkpoint.pt",
+      "checkpoint_sha256": "43faaf6381f79b913cb879fe66d749165c18329185340676231bf256c2e22efc",
+      "groups": {
+        "trained_prompt_checks": {
+          "examples": 13,
+          "loss": 4.45463273098139,
+          "perplexity": 86.02455089026955,
+          "exact_match_rate": 0.0,
+          "mean_overlap_f1": 0.07827485945075688,
+          "results": [
+            {
+              "id": "conversation:greeting:0:1",
+              "question": "hi",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "t ()",
+              "reference": "Hello! How can I help you with a technical question?",
+              "exact_match": false,
+              "overlap_f1": 0.0
+            },
+            {
+              "id": "conversation:greeting:1:0",
+              "question": "hello",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "t ()",
+              "reference": "Hello! How can I help you with a technical question?",
+              "exact_match": false,
+              "overlap_f1": 0.0
+            },
+            {
+              "id": "python:0",
+              "question": "What is Python?",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "No one of the document of the docum of the document of the document of the document as a dum of the document as a dum as a dum as a num as a num as a ",
+              "reference": "Python is a high-level programming language used for scripting, automation, web development and data analysis.",
+              "exact_match": false,
+              "overlap_f1": 0.03773584905660377
+            },
+            {
+              "id": "sql:0",
+              "question": "What is SQL?",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "No in the document of the document time.",
+              "reference": "SQL is a language for querying and managing relational databases.",
+              "exact_match": false,
+              "overlap_f1": 0.0
+            },
+            {
+              "id": "api:0",
+              "question": "What is an API?",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "No in the documentent of the document of the document as a datcate() to open a datacl to open a dat the document as a dataclasses.",
+              "reference": "An API is an interface that lets software components communicate.",
+              "exact_match": false,
+              "overlap_f1": 0.0
+            },
+            {
+              "id": "git:0",
+              "question": "What is Git?",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "No in the document to open a datcl to open a datcl to open a data dataclasses.",
+              "reference": "Git is a distributed version control system for tracking changes to files.",
+              "exact_match": false,
+              "overlap_f1": 0.13793103448275862
+            },
+            {
+              "id": "docker:0",
+              "question": "What is Docker?",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "No in the document of the document time.",
+              "reference": "Docker is a platform for building and running applications in containers.",
+              "exact_match": false,
+              "overlap_f1": 0.10526315789473684
+            },
+            {
+              "id": "ram:0",
+              "question": "What is RAM?",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "No in the document of the document time.",
+              "reference": "RAM is volatile working memory used by running programs.",
+              "exact_match": false,
+              "overlap_f1": 0.0
+            },
+            {
+              "id": "ml:0",
+              "question": "What is machine learning?",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "No in the document as a datclent as a datcate() to open a data dataclasses.",
+              "reference": "Machine learning trains models to learn patterns from data and make predictions.",
+              "exact_match": false,
+              "overlap_f1": 0.14814814814814814
+            },
+            {
+              "id": "database:0",
+              "question": "What is a database?",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "Not in the documentent to open a catcate()",
+              "reference": "A database is an organized collection of data that can be stored, queried and updated.",
+              "exact_match": false,
+              "overlap_f1": 0.08695652173913043
+            },
+            {
+              "id": "http:0",
+              "question": "What is HTTP?",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "No one of the document of the docum of the document of the document of the document as a dum of the document as a dum as a dum as a num as a num as a ",
+              "reference": "HTTP is a protocol for exchanging requests and responses between clients and servers.",
+              "exact_match": false,
+              "overlap_f1": 0.04
+            },
+            {
+              "id": "json:0",
+              "question": "What is JSON?",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "No in the docum of the document time.",
+              "reference": "JSON is a text format for exchanging structured data using objects, arrays and simple values.",
+              "exact_match": false,
+              "overlap_f1": 0.0
+            },
+            {
+              "id": "legacy:python_json:0:0",
+              "question": "How do I parse a JSON string in Python?",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "Use to open a datcate()",
+              "reference": "Use json.loads() to parse a JSON string.",
+              "exact_match": false,
+              "overlap_f1": 0.46153846153846156
+            }
+          ]
+        },
+        "heldout_unseen_concepts": {
+          "examples": 8,
+          "loss": 4.937506098046525,
+          "perplexity": 139.42211055429962,
+          "exact_match_rate": 0.0,
+          "mean_overlap_f1": 0.07398538961038961,
+          "results": [
+            {
+              "id": "integration_test",
+              "question": "What is an integration test?",
+              "evaluation_kind": "unseen_concept",
+              "generated": "No in the docum of the document to open a cum of a datcate()",
+              "reference": "An integration test checks whether multiple components work correctly together.",
+              "exact_match": false,
+              "overlap_f1": 0.0
+            },
+            {
+              "id": "interpreter",
+              "question": "What is an interpreter?",
+              "evaluation_kind": "unseen_concept",
+              "generated": "Not in the document time.",
+              "reference": "An interpreter executes a program by processing its instructions at runtime.",
+              "exact_match": false,
+              "overlap_f1": 0.0
+            },
+            {
+              "id": "ssd",
+              "question": "What is an SSD?",
+              "evaluation_kind": "unseen_concept",
+              "generated": "No in the document of the document of the document of the document of the document as a dum of a datcl to create a dum of a datacl to an in the docum of a",
+              "reference": "An SSD stores data persistently using flash memory.",
+              "exact_match": false,
+              "overlap_f1": 0.045454545454545456
+            },
+            {
+              "id": "foreign_key",
+              "question": "What is a foreign key?",
+              "evaluation_kind": "unseen_concept",
+              "generated": "Not in the documentent to open a catcate() to open a data dat open a file.",
+              "reference": "A foreign key links a column to a key in another table or the same table.",
+              "exact_match": false,
+              "overlap_f1": 0.375
+            },
+            {
+              "id": "udp",
+              "question": "What is UDP?",
+              "evaluation_kind": "unseen_concept",
+              "generated": "No in the document of the document time.",
+              "reference": "UDP sends datagrams without guaranteeing delivery, ordering or duplicate protection.",
+              "exact_match": false,
+              "overlap_f1": 0.0
+            },
+            {
+              "id": "embedding",
+              "question": "What is an embedding?",
+              "evaluation_kind": "unseen_concept",
+              "generated": "Not in the document time.",
+              "reference": "An embedding is a numerical vector representation of an item such as a token.",
+              "exact_match": false,
+              "overlap_f1": 0.0
+            },
+            {
+              "id": "batch",
+              "question": "What is a batch in machine learning?",
+              "evaluation_kind": "unseen_concept",
+              "generated": "Not in the documentent to open a cument of the document as a datcl as a datcate() to open a data dataclasses.",
+              "reference": "A batch is a group of examples processed together during training or inference.",
+              "exact_match": false,
+              "overlap_f1": 0.17142857142857143
+            },
+            {
+              "id": "authorization",
+              "question": "What is authorization?",
+              "evaluation_kind": "unseen_concept",
+              "generated": "No in the documentent of the document time.",
+              "reference": "Authorization determines which actions an authenticated identity is allowed to perform.",
+              "exact_match": false,
+              "overlap_f1": 0.0
+            }
+          ]
+        },
+        "heldout_seen_concept_paraphrases": {
+          "examples": 12,
+          "loss": 4.62490112690986,
+          "perplexity": 101.99268825188955,
+          "exact_match_rate": 0.0,
+          "mean_overlap_f1": 0.09013175396167723,
+          "results": [
+            {
+              "id": "404:paraphrase",
+              "question": "In simple terms, What does HTTP 404 mean?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "No in the docum does not get the document in the documentent time.",
+              "reference": "HTTP 404 means the server did not find the requested resource.",
+              "exact_match": false,
+              "overlap_f1": 0.25
+            },
+            {
+              "id": "500:paraphrase",
+              "question": "In simple terms, What does HTTP 500 mean?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "No in the docum does not get the document in the documentent time.",
+              "reference": "HTTP 500 means the server encountered an internal error.",
+              "exact_match": false,
+              "overlap_f1": 0.09090909090909091
+            },
+            {
+              "id": "ai:paraphrase",
+              "question": "In simple terms, What is artificial intelligence?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "No in the document to open the documb.",
+              "reference": "Artificial intelligence is the field of building systems that perform tasks associated with human intelligence.",
+              "exact_match": false,
+              "overlap_f1": 0.08695652173913043
+            },
+            {
+              "id": "algorithm:paraphrase",
+              "question": "In simple terms, What is an algorithm?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "No in the document of the document of the document of the document time.",
+              "reference": "An algorithm is a sequence of steps for solving a problem.",
+              "exact_match": false,
+              "overlap_f1": 0.08
+            },
+            {
+              "id": "api:paraphrase",
+              "question": "In simple terms, What is an API?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "No in the document of the documentent of the document of the documentent of the document of the document as a dataclasses.",
+              "reference": "An API is an interface that lets software components communicate.",
+              "exact_match": false,
+              "overlap_f1": 0.0
+            },
+            {
+              "id": "attention:paraphrase",
+              "question": "In simple terms, What is attention in a Transformer?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "No in the document of the document of the document of the document of the document time.",
+              "reference": "Attention combines information from sequence positions using learned relevance weights.",
+              "exact_match": false,
+              "overlap_f1": 0.0
+            },
+            {
+              "id": "authentication:paraphrase",
+              "question": "In simple terms, What is authentication?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "No in the document document of the document document document document as a datcate() to open a dataclasses.",
+              "reference": "Authentication verifies the identity of a user or system.",
+              "exact_match": false,
+              "overlap_f1": 0.2222222222222222
+            },
+            {
+              "id": "backend:paraphrase",
+              "question": "In simple terms, What is a backend?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "No in the document to open the document of the document time.",
+              "reference": "The backend handles server-side logic, data processing and storage for an application.",
+              "exact_match": false,
+              "overlap_f1": 0.08
+            },
+            {
+              "id": "binary:paraphrase",
+              "question": "In simple terms, What is binary?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "Not in the documentation.",
+              "reference": "Binary is a base-two number system using the digits 0 and 1.",
+              "exact_match": false,
+              "overlap_f1": 0.11764705882352941
+            },
+            {
+              "id": "bit:paraphrase",
+              "question": "In simple terms, What is a bit?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "Not in the document time.",
+              "reference": "A bit is a binary digit with a value of 0 or 1.",
+              "exact_match": false,
+              "overlap_f1": 0.0
+            },
+            {
+              "id": "boolean:paraphrase",
+              "question": "In simple terms, What is a boolean?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "No in the document of the document of the document time.",
+              "reference": "A boolean is a value that is either true or false.",
+              "exact_match": false,
+              "overlap_f1": 0.0
+            },
+            {
+              "id": "branch:paraphrase",
+              "question": "In simple terms, What is a Git branch?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "No in the document of the document of the document time.",
+              "reference": "A branch is a movable reference to a line of development in a Git repository.",
+              "exact_match": false,
+              "overlap_f1": 0.15384615384615385
+            }
+          ]
+        },
+        "heldout_seen_intent_paraphrases": {
+          "examples": 5,
+          "loss": 5.168191999197006,
+          "perplexity": 175.5970706645295,
+          "exact_match_rate": 0.0,
+          "mean_overlap_f1": 0.00975609756097561,
+          "results": [
+            {
+              "id": "conversation:identity:paraphrase",
+              "question": "What should I call you?",
+              "evaluation_kind": "seen_intent_paraphrase",
+              "generated": "No in the docum of the document as a as a datcl of the document as a datcate() to open a data data dataclasses.",
+              "reference": "I am MiniGPT, a small experimental language model for basic technical questions. My answers can be incorrect.",
+              "exact_match": false,
+              "overlap_f1": 0.04878048780487805
+            },
+            {
+              "id": "conversation:greeting:paraphrase",
+              "question": "Hello MiniGPT!",
+              "evaluation_kind": "seen_intent_paraphrase",
+              "generated": "dum.",
+              "reference": "Hello! How can I help you with a technical question?",
+              "exact_match": false,
+              "overlap_f1": 0.0
+            },
+            {
+              "id": "conversation:thanks:paraphrase",
+              "question": "Many thanks!",
+              "evaluation_kind": "seen_intent_paraphrase",
+              "generated": "d ()",
+              "reference": "You are welcome!",
+              "exact_match": false,
+              "overlap_f1": 0.0
+            },
+            {
+              "id": "conversation:help:paraphrase",
+              "question": "Could you help with computing?",
+              "evaluation_kind": "seen_intent_paraphrase",
+              "generated": "dat()",
+              "reference": "I can try to explain basic programming and computing concepts. Ask me a specific question.",
+              "exact_match": false,
+              "overlap_f1": 0.0
+            },
+            {
+              "id": "conversation:goodbye:paraphrase",
+              "question": "Bye for now!",
+              "evaluation_kind": "seen_intent_paraphrase",
+              "generated": "dat",
+              "reference": "Goodbye!",
+              "exact_match": false,
+              "overlap_f1": 0.0
+            }
+          ]
+        }
+      }
+    },
+    "direct_answer": {
+      "checkpoint": "experiments/general_technical_refined/best_checkpoint.pt",
+      "checkpoint_sha256": "dbdb38b655a7a58dea9cc1799f6403d63f8082c0d8a66a7241ecf4050f08fa80",
+      "groups": {
+        "trained_prompt_checks": {
+          "examples": 13,
+          "loss": 0.004993434876093722,
+          "perplexity": 1.0050059228493327,
+          "exact_match_rate": 1.0,
+          "mean_overlap_f1": 1.0,
+          "results": [
+            {
+              "id": "conversation:greeting:0:1",
+              "question": "hi",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "Hello! How can I help you with a technical question?",
+              "reference": "Hello! How can I help you with a technical question?",
+              "exact_match": true,
+              "overlap_f1": 1.0
+            },
+            {
+              "id": "conversation:greeting:1:0",
+              "question": "hello",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "Hello! How can I help you with a technical question?",
+              "reference": "Hello! How can I help you with a technical question?",
+              "exact_match": true,
+              "overlap_f1": 1.0
+            },
+            {
+              "id": "python:0",
+              "question": "What is Python?",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "Python is a high-level programming language used for scripting, automation, web development and data analysis.",
+              "reference": "Python is a high-level programming language used for scripting, automation, web development and data analysis.",
+              "exact_match": true,
+              "overlap_f1": 1.0
+            },
+            {
+              "id": "sql:0",
+              "question": "What is SQL?",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "SQL is a language for querying and managing relational databases.",
+              "reference": "SQL is a language for querying and managing relational databases.",
+              "exact_match": true,
+              "overlap_f1": 1.0
+            },
+            {
+              "id": "api:0",
+              "question": "What is an API?",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "An API is an interface that lets software components communicate.",
+              "reference": "An API is an interface that lets software components communicate.",
+              "exact_match": true,
+              "overlap_f1": 1.0
+            },
+            {
+              "id": "git:0",
+              "question": "What is Git?",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "Git is a distributed version control system for tracking changes to files.",
+              "reference": "Git is a distributed version control system for tracking changes to files.",
+              "exact_match": true,
+              "overlap_f1": 1.0
+            },
+            {
+              "id": "docker:0",
+              "question": "What is Docker?",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "Docker is a platform for building and running applications in containers.",
+              "reference": "Docker is a platform for building and running applications in containers.",
+              "exact_match": true,
+              "overlap_f1": 1.0
+            },
+            {
+              "id": "ram:0",
+              "question": "What is RAM?",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "RAM is volatile working memory used by running programs.",
+              "reference": "RAM is volatile working memory used by running programs.",
+              "exact_match": true,
+              "overlap_f1": 1.0
+            },
+            {
+              "id": "ml:0",
+              "question": "What is machine learning?",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "Machine learning trains models to learn patterns from data and make predictions.",
+              "reference": "Machine learning trains models to learn patterns from data and make predictions.",
+              "exact_match": true,
+              "overlap_f1": 1.0
+            },
+            {
+              "id": "database:0",
+              "question": "What is a database?",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "A database is an organized collection of data that can be stored, queried and updated.",
+              "reference": "A database is an organized collection of data that can be stored, queried and updated.",
+              "exact_match": true,
+              "overlap_f1": 1.0
+            },
+            {
+              "id": "http:0",
+              "question": "What is HTTP?",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "HTTP is a protocol for exchanging requests and responses between clients and servers.",
+              "reference": "HTTP is a protocol for exchanging requests and responses between clients and servers.",
+              "exact_match": true,
+              "overlap_f1": 1.0
+            },
+            {
+              "id": "json:0",
+              "question": "What is JSON?",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "JSON is a text format for exchanging structured data using objects, arrays and simple values.",
+              "reference": "JSON is a text format for exchanging structured data using objects, arrays and simple values.",
+              "exact_match": true,
+              "overlap_f1": 1.0
+            },
+            {
+              "id": "legacy:python_json:0:0",
+              "question": "How do I parse a JSON string in Python?",
+              "evaluation_kind": "trained_prompt_smoke_check",
+              "generated": "Use json.loads() to parse a JSON string.",
+              "reference": "Use json.loads() to parse a JSON string.",
+              "exact_match": true,
+              "overlap_f1": 1.0
+            }
+          ]
+        },
+        "heldout_unseen_concepts": {
+          "examples": 8,
+          "loss": 5.4485071653960855,
+          "perplexity": 232.41095569144565,
+          "exact_match_rate": 0.0,
+          "mean_overlap_f1": 0.14608688413036236,
+          "results": [
+            {
+              "id": "integration_test",
+              "question": "What is an integration test?",
+              "evaluation_kind": "unseen_concept",
+              "generated": "An exception signals an error or unusual condition while a program is running.",
+              "reference": "An integration test checks whether multiple components work correctly together.",
+              "exact_match": false,
+              "overlap_f1": 0.08695652173913043
+            },
+            {
+              "id": "interpreter",
+              "question": "What is an interpreter?",
+              "evaluation_kind": "unseen_concept",
+              "generated": "An algorithm is a sequence of steps for solving a problem.",
+              "reference": "An interpreter executes a program by processing its instructions at runtime.",
+              "exact_match": false,
+              "overlap_f1": 0.18181818181818182
+            },
+            {
+              "id": "ssd",
+              "question": "What is an SSD?",
+              "evaluation_kind": "unseen_concept",
+              "generated": "An exception signals an error or unusual condition while a program is running.",
+              "reference": "An SSD stores data persistently using flash memory.",
+              "exact_match": false,
+              "overlap_f1": 0.09523809523809523
+            },
+            {
+              "id": "foreign_key",
+              "question": "What is a foreign key?",
+              "evaluation_kind": "unseen_concept",
+              "generated": "A prental identifies each row in a database table.",
+              "reference": "A foreign key links a column to a key in another table or the same table.",
+              "exact_match": false,
+              "overlap_f1": 0.32
+            },
+            {
+              "id": "udp",
+              "question": "What is UDP?",
+              "evaluation_kind": "unseen_concept",
+              "generated": "DNS translates domain names into records such as IP addresses.",
+              "reference": "UDP sends datagrams without guaranteeing delivery, ordering or duplicate protection.",
+              "exact_match": false,
+              "overlap_f1": 0.0
+            },
+            {
+              "id": "embedding",
+              "question": "What is an embedding?",
+              "evaluation_kind": "unseen_concept",
+              "generated": "An operating system manages hardware resources and provides services for programs.",
+              "reference": "An embedding is a numerical vector representation of an item such as a token.",
+              "exact_match": false,
+              "overlap_f1": 0.08
+            },
+            {
+              "id": "batch",
+              "question": "What is a batch in machine learning?",
+              "evaluation_kind": "unseen_concept",
+              "generated": "A unit test checks the behavior of a small part of a programs.",
+              "reference": "A batch is a group of examples processed together during training or inference.",
+              "exact_match": false,
+              "overlap_f1": 0.23076923076923078
+            },
+            {
+              "id": "authorization",
+              "question": "What is authorization?",
+              "evaluation_kind": "unseen_concept",
+              "generated": "Binary is a base-two number system for tracking changes to files.",
+              "reference": "Authorization determines which actions an authenticated identity is allowed to perform.",
+              "exact_match": false,
+              "overlap_f1": 0.17391304347826086
+            }
+          ]
+        },
+        "heldout_seen_concept_paraphrases": {
+          "examples": 12,
+          "loss": 0.08588619805589506,
+          "perplexity": 1.089682313282979,
+          "exact_match_rate": 0.5833333333333334,
+          "mean_overlap_f1": 0.8939165878821052,
+          "results": [
+            {
+              "id": "404:paraphrase",
+              "question": "In simple terms, What does HTTP 404 mean?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "HTTP 4040 means the server did not find the requested resource.",
+              "reference": "HTTP 404 means the server did not find the requested resource.",
+              "exact_match": false,
+              "overlap_f1": 0.9090909090909091
+            },
+            {
+              "id": "500:paraphrase",
+              "question": "In simple terms, What does HTTP 500 mean?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "HTTP 5000 means the server encountered an internal error.",
+              "reference": "HTTP 500 means the server encountered an internal error.",
+              "exact_match": false,
+              "overlap_f1": 0.8888888888888888
+            },
+            {
+              "id": "ai:paraphrase",
+              "question": "In simple terms, What is artificial intelligence?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "A prental network is a model with connected layers of learned numerical transformations.",
+              "reference": "Artificial intelligence is the field of building systems that perform tasks associated with human intelligence.",
+              "exact_match": false,
+              "overlap_f1": 0.21428571428571427
+            },
+            {
+              "id": "algorithm:paraphrase",
+              "question": "In simple terms, What is an algorithm?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "An algorithm is a sequence of steps for solving a problem.",
+              "reference": "An algorithm is a sequence of steps for solving a problem.",
+              "exact_match": true,
+              "overlap_f1": 1.0
+            },
+            {
+              "id": "api:paraphrase",
+              "question": "In simple terms, What is an API?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "An API is an interface that lets software components communicate.",
+              "reference": "An API is an interface that lets software components communicate.",
+              "exact_match": true,
+              "overlap_f1": 1.0
+            },
+            {
+              "id": "attention:paraphrase",
+              "question": "In simple terms, What is attention in a Transformer?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "Attention combines information from sequence positions using learned relevance weights.",
+              "reference": "Attention combines information from sequence positions using learned relevance weights.",
+              "exact_match": true,
+              "overlap_f1": 1.0
+            },
+            {
+              "id": "authentication:paraphrase",
+              "question": "In simple terms, What is authentication?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "Authentication verifies the identity of a user or system for each item interface.",
+              "reference": "Authentication verifies the identity of a user or system.",
+              "exact_match": false,
+              "overlap_f1": 0.8181818181818182
+            },
+            {
+              "id": "backend:paraphrase",
+              "question": "In simple terms, What is a backend?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "The backend handles server-side logic, data processing and storage for an application.",
+              "reference": "The backend handles server-side logic, data processing and storage for an application.",
+              "exact_match": true,
+              "overlap_f1": 1.0
+            },
+            {
+              "id": "binary:paraphrase",
+              "question": "In simple terms, What is binary?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "Binary is a base-two number system using the digits 0 and 1.",
+              "reference": "Binary is a base-two number system using the digits 0 and 1.",
+              "exact_match": true,
+              "overlap_f1": 1.0
+            },
+            {
+              "id": "bit:paraphrase",
+              "question": "In simple terms, What is a bit?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "A bit is a binary digit with a value of a value of 0 or 1.",
+              "reference": "A bit is a binary digit with a value of 0 or 1.",
+              "exact_match": false,
+              "overlap_f1": 0.896551724137931
+            },
+            {
+              "id": "boolean:paraphrase",
+              "question": "In simple terms, What is a boolean?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "A boolean is a value that is either true or false.",
+              "reference": "A boolean is a value that is either true or false.",
+              "exact_match": true,
+              "overlap_f1": 1.0
+            },
+            {
+              "id": "branch:paraphrase",
+              "question": "In simple terms, What is a Git branch?",
+              "evaluation_kind": "seen_concept_paraphrase",
+              "generated": "A branch is a movable reference to a line of development in a Git repository.",
+              "reference": "A branch is a movable reference to a line of development in a Git repository.",
+              "exact_match": true,
+              "overlap_f1": 1.0
+            }
+          ]
+        },
+        "heldout_seen_intent_paraphrases": {
+          "examples": 5,
+          "loss": 0.11691804567817599,
+          "perplexity": 1.1240273070200044,
+          "exact_match_rate": 0.4,
+          "mean_overlap_f1": 0.45,
+          "results": [
+            {
+              "id": "conversation:identity:paraphrase",
+              "question": "What should I call you?",
+              "evaluation_kind": "seen_intent_paraphrase",
+              "generated": "I am MiniGPT, a small experimental language model for basic technical questions. My answers can be incorrect.",
+              "reference": "I am MiniGPT, a small experimental language model for basic technical questions. My answers can be incorrect.",
+              "exact_match": true,
+              "overlap_f1": 1.0
+            },
+            {
+              "id": "conversation:greeting:paraphrase",
+              "question": "Hello MiniGPT!",
+              "evaluation_kind": "seen_intent_paraphrase",
+              "generated": "Hello! How can I help you with a technical question?",
+              "reference": "Hello! How can I help you with a technical question?",
+              "exact_match": true,
+              "overlap_f1": 1.0
+            },
+            {
+              "id": "conversation:thanks:paraphrase",
+              "question": "Many thanks!",
+              "evaluation_kind": "seen_intent_paraphrase",
+              "generated": "Goodbye!",
+              "reference": "You are welcome!",
+              "exact_match": false,
+              "overlap_f1": 0.0
+            },
+            {
+              "id": "conversation:help:paraphrase",
+              "question": "Could you help with computing?",
+              "evaluation_kind": "seen_intent_paraphrase",
+              "generated": "I am MiniGPT, a small experimental language model for basic technical questions. My answers can be incorrect.",
+              "reference": "I can try to explain basic programming and computing concepts. Ask me a specific question.",
+              "exact_match": false,
+              "overlap_f1": 0.25
+            },
+            {
+              "id": "conversation:goodbye:paraphrase",
+              "question": "Bye for now!",
+              "evaluation_kind": "seen_intent_paraphrase",
+              "generated": "I am MiniGPT, a small experimental language model for basic technical questions. My answers can be incorrect.",
+              "reference": "Goodbye!",
+              "exact_match": false,
+              "overlap_f1": 0.0
+            }
+          ]
+        }
+      }
+    }
+  }
+}

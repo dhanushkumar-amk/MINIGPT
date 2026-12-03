@@ -1,0 +1,62 @@
+{
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "top_k": null,
+    "repetition_penalty": 1.0,
+    "max_new_tokens": 96
+  },
+  "groups": {
+    "trained_prompt_checks": [
+      "conversation:greeting:0:1",
+      "conversation:greeting:1:0",
+      "python:0",
+      "sql:0",
+      "api:0",
+      "git:0",
+      "docker:0",
+      "ram:0",
+      "ml:0",
+      "database:0",
+      "http:0",
+      "json:0",
+      "legacy:python_json:0:0"
+    ],
+    "heldout_unseen_concepts": [
+      "integration_test",
+      "interpreter",
+      "ssd",
+      "foreign_key",
+      "udp",
+      "embedding",
+      "batch",
+      "authorization"
+    ],
+    "heldout_seen_concept_paraphrases": [
+      "404:paraphrase",
+      "500:paraphrase",
+      "ai:paraphrase",
+      "algorithm:paraphrase",
+      "api:paraphrase",
+      "attention:paraphrase",
+      "authentication:paraphrase",
+      "backend:paraphrase",
+      "binary:paraphrase",
+      "bit:paraphrase",
+      "boolean:paraphrase",
+      "branch:paraphrase"
+    ],
+    "heldout_seen_intent_paraphrases": [
+      "conversation:identity:paraphrase",
+      "conversation:greeting:paraphrase",
+      "conversation:thanks:paraphrase",
+      "conversation:help:paraphrase",
+      "conversation:goodbye:paraphrase"
+    ]
+  },
+  "candidate": "experiments/general_technical_refined/best_checkpoint.pt",
+  "baseline": "experiments/technical_v3_full/best_checkpoint.pt",
+  "selection": "Candidate selected by training validation loss; decoding fixed, no test tuning.",
+  "warning": "Small authored diagnostics. Seen-fact checks are not evidence of broad technical generalization. Training histories may contain related concepts.",
+  "additional_note": "Repeated small diagnostics after continuation chosen from trained-prompt inspection; not a new untouched test benchmark."
+}

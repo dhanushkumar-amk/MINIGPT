@@ -76,3 +76,26 @@ def test_not_ready_without_lifespan(artifacts):
     client = TestClient(create_app(**artifacts))
     assert client.get('/health/live').status_code == 200
     assert client.get('/health/ready').status_code == 503
+
+
+@pytest.mark.parametrize('reason', ['eos', 'length', 'context_length'])
+def test_native_stream_reports_actual_stop_reason_and_throughput(artifacts, monkeypatch, reason):
+    tokenizer = BytePairTokenizer.load(artifacts['tokenizer_path'])
+    token = tokenizer.special_to_id['<eos>'] if reason == 'eos' else tokenizer.encode('x')[0]
+    monkeypatch.setattr('inference.scheduler._sample_next',
+        lambda logits, sequences, **kwargs: torch.tensor([token], device=logits.device))
+    # Leave only one position in the actual model context for this stop path.
+    text = 'x'*63 if reason == 'context_length' else 'x'
+    assert len(tokenizer.encode(text)) == (63 if reason == 'context_length' else 1)
+    app = create_app(**artifacts, requests_per_minute=0)
+    with TestClient(app) as client:
+        with client.stream('POST', '/generate/stream', json={
+            'prompt':text, 'max_new_tokens':8 if reason == 'context_length' else 1,
+            'temperature':0}) as response:
+            events = [json.loads(line[6:]) for line in response.iter_lines() if line.startswith('data: ')]
+        assert response.status_code == 200
+        assert events[-1]['done']
+        metrics = events[-1]['metrics']
+        assert metrics['finish_reason'] == reason
+        assert metrics['generated_tokens'] == 1
+        assert metrics['tokens_per_second'] > 0

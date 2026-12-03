@@ -16,6 +16,8 @@ MiniGPT covers data preparation, a custom byte-level BPE tokenizer, decoder-only
 
 > **Research status:** generated technical answers remain unreliable. The latest fresh test had **0/16 exact matches on answerable questions**. Useful demo answers come from a separate, attributed **91-fact catalog**. Catalog lookup results are not the model's answer accuracy.
 
+**Local direct-answer follow-up:** separate training runs adapt the custom model to greetings and technical questions without a reference passage. See the [training and startup guide](docs/general_technical_training.md), [first-phase results](evaluation/results/general_technical_v1/report.md) and [refinement results](evaluation/results/general_technical_refined/report.md). The new checkpoint is local; the published v3 release above remains unchanged. The playground now defaults to model generation; enable catalog mode explicitly when you want lookup answers.
+
 ## Contents
 
 - [Features](#features)
@@ -155,7 +157,7 @@ The local playground assumes API-key authentication is disabled. If `MINIGPT_API
 
 ## Technical demo
 
-Keep **Use source-backed technical catalog** enabled and try:
+Enable **Use source-backed technical catalog** for lookup mode and try:
 
 - `How do I parse a JSON string in Python?`
 - `Which SQL clause filters rows?`

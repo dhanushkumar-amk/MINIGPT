@@ -478,9 +478,19 @@ def create_app(
             try:
                 async for tokens, done in request.app.state.scheduler.results(job, request):
                     text = tokenizer.decode(tokens, skip_special_tokens=True)
+                    elapsed = time.perf_counter() - started
+                    finish_reason = None
+                    if done:
+                        finish_reason = (
+                            "eos" if tokens[-1] == tokenizer.special_to_id.get("<eos>")
+                            else "length" if len(tokens) >= body.max_new_tokens
+                            else "context_length"
+                        )
                     yield "data: " + json.dumps({"token_id": tokens[-1], "text": text, "done": done, "metrics": {
                         "prompt_tokens": prompt_tokens, "generated_tokens": len(tokens),
-                        "elapsed_seconds": time.perf_counter() - started,
+                        "elapsed_seconds": elapsed,
+                        "tokens_per_second": len(tokens) / elapsed if elapsed else 0.0,
+                        "finish_reason": finish_reason,
                     }}, ensure_ascii=False) + "\n\n"
             except Exception as exc:
                 yield "data: " + json.dumps({"error": {"code": "generation_failed", "message": str(exc)}}) + "\n\n"

@@ -1,0 +1,71 @@
+{
+  "best_epoch": 7,
+  "completed_epochs": 8,
+  "sampled_gpu_temperature_c": {
+    "minimum": 50.0,
+    "maximum": 60.0,
+    "samples": 277
+  },
+  "models": {
+    "v3_baseline": {
+      "trained_prompt_checks": {
+        "examples": 13,
+        "loss": 4.45463273098139,
+        "perplexity": 86.02455089026955,
+        "exact_match_rate": 0.0,
+        "mean_overlap_f1": 0.07827485945075688
+      },
+      "heldout_unseen_concepts": {
+        "examples": 8,
+        "loss": 4.937506098046525,
+        "perplexity": 139.42211055429962,
+        "exact_match_rate": 0.0,
+        "mean_overlap_f1": 0.07398538961038961
+      },
+      "heldout_seen_concept_paraphrases": {
+        "examples": 12,
+        "loss": 4.62490112690986,
+        "perplexity": 101.99268825188955,
+        "exact_match_rate": 0.0,
+        "mean_overlap_f1": 0.09013175396167723
+      },
+      "heldout_seen_intent_paraphrases": {
+        "examples": 5,
+        "loss": 5.168191999197006,
+        "perplexity": 175.5970706645295,
+        "exact_match_rate": 0.0,
+        "mean_overlap_f1": 0.00975609756097561
+      }
+    },
+    "direct_answer": {
+      "trained_prompt_checks": {
+        "examples": 13,
+        "loss": 0.03417531846306559,
+        "perplexity": 1.0347660044119977,
+        "exact_match_rate": 0.9230769230769231,
+        "mean_overlap_f1": 0.989010989010989
+      },
+      "heldout_unseen_concepts": {
+        "examples": 8,
+        "loss": 5.260213188800333,
+        "perplexity": 192.52253056986282,
+        "exact_match_rate": 0.0,
+        "mean_overlap_f1": 0.1581315374793636
+      },
+      "heldout_seen_concept_paraphrases": {
+        "examples": 12,
+        "loss": 0.1399379325818412,
+        "perplexity": 1.1502024065479475,
+        "exact_match_rate": 0.4166666666666667,
+        "mean_overlap_f1": 0.6957459559361734
+      },
+      "heldout_seen_intent_paraphrases": {
+        "examples": 5,
+        "loss": 0.14153935108333826,
+        "perplexity": 1.15204583762061,
+        "exact_match_rate": 0.2,
+        "mean_overlap_f1": 0.2673913043478261
+      }
+    }
+  }
+}
