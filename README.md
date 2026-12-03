@@ -225,12 +225,15 @@ Downloaded datasets and checkpoints are ignored by Git. Experiment commands requ
 | Configured experiments | `python -m training.run_experiments configs/training_experiments.yaml` |
 | Technical continuation/full SFT/LoRA | [Goal and reproduction](docs/technical_training_goal.md) |
 | Answer-focused v3 training | [Protocol and commands](evaluation/results/technical_v3/report.md) |
+| One-million-token Wikipedia pilot | [Methodology and commands](docs/wikipedia_pilot.md) · [Measured results](evaluation/results/wikitext_1m/report.md) |
 | Main benchmark | `python -m evaluation.benchmark_suite` |
 | SFT/LoRA quality comparison | `python -m evaluation.benchmark_technical_quality` |
 | Training/inference profiling | `python -m evaluation.profile_runtime` |
 | Optional CUDA kernels/graphs | [CUDA guide](docs/cuda_kernel_guide.md) |
 
 Exact checkpoint resumption is verified for fixed-order loaders; shuffled/distributed sampler resumption is not implemented. Early stopping saves the best qualifying snapshot separately from the final checkpoint.
+
+The separate **1,000,000-token Wikipedia pilot** completed in 138 seconds. Wikipedia validation perplexity fell from 1,391 to 51.55, but known QA exact matches fell from 13/13 to 0/13. Its candidate is saved separately and was not deployed; raw-text learning and conversational answering require separate evaluation. See the [full pilot report](evaluation/results/wikitext_1m/report.md).
 
 Recent technical runs used four CPU threads, small batches, a memory cap and 100-ms pacing. The thermal guard pauses at 62°C, resumes at 52°C and stops at 72°C or telemetry failure. The v3 run sampled **41–47°C GPU temperature**. Sampling can miss peaks; CPU temperature is not measured.
 

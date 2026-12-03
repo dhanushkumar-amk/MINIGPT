@@ -91,3 +91,21 @@ may still have related information in the model's historical pretraining; no
 global semantic contamination audit is claimed. Preparation records source and
 split hashes. Wikipedia/SQuAD preparation and a downloaded Dolly candidate set
 were not used in this training run.
+
+## WikiText-103 one-million-token pilot
+
+The separate Wikipedia-text continuation uses `Salesforce/wikitext`, configuration
+`wikitext-103-raw-v1`, pinned revision `b08601e04326c79dfdd32d625aee71d232d685c3`.
+The [dataset card](https://huggingface.co/datasets/Salesforce/wikitext) describes its
+Wikipedia source and lists CC BY-SA 3.0 and GFDL license tags. Keep attribution and
+the applicable source terms with any redistributed material. Raw text, token
+streams and weight checkpoints remain local and are not committed to Git.
+
+The training sample selects 2,867 paragraphs from 265 articles and contains exactly
+1,000,000 supervised next-token positions, including boundary tokens. Selected
+validation/test samples have 32,768 targets each. Their article titles and exact
+normalized paragraph hashes are excluded from train. Source partitions, selection
+row indices, titles, hashes and tokenizer identity are recorded in
+`evaluation/results/wikitext_1m/data_manifest.json`. This is a small WikiText sample,
+not a full Wikipedia dump or a new QA annotation collection. Its before/after
+perplexity and trained-answer regression checks measure different behaviors.

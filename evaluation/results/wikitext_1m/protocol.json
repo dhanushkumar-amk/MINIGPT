@@ -1,0 +1,12 @@
+{
+  "training_targets": 1000000,
+  "seed": 107,
+  "source_checkpoint": "experiments/general_technical_refined/best_checkpoint.pt",
+  "source_checkpoint_sha256": "dbdb38b655a7a58dea9cc1799f6403d63f8082c0d8a66a7241ecf4050f08fa80",
+  "dataset_manifest_sha256": "e34c10954644ce80ce78a1786d67261505d6327bd6f9b1d0af961f17a1eabd84",
+  "tokenizer_sha256": "afd99884d9a886c22edae5c74eaa0063822b4a7f5fad2fb8d54c8de8e71f0bd1",
+  "source_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "decoding": "Fixed greedy, up to 96 new tokens, no retrieval.",
+  "deployment_rule": "Keep serving the existing checkpoint unless Wikipedia validation improves and all baseline-correct trained QA probes remain exact. No automatic replacement during this pilot.",
+  "warning": "One short continuation experiment; not evidence of reliable Wikipedia factual question answering. Test used only for a fixed before/after comparison, never tuning."
+}

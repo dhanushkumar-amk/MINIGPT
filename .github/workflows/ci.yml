@@ -18,7 +18,7 @@ jobs:
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r requirements-dev.txt
       - run: python -m compileall -q api model inference training evaluation
-      - run: python -m pytest evaluation/test_production_api.py evaluation/test_training_infrastructure.py evaluation/test_modern_architecture.py evaluation/test_benchmark_suite.py evaluation/test_thermal_training.py evaluation/test_technical_v2_data.py evaluation/test_technical_v3_data.py evaluation/test_technical_retrieval.py evaluation/test_general_technical_data.py -q --junitxml=test-results.xml
+      - run: python -m pytest evaluation/test_production_api.py evaluation/test_training_infrastructure.py evaluation/test_modern_architecture.py evaluation/test_benchmark_suite.py evaluation/test_thermal_training.py evaluation/test_technical_v2_data.py evaluation/test_technical_v3_data.py evaluation/test_technical_retrieval.py evaluation/test_general_technical_data.py evaluation/test_wikitext_pilot.py -q --junitxml=test-results.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with:
