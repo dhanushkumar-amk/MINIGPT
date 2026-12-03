@@ -47,3 +47,7 @@ python -m evaluation.report_technical_v3
 ```
 
 Use fresh output directories for repeat training. Temperature logs and source HTML remain local; source/data hashes, run configs and evaluation outputs are tracked.
+
+## Verified Hugging Face publication
+
+Published at [Dhanushkumaramk/minigpt-techqa technical-v3](https://huggingface.co/Dhanushkumaramk/minigpt-techqa/tree/main/technical-v3). Hub commit: `9cf99daacec9facfcc516d4af0424366fe1a5d06`. Downloaded remote weights matched the local SHA256; safetensors also passed exact-logit roundtrip checks. See huggingface_upload.json and release_manifest.json.

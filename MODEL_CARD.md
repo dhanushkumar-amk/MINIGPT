@@ -23,6 +23,8 @@ They are not reliable technical-support assistants.
 
 A later technical-v2 training cycle is documented in the [training report](https://github.com/dhanushkumar-amk/MINIGPT/blob/main/evaluation/results/technical_v2/report.md). Its local checkpoints are separate from the prepared release described below and also remain unreliable on generated technical answers.
 
+A [technical-v3 research release](https://huggingface.co/Dhanushkumaramk/minigpt-techqa/tree/main/technical-v3) is now published in a versioned folder. Its separate model card and fresh-test report document zero answerable exact matches. The artifact descriptions below refer to the earlier full-SFT/merged-LoRA package.
+
 ## Artifacts and architecture
 
 The prepared release's root `model.safetensors` contains full-SFT inference weights.

@@ -18,8 +18,7 @@ This repository is in active development. The data loader supports local text, J
 - [Measured resume bullets](docs/resume_bullets.md)
 - [Prepared Hugging Face release and upload steps](docs/huggingface_release.md)
 
-Hugging Face upload is pending local authentication; the validated inference-only
-package is ready under `experiments/hf_release/`. The demonstration video is deferred.
+The [technical-v3 research checkpoint](https://huggingface.co/Dhanushkumaramk/minigpt-techqa/tree/main/technical-v3) is published on Hugging Face with verified weight hashes. The older inference-only package is also available locally under `experiments/hf_release/`. The demonstration video is deferred.
 
 ## Benchmark comparison charts
 
@@ -590,3 +589,5 @@ with Docker, and `MINIGPT_TECHNICAL_CATALOG` can override its path.
 
 The prepared v3 Hub package uses custom MiniGPT safetensors and includes its
 limitations in the [research model card](docs/technical_v3_model_card.md).
+
+Published research weights: [Hugging Face technical-v3](https://huggingface.co/Dhanushkumaramk/minigpt-techqa/tree/main/technical-v3). The [upload receipt](evaluation/results/technical_v3/huggingface_upload.json) records the commit and successful remote SHA256 check. Use the custom loading steps in the release model card.

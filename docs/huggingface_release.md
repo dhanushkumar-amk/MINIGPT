@@ -1,5 +1,11 @@
 # Hugging Face release
 
+## Published technical v3
+
+The [v3 research checkpoint](https://huggingface.co/Dhanushkumaramk/minigpt-techqa/tree/main/technical-v3) is now public. Its [receipt](../evaluation/results/technical_v3/huggingface_upload.json) records the Hub commit and verified remote weight hash. It is stored in a versioned folder, preserving the existing root files. The fresh test still had zero exact matches on answerable questions; this is a research artifact, not a reliable technical assistant.
+
+To republish that release, run `python -m training.release_technical_v3 --upload`. The older full-SFT/merged-LoRA preparation workflow is described below.
+
 ## Prepared artifacts
 
 `experiments/hf_release/` contains full-SFT and merged-LoRA FP32 safetensors,
@@ -9,8 +15,7 @@ against the live adapted model and both safetensors reloads reproduce logits exa
 The [tracked manifest](release_manifest.json) records source and output hashes.
 The model card explains this project's custom loading path and known limitations.
 
-No authenticated Hub session was available when this package was prepared. There
-was also no Hugging Face plugin connection. Preparation is complete; upload is pending.
+The older package was prepared before Hub login. The technical-v3 publication above is now complete; its receipt does not claim the old merged-LoRA package was uploaded by this session.
 
 ## Upload
 

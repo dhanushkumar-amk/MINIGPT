@@ -1,0 +1,10 @@
+{
+  "repo_id": "Dhanushkumaramk/minigpt-techqa",
+  "commit_url": "https://huggingface.co/Dhanushkumaramk/minigpt-techqa/commit/9cf99daacec9facfcc516d4af0424366fe1a5d06",
+  "commit_sha": "9cf99daacec9facfcc516d4af0424366fe1a5d06",
+  "model_url": "https://huggingface.co/Dhanushkumaramk/minigpt-techqa/tree/main/technical-v3",
+  "remote_weights_bytes": 55574768,
+  "uploaded": true,
+  "remote_weights_sha256_verified": true,
+  "note": "Versioned folder preserves existing root model files. Weights and tokenizer use custom MiniGPT loaders."
+}

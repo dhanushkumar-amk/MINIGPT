@@ -41,6 +41,11 @@ def main():
         'python -m evaluation.evaluate_technical_v3',
         'python -m evaluation.report_technical_v3',
         '```','', 'Use fresh output directories for repeat training. Temperature logs and source HTML remain local; source/data hashes, run configs and evaluation outputs are tracked.']
+    receipt_path=output/'huggingface_upload.json'
+    if receipt_path.exists():
+        receipt=json.loads(receipt_path.read_text(encoding='utf8'))
+        lines += ['', '## Verified Hugging Face publication', '',
+            f"Published at [{receipt['repo_id']} technical-v3]({receipt['model_url']}). Hub commit: `{receipt['commit_sha']}`. Downloaded remote weights matched the local SHA256; safetensors also passed exact-logit roundtrip checks. See huggingface_upload.json and release_manifest.json."]
     (output/'report.md').write_text('\n'.join(lines)+'\n',encoding='utf8')
 
 

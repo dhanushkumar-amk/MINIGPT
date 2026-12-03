@@ -1,0 +1,12 @@
+{
+  "format": "custom-minigpt-safetensors",
+  "training_run": "20261203T062059Z-51b6a69923",
+  "source_commit": "03669ffc97342080b53cb96bb3a36df3c59db3de",
+  "source_checkpoint_sha256": "43faaf6381f79b913cb879fe66d749165c18329185340676231bf256c2e22efc",
+  "weights_sha256": "243b11f09fc69f81b3524fff13f332567caf6fce5bcd916e21b893295f5d6183",
+  "tokenizer_sha256": "afd99884d9a886c22edae5c74eaa0063822b4a7f5fad2fb8d54c8de8e71f0bd1",
+  "safetensors_roundtrip_exact": true,
+  "best_epoch": 2,
+  "fresh_test_examples": 20,
+  "warning": "Research checkpoint. Zero exact matches on 16 answerable fresh test questions. Retrieval demo is a separate catalog lookup system."
+}

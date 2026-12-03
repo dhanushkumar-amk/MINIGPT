@@ -141,7 +141,15 @@ Build the frontend after training and inference work:
 - [x] Add temperature monitoring, paced batches and cooldown/stop controls.
 - [x] Complete technical continuation and matched full-SFT/LoRA runs.
 - [x] Save held-out evaluations, temperature logs and [training results](evaluation/results/technical_v2/report.md).
-- [ ] Achieve reliable technical answers: the current run has zero exact matches on 12 answerable held-out examples.
+- [ ] Achieve reliable technical answers: the latest fresh test has zero exact matches on 16 answerable examples ([v3 report](evaluation/results/technical_v3/report.md)).
+
+### Technical v3 follow-up
+
+- [x] Review validation failures and reduce repetitive refusal training.
+- [x] Expand short-answer data and reserve fresh source-held-out validation/test sets.
+- [x] Run a temperature-monitored controlled training experiment with early stopping.
+- [x] Add a finite source-backed technical catalog to the demo with explicit abstention.
+- [x] Publish the experimental checkpoint and [verification receipt](evaluation/results/technical_v3/huggingface_upload.json).
 
 ## Phase 15: Inference Engineering
 
@@ -221,7 +229,7 @@ Implementation details, supported devices, and checks: [inference runtime](evalu
 
 - [x] Create detailed system architecture diagrams.
 - [x] Document training and fine-tuning methodology.
-- [ ] Publish model checkpoints on Hugging Face (validated package ready; waiting for local Hub authentication; [upload steps](docs/huggingface_release.md)).
+- [x] Publish a research checkpoint on Hugging Face ([technical v3](https://huggingface.co/Dhanushkumaramk/minigpt-techqa/tree/main/technical-v3); remote weight hash verified).
 - [x] Create a model card with limitations.
 - [x] Document benchmark methodology and results.
 - [x] Add benchmark comparison charts to README.
