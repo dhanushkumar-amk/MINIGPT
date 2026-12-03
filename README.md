@@ -2,6 +2,14 @@
 
 **A small GPT built from scratch in PyTorch, with reproducible training, a source-backed technical demo, and measured inference experiments.**
 
+**Model specification:** [Complete dimensions, weights, Transformer block, algorithms and training settings](docs/model_specification.md)
+
+| Parameters | Blocks | Hidden width | Attention | MLP / activation | Dropout | Vocabulary / context |
+|---:|---:|---:|---|---|---|---|
+| 13,891,584 | 6 | 384 | 6 heads x 64; 6 KV heads | 384 → 1,536 → 384; GELU | 0.1 in training | 8,192 / 256 tokens |
+
+The published baseline uses pre-LayerNorm, learned positional embeddings and tied input/output weights, released as FP32 safetensors. See the specification for exact weight shapes and parameter counts by component.
+
 [Research checkpoint](https://huggingface.co/Dhanushkumaramk/minigpt-techqa/tree/main/technical-v3) · [Model card](docs/technical_v3_model_card.md) · [Architecture](docs/architecture.md) · [Benchmarks](docs/benchmark_methodology.md) · [Checklist](checklist.md)
 
 MiniGPT covers data preparation, a custom byte-level BPE tokenizer, decoder-only Transformer training, full fine-tuning and LoRA, evaluation, and serving through FastAPI and a React playground. The main model has **13.9 million parameters**, an **8,192-token vocabulary**, and a **256-token context**.
