@@ -13,6 +13,18 @@ Use these for an ML engineering or AI engineering resume. Retain the workload qu
 - Implemented native CPU **INT8 and packed INT4 inference**; reduced serialized model state by **57.3% with INT8**, from **53.02 to 22.66 MiB**, and evaluated quantization effects on latency and held-out answer-token perplexity.
 - Delivered a **FastAPI and React playground** with streaming generation, OpenAI-compatible completion endpoints and Prometheus metrics; added Docker delivery through GitHub Actions and verified **68 Python tests and five frontend tests**.
 
+## Four bullets by project area
+
+- **Transformer:** Built a **13.9M-parameter language model from scratch in PyTorch** with an **8,192-token byte-level BPE tokenizer**, positional embeddings, multi-head causal self-attention, and Transformer decoder blocks; continued pretraining through **31M Wikipedia targets**.
+
+- **Inference:** Engineered **KV caching, separate prefill/decode phases, continuous batching, bounded queues, and streaming cancellation**, measuring **15.69 requests/s at four-client concurrency**, versus **8.05 requests/s with one client**, in a local RTX 3050 in-process API benchmark.
+
+- **Fine-tuning:** Implemented **supervised fine-tuning and rank-eight LoRA** with prompt-loss masking, reducing trainable parameters from **13.89M to 110,592 (99.2% fewer)** and comparing both methods on **61 held-out technical questions**.
+
+- **Benchmarking:** Developed reproducible **TTFT, TPOT, latency percentile, throughput, memory, and quantization benchmarks**; measured **13.1% higher generation throughput with SDPA** on a fixed RTX 3050 workload and **57.3% smaller serialized model state with CPU INT8**, exporting JSON/CSV reports and Matplotlib charts.
+
+Use this version instead of the recommended set when you want one bullet each for architecture, inference, fine-tuning and benchmarking. The evidence and claim boundaries below apply to both sets.
+
 ## Alternatives by role
 
 Replace a recommended bullet with a relevant alternative; do not use every bullet on the same resume.
