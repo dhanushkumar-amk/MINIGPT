@@ -1,0 +1,188 @@
+{
+  "protocol": {
+    "seed": 131,
+    "source": "experiments/wikitext_21m/minigpt-medium_wikipedia_21m.pt",
+    "source_sha256": "32f1a5abca22401fe757f9db4ba3a3538d7a4a51800175f9ac58d663eeacb931",
+    "dataset_sha256": "fa03b383c540bafe0ad32a52f1de2c6abc3a0dc64c9dbdc6abec409095b260fc",
+    "epochs": 4,
+    "learning_rate": 0.0001,
+    "min_learning_rate": 1e-06,
+    "warmup_updates": 32,
+    "replay_intervals": [
+      8,
+      4
+    ],
+    "replay_sequence_length": 256,
+    "selection": "Per-epoch QA validation loss plus penalty 0.5*max(0, wiki_loss-baseline_wiki_loss-log(1.5)); candidate comparison uses the same criterion. Test never selects settings. Final decoding greedy, 96-token maximum.",
+    "warning": "Small bounded pilot; public answer annotations and normalized question families do not establish global semantic independence or expert-verified accuracy. Multiple-choice science is separate from open QA."
+  },
+  "candidates": [
+    {
+      "name": "replay_every_8",
+      "source": "experiments/wikitext_21m/minigpt-medium_wikipedia_21m.pt",
+      "before": {
+        "qa_loss": 4.232460516272153,
+        "wiki_loss": 2.9334880635142326
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 3.2729469063146555,
+          "qa_validation_loss": 2.816959799893328,
+          "wiki_validation_loss": 3.156844012439251,
+          "wiki_perplexity": 23.496324682728048,
+          "selection_score": 2.816959799893328,
+          "qa_targets": 239153,
+          "qa_batches": 1846,
+          "replay_targets": 58880,
+          "replay_batches": 230,
+          "tokens": 298033,
+          "duration_seconds": 288.78642099996796,
+          "tokens_per_second": 1032.0187457845639,
+          "peak_gpu_memory_mb": 495.47412109375
+        },
+        {
+          "epoch": 2,
+          "train_loss": 3.000237542039955,
+          "qa_validation_loss": 2.681130529256976,
+          "wiki_validation_loss": 3.1014344468712807,
+          "wiki_perplexity": 22.22981591180198,
+          "selection_score": 2.681130529256976,
+          "qa_targets": 239153,
+          "qa_batches": 1846,
+          "replay_targets": 58880,
+          "replay_batches": 230,
+          "tokens": 298033,
+          "duration_seconds": 289.10492630000226,
+          "tokens_per_second": 1030.8817764341143,
+          "peak_gpu_memory_mb": 495.1962890625
+        },
+        {
+          "epoch": 3,
+          "train_loss": 2.850352306124413,
+          "qa_validation_loss": 2.6202669489686663,
+          "wiki_validation_loss": 3.0589489564299583,
+          "wiki_perplexity": 21.305152746278115,
+          "selection_score": 2.6202669489686663,
+          "qa_targets": 239153,
+          "qa_batches": 1846,
+          "replay_targets": 58880,
+          "replay_batches": 230,
+          "tokens": 298033,
+          "duration_seconds": 286.4651415999979,
+          "tokens_per_second": 1040.3813823049884,
+          "peak_gpu_memory_mb": 495.1962890625
+        },
+        {
+          "epoch": 4,
+          "train_loss": 2.766635622187432,
+          "qa_validation_loss": 2.610909904388875,
+          "wiki_validation_loss": 3.044382266700268,
+          "wiki_perplexity": 20.997056614807217,
+          "selection_score": 2.610909904388875,
+          "qa_targets": 239153,
+          "qa_batches": 1846,
+          "replay_targets": 58880,
+          "replay_batches": 230,
+          "tokens": 298033,
+          "duration_seconds": 289.68898189999163,
+          "tokens_per_second": 1028.8033671328546,
+          "peak_gpu_memory_mb": 495.1962890625
+        }
+      ],
+      "best_score": 2.610909904388875,
+      "best_checkpoint": "experiments\\qa_recovery\\replay_every_8\\best.pt"
+    },
+    {
+      "name": "replay_every_4",
+      "source": "experiments/wikitext_21m/minigpt-medium_wikipedia_21m.pt",
+      "before": {
+        "qa_loss": 4.232460516272153,
+        "wiki_loss": 2.9334880635142326
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 3.2672816436614167,
+          "qa_validation_loss": 2.8166766344450735,
+          "wiki_validation_loss": 3.1032556667923927,
+          "wiki_perplexity": 22.27033818416755,
+          "selection_score": 2.8166766344450735,
+          "qa_targets": 239153,
+          "qa_batches": 1846,
+          "replay_targets": 118016,
+          "replay_batches": 461,
+          "tokens": 357169,
+          "duration_seconds": 324.67224069999065,
+          "tokens_per_second": 1100.0909693725173,
+          "peak_gpu_memory_mb": 498.490234375
+        },
+        {
+          "epoch": 2,
+          "train_loss": 3.028486316760031,
+          "qa_validation_loss": 2.694242144941429,
+          "wiki_validation_loss": 3.0559237599372864,
+          "wiki_perplexity": 21.240797865075,
+          "selection_score": 2.694242144941429,
+          "qa_targets": 239153,
+          "qa_batches": 1846,
+          "replay_targets": 118016,
+          "replay_batches": 461,
+          "tokens": 357169,
+          "duration_seconds": 330.40672049997374,
+          "tokens_per_second": 1080.9979877513672,
+          "peak_gpu_memory_mb": 496.7939453125
+        },
+        {
+          "epoch": 3,
+          "train_loss": 2.896541280863163,
+          "qa_validation_loss": 2.616494346843763,
+          "wiki_validation_loss": 3.0001735165715218,
+          "wiki_perplexity": 20.08902239907692,
+          "selection_score": 2.616494346843763,
+          "qa_targets": 239153,
+          "qa_batches": 1846,
+          "replay_targets": 118016,
+          "replay_batches": 461,
+          "tokens": 357169,
+          "duration_seconds": 10219.401146599965,
+          "tokens_per_second": 34.95009099616679,
+          "peak_gpu_memory_mb": 499.9931640625
+        },
+        {
+          "epoch": 4,
+          "train_loss": 2.8177137689341416,
+          "qa_validation_loss": 2.607928476061644,
+          "wiki_validation_loss": 2.9854131564497948,
+          "wiki_perplexity": 19.79467884638144,
+          "selection_score": 2.607928476061644,
+          "qa_targets": 239153,
+          "qa_batches": 1846,
+          "replay_targets": 118016,
+          "replay_batches": 461,
+          "tokens": 357169,
+          "duration_seconds": 332.61921580001945,
+          "tokens_per_second": 1073.8074742342626,
+          "peak_gpu_memory_mb": 497.61962890625
+        }
+      ],
+      "best_score": 2.607928476061644,
+      "best_checkpoint": "experiments\\qa_recovery\\replay_every_4\\best.pt"
+    }
+  ],
+  "selection": {
+    "selected": "replay_every_4",
+    "checkpoint": "experiments\\qa_recovery\\replay_every_4\\best.pt",
+    "checkpoint_sha256": "19d83a6db47e3eaa447d68aee3a41a1ffd25ae24a0d6c9504e83aeaf13b40306",
+    "candidates": [
+      {
+        "name": "replay_every_8",
+        "score": 2.610909904388875
+      },
+      {
+        "name": "replay_every_4",
+        "score": 2.607928476061644
+      }
+    ]
+  }
+}

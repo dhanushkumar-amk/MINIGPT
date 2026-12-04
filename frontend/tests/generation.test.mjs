@@ -24,3 +24,10 @@ test('An explicit completion choice works with QA models and older WikiText path
 test('Catalog lookup still receives an extractable user question with a Wikipedia model', () => {
   assert.equal(formatGenerationPrompt('What is SQL?', 'auto', wiki, true), '<bos>\n<user>\nWhat is SQL?\n<assistant>\n')
 })
+
+test('QA adaptation takes precedence over inherited Wikipedia provenance in auto mode', () => {
+  const adapted = { checkpoint: 'experiments/wikitext_qa/best.pt', checkpoint_metadata: { qa_finetuned: true, cumulative_wikipedia_training_targets: 21000000 } }
+  assert.equal(resolvePromptMode('auto', adapted), 'chat')
+  assert.equal(formatGenerationPrompt('hi', 'auto', adapted), '<bos>\n<user>\nhi\n<assistant>\n')
+  assert.equal(resolvePromptMode('completion', adapted), 'completion')
+})

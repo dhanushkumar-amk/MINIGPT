@@ -1,0 +1,15 @@
+{
+  "selected": "replay_every_4",
+  "checkpoint": "experiments\\qa_recovery\\replay_every_4\\best.pt",
+  "checkpoint_sha256": "19d83a6db47e3eaa447d68aee3a41a1ffd25ae24a0d6c9504e83aeaf13b40306",
+  "candidates": [
+    {
+      "name": "replay_every_8",
+      "score": 2.610909904388875
+    },
+    {
+      "name": "replay_every_4",
+      "score": 2.607928476061644
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "seed": 131,
+  "counts": {
+    "train": 7381,
+    "validation": 1092,
+    "test": 3564
+  },
+  "sources": [
+    {
+      "repo": "OpenAssistant/oasst1",
+      "revision": "fdf72ae0827c1cda404aff25b6603abec9e3399b",
+      "license": "apache-2.0"
+    },
+    {
+      "repo": "allenai/ai2_arc",
+      "revision": "210d026faf9955653af8916fad021475a3f00453",
+      "license": "cc-by-sa-4.0"
+    },
+    {
+      "repo_id": "databricks/databricks-dolly-15k",
+      "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+      "filename": "databricks-dolly-15k.jsonl"
+    }
+  ],
+  "distributions": {
+    "train": {
+      "ARC:science_multiple_choice": 3211,
+      "authored:weighted_training": 300,
+      "authored:training": 552,
+      "Dolly:direct_qa": 2583,
+      "OASST:direct_qa": 462,
+      "authored:previously_trained_catalog_fact": 273
+    },
+    "validation": {
+      "authored:seen_concept_paraphrase": 92,
+      "Dolly:direct_qa": 140,
+      "ARC:science_multiple_choice": 832,
+      "OASST:direct_qa": 19,
+      "authored:unseen_concept": 4,
+      "authored:seen_intent_paraphrase": 5
+    },
+    "test": {
+      "ARC:science_multiple_choice": 3389,
+      "Dolly:direct_qa": 158,
+      "authored:unseen_concept": 8,
+      "OASST:direct_qa": 9
+    }
+  },
+  "discarded": {
+    "ARC:length": 319,
+    "OASST:length": 457,
+    "Dolly:length": 1374,
+    "Dolly:known_incorrect_sql": 1,
+    "duplicate_family": 112,
+    "protected_training_family": 22
+  },
+  "split_sha256": {
+    "train": "8b556396c61f76304b4dfed32cea3818d6beb51e778cffdd47f1a2b6a6d54ac6",
+    "validation": "20403295d994425ce2577bf0a7a8424794ebb9070d6dab40cc48be16323a3649",
+    "test": "126661bac553bb4f1af07cfa01bbfbfa5b7a44bc404d708824fde9a90332bee3"
+  },
+  "protocol": "Complete examples only, no answer truncation. ARC official question-ID families and OASST root conversations retained within source partitions; Dolly normalized question-hash groups split before preparation. Exact duplicate question families protected across partitions. Authored seen-fact paraphrases remain labelled. Global semantic concept overlap and historical pretraining contamination are not fully audited. Public-source annotations/review are not independent expert verification of every retained answer. Science multiple-choice results must not be called open technical QA accuracy."
+}

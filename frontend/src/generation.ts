@@ -7,6 +7,7 @@ export function wikipediaTrainingTokens(model: ModelHint): number {
 
 export function resolvePromptMode(mode: PromptMode, model: ModelHint): 'chat' | 'completion' {
   if (mode !== 'auto') return mode
+  if (model?.checkpoint_metadata?.qa_finetuned) return 'chat'
   return wikipediaTrainingTokens(model) > 0 || String(model?.checkpoint ?? '').includes('wikitext_') ? 'completion' : 'chat'
 }
 

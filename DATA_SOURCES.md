@@ -157,3 +157,28 @@ are repeated diagnostic samples, not fresh untouched benchmarks. The manifest at
 `evaluation/results/wikitext_21m/data_manifest.json` records all three ancestor
 hashes and the new selection. Historical semantic overlap is not audited, and
 source terms and local treatment of raw text/weights remain as described above.
+
+## QA recovery with public answers and Wikipedia replay
+
+The bounded QA pilot combines complete short examples from pinned sources:
+OpenAssistant OASST1 (`fdf72ae0827c1cda404aff25b6603abec9e3399b`, Apache 2.0),
+AI2 ARC (`210d026faf9955653af8916fad021475a3f00453`, CC BY-SA 4.0), and Databricks
+Dolly (`bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a`, CC BY-SA 3.0), plus the earlier
+authored technical seeds and catalog examples. Public-source review/answer keys
+are not an independent expert verification of every example. One identified
+incorrect Dolly SQL answer was excluded; full answer text is retained or the
+example is rejected for exceeding the 256-token context, rather than truncated.
+
+The prepared training set has 3,211 ARC science multiple-choice records, 2,583
+Dolly direct QA, 462 OASST root-question/answer pairs and 1,125 authored/weighted
+records. These are not all unique facts or all computing questions. ARC choice
+tasks are evaluated separately from open QA. Official source partitions/root
+conversation groups and normalized question families are protected across splits;
+global semantic/pretraining overlap is not fully audited. Raw text and public
+source-message user IDs remain local and ignored by Git.
+
+Wikipedia replay uses only the 21M training token stream. Its repeated positions
+are logged separately and are not counted as new unique Wikipedia data in the
+additional 10M raw-text stage. This QA branch is preserved separately from the
+subsequent 31M raw-pretraining branch, preventing another silent overwrite of
+the recovered QA model. See [QA methodology](docs/qa_recovery.md).
