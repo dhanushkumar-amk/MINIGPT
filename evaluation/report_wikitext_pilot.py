@@ -28,6 +28,10 @@ def main():
             thermal.append({'stage':stage,**json.loads(line)})
     with (out/'thermal_samples.csv').open('w',newline='',encoding='utf8') as stream:
         writer=csv.DictWriter(stream,fieldnames=list(thermal[0]));writer.writeheader();writer.writerows(thermal)
+    sample_gaps={}
+    for stage in ['baseline','training','evaluation']:
+        samples=[r for r in thermal if r['stage']==stage]
+        sample_gaps[stage]=max((b['monotonic_seconds']-a['monotonic_seconds'] for a,b in zip(samples,samples[1:])),default=0)
     train=run['training'];before=run['before'];after=run['after']
     summary=dict(training_target_tokens=train['tokens'],training_seconds=train['duration_seconds'],
         cumulative_wikipedia_training_targets=run['protocol'].get('cumulative_wikipedia_training_targets',quota),
@@ -35,7 +39,7 @@ def main():
         excluded_previous_training_articles=data.get('excluded_previous_training_articles',0),
         training_tokens_per_second=train['tokens_per_second'],optimizer_updates=train['optimizer_updates'],
         peak_gpu_tensor_mib=train['peak_gpu_memory_mb'],
-        sampled_gpu_temperature_c=dict(minimum=min(r['temperature_c'] for r in thermal),maximum=max(r['temperature_c'] for r in thermal),samples=len(thermal)),
+        sampled_gpu_temperature_c=dict(minimum=min(r['temperature_c'] for r in thermal),maximum=max(r['temperature_c'] for r in thermal),samples=len(thermal),maximum_sample_gap_seconds_by_stage=sample_gaps),
         before={s:{k:v for k,v in row.items() if k!='results'} for s,row in before.items()},
         after={s:{k:v for k,v in row.items() if k!='results'} for s,row in after.items()},
         eligible_for_serving_by_frozen_rule=run['eligible_for_serving_by_frozen_rule'],
@@ -78,6 +82,13 @@ def main():
         f"Eligible under the predeclared validation/QA preservation rule: **{run['eligible_for_serving_by_frozen_rule']}**.",
         'The existing playground checkpoint is preserved. The pilot does not automatically replace a running API model.']
     temp=summary['sampled_gpu_temperature_c']
+    environment=experiment/'environment_events.json'
+    if environment.exists():
+        shutil.copyfile(environment,out/'environment_events.json')
+        event=json.loads(environment.read_text(encoding='utf8'))
+        lines+=['','### Recorded interruption','',event['observation'],event['timing_policy'],
+                f"Largest thermal-reading gap in training: {sample_gaps['training']:.2f} seconds.",
+                '[Recorded environment event](environment_events.json)']
     guide=args.guide or ('wikipedia_5m.md' if quota==5_000_000 else 'wikipedia_pilot.md')
     lines+=['',f"GPU temperature samples across preparation-independent evaluation/training stages: {temp['minimum']:.0f}-{temp['maximum']:.0f} C over {temp['samples']} readings. The guard pauses at 62 C, resumes at 52 C and stops at 72 C or telemetry failure. Samples may miss peaks; CPU temperature is not measured.",'',
         '## Reproducibility','',

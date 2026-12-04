@@ -1,0 +1,6 @@
+{
+  "observation": "Windows System log records application-requested sleep at 2026-12-04 16:01:58 Asia/Calcutta and return from low power at 16:48:49. Training process resumed and continued the same run.",
+  "sleep_reason": "Application API",
+  "source": "Microsoft-Windows-Kernel-Power event42 and Microsoft-Windows-Power-Troubleshooter event1",
+  "timing_policy": "Elapsed training duration and throughput include this gap. Temperature samples do not cover the gap. Cause beyond the reported sleep reason is not established."
+}

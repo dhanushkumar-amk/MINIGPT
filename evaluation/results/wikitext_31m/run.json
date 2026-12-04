@@ -1,0 +1,352 @@
+{
+  "protocol": {
+    "training_targets": 10000000,
+    "seed": 107,
+    "source_checkpoint": "experiments/wikitext_21m/minigpt-medium_wikipedia_21m.pt",
+    "previous_wikipedia_training_targets": 21000000,
+    "cumulative_wikipedia_training_targets": 31000000,
+    "source_checkpoint_sha256": "32f1a5abca22401fe757f9db4ba3a3538d7a4a51800175f9ac58d663eeacb931",
+    "dataset_manifest_sha256": "fb84c5a50b7aee797c7ffff8fdb8ce62ddc3426585e0645a3391744d0975c35b",
+    "tokenizer_sha256": "afd99884d9a886c22edae5c74eaa0063822b4a7f5fad2fb8d54c8de8e71f0bd1",
+    "source_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "decoding": "Fixed greedy, up to 96 new tokens, no retrieval.",
+    "deployment_rule": "Require improved Wikipedia validation and all 13 trained QA probes exact; a zero-correct source checkpoint cannot qualify vacuously. No automatic serving replacement.",
+    "warning": "One short continuation experiment; not evidence of reliable Wikipedia factual question answering. Test used only for a fixed before/after comparison, never tuning."
+  },
+  "model_config": {
+    "name": "minigpt-medium",
+    "vocab_size": 8192,
+    "context_length": 256,
+    "hidden_size": 384,
+    "num_layers": 6,
+    "num_heads": 6,
+    "intermediate_size": 1536,
+    "dropout": 0.1,
+    "bias": true,
+    "tie_embeddings": true,
+    "activation": "gelu",
+    "normalization": "layernorm",
+    "positional_encoding": "learned",
+    "feedforward_type": "mlp",
+    "attention_backend": "manual",
+    "num_kv_heads": null
+  },
+  "training_config": {
+    "seed": 107,
+    "device": "cuda",
+    "cpu_threads": 4,
+    "gpu_memory_fraction": 0.35,
+    "micro_batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "learning_rate": 3e-05,
+    "min_learning_rate": 3e-06,
+    "weight_decay": 0.1,
+    "warmup_steps": 128,
+    "max_grad_norm": 1.0,
+    "precision": "bf16",
+    "checkpoint_interval": 100,
+    "thermal": {
+      "pause_c": 62,
+      "resume_c": 52,
+      "stop_c": 72,
+      "poll_seconds": 2.0,
+      "batch_delay_seconds": 0.1,
+      "max_cooldown_seconds": 300
+    }
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3050",
+    "pytorch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cpu_threads": 4
+  },
+  "before": {
+    "validation": {
+      "loss": 2.9334880635142326,
+      "perplexity": 18.793067719565588,
+      "target_tokens": 32768
+    },
+    "test": {
+      "loss": 2.9776597395539284,
+      "perplexity": 19.641795897470384,
+      "target_tokens": 32768
+    },
+    "trained_qa_checks": {
+      "examples": 13,
+      "loss": 2.962440291770191,
+      "perplexity": 19.345121943869035,
+      "exact_match_rate": 0.0,
+      "mean_overlap_f1": 0.03251116468747849,
+      "results": [
+        {
+          "id": "conversation:greeting:0:1",
+          "question": "hi",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the first of the South Committ , and the Company of the Company of the Company of the Company of the Company of the Company . The first time , the Company was",
+          "reference": "Hello! How can I help you with a technical question?",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        },
+        {
+          "id": "conversation:greeting:1:0",
+          "question": "hello",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the first of the South Committ , and the Company of the Company of the Company of the Company of the Company of the Company . The first time , the Company was",
+          "reference": "Hello! How can I help you with a technical question?",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        },
+        {
+          "id": "python:0",
+          "question": "What is Python?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the Proto , and the Providence of the Provious Committ , and the Committed States . The South Committed States , the Committed States , and the Committed States",
+          "reference": "Python is a high-level programming language used for scripting, automation, web development and data analysis.",
+          "exact_match": false,
+          "overlap_f1": 0.04878048780487805
+        },
+        {
+          "id": "sql:0",
+          "question": "What is SQL?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the South Committ Committed States , and the Company of the Company of the Company of the Committ . The Company was the first time of the Company , the Comp",
+          "reference": "SQL is a language for querying and managing relational databases.",
+          "exact_match": false,
+          "overlap_f1": 0.05128205128205128
+        },
+        {
+          "id": "api:0",
+          "question": "What is an API?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the American American American American American American American , and the American American American American American American , and the American American Amer",
+          "reference": "An API is an interface that lets software components communicate.",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        },
+        {
+          "id": "git:0",
+          "question": "What is Git?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the Guard , and the Great Company , and the Company of the Company of the Company of the Company . The Company was the first first in the 199999 , and ",
+          "reference": "Git is a distributed version control system for tracking changes to files.",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        },
+        {
+          "id": "docker:0",
+          "question": "What is Docker?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the South of the South Committ Committ , and the Committ of the Committ Committed States . The Committ of the Committee of the Company of the Company of",
+          "reference": "Docker is a platform for building and running applications in containers.",
+          "exact_match": false,
+          "overlap_f1": 0.05128205128205128
+        },
+        {
+          "id": "ram:0",
+          "question": "What is RAM?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the South American American American American , and the American American American American American American American American American , and the American Americ",
+          "reference": "RAM is volatile working memory used by running programs.",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        },
+        {
+          "id": "ml:0",
+          "question": "What is machine learning?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the first time of the South Committ Committ , and the Committ Company , and the Company of the Company of the Company . The Company was the first first in the 1",
+          "reference": "Machine learning trains models to learn patterns from data and make predictions.",
+          "exact_match": false,
+          "overlap_f1": 0.046511627906976744
+        },
+        {
+          "id": "database:0",
+          "question": "What is a database?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " of the South Committ , and the Committ of the Committ of the Committ of the Company of the Committ of the Company . The first time , the Company was the first first in",
+          "reference": "A database is an organized collection of data that can be stored, queried and updated.",
+          "exact_match": false,
+          "overlap_f1": 0.0851063829787234
+        },
+        {
+          "id": "http:0",
+          "question": "What is HTTP?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the South of the South Committing of the Committ Committ , and the Committed States . The Committ of the Company of the Company of the Company of the Com",
+          "reference": "HTTP is a protocol for exchanging requests and responses between clients and servers.",
+          "exact_match": false,
+          "overlap_f1": 0.09523809523809523
+        },
+        {
+          "id": "json:0",
+          "question": "What is JSON?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the South Committ Committed States , and the Company of the Committ of the Company of the Committ of the Company . The first time , the Company was the first first",
+          "reference": "JSON is a text format for exchanging structured data using objects, arrays and simple values.",
+          "exact_match": false,
+          "overlap_f1": 0.044444444444444446
+        },
+        {
+          "id": "legacy:python_json:0:0",
+          "question": "How do I parse a JSON string in Python?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the South South Company of the Company of the Company of the Company of the Company . The Company was the first first in the 19th Company , the Company of",
+          "reference": "Use json.loads() to parse a JSON string.",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        }
+      ]
+    }
+  },
+  "after": {
+    "validation": {
+      "loss": 2.78723181784153,
+      "perplexity": 16.23601329509561,
+      "target_tokens": 32768
+    },
+    "test": {
+      "loss": 2.843615971505642,
+      "perplexity": 17.17776768907499,
+      "target_tokens": 32768
+    },
+    "trained_qa_checks": {
+      "examples": 13,
+      "loss": 3.1299539855818628,
+      "perplexity": 22.872927033797154,
+      "exact_match_rate": 0.0,
+      "mean_overlap_f1": 0.03739687164147832,
+      "results": [
+        {
+          "id": "conversation:greeting:0:1",
+          "question": "hi",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the South Committee , and the South American Company , and the Company of the Company of the Company . The first time , the Company was the first first interview of",
+          "reference": "Hello! How can I help you with a technical question?",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        },
+        {
+          "id": "conversation:greeting:1:0",
+          "question": "hello",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the South Committee , and the South American Company , and the Company of the Company of the Company . The first time , the Company was the first first interview of",
+          "reference": "Hello! How can I help you with a technical question?",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        },
+        {
+          "id": "python:0",
+          "question": "What is Python?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the South American Project , and the South American American Company , and the South American Company . The first first of the Company was the first first in the 1",
+          "reference": "Python is a high-level programming language used for scripting, automation, web development and data analysis.",
+          "exact_match": false,
+          "overlap_f1": 0.044444444444444446
+        },
+        {
+          "id": "sql:0",
+          "question": "What is SQL?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the South American Committee of the South American Committee . The first time , the South American Company was the first first of the Company of the Company , and",
+          "reference": "SQL is a language for querying and managing relational databases.",
+          "exact_match": false,
+          "overlap_f1": 0.05263157894736842
+        },
+        {
+          "id": "api:0",
+          "question": "What is an API?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the South American American American American , and the American American American American American American American American , and the American American Americ",
+          "reference": "An API is an interface that lets software components communicate.",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        },
+        {
+          "id": "git:0",
+          "question": "What is Git?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the \" , \" The South \" , \" The South \" , \" The South \" , \" The South \" , \" The South \" , \" The South American \" , \" The South ",
+          "reference": "Git is a distributed version control system for tracking changes to files.",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        },
+        {
+          "id": "docker:0",
+          "question": "What is Docker?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the \" The South \" , \" The South \" , \" The South \" , \" The South \" , \" The South \" , \" The South \" , \" The South \" , \" The S",
+          "reference": "Docker is a platform for building and running applications in containers.",
+          "exact_match": false,
+          "overlap_f1": 0.06896551724137931
+        },
+        {
+          "id": "ram:0",
+          "question": "What is RAM?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the South American American , and the South American American American , and the American American American American American American . The first first time , the ",
+          "reference": "RAM is volatile working memory used by running programs.",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        },
+        {
+          "id": "ml:0",
+          "question": "What is machine learning?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and that the album is a \" a \" . \" The South American \" was a \" consider of the \" Company \" , \" The September 19999 , and the \" Company \" ,",
+          "reference": "Machine learning trains models to learn patterns from data and make predictions.",
+          "exact_match": false,
+          "overlap_f1": 0.058823529411764705
+        },
+        {
+          "id": "database:0",
+          "question": "What is a database?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " of the South American American , and the South American American American American , and the American American American American American , and the North American C",
+          "reference": "A database is an organized collection of data that can be stored, queried and updated.",
+          "exact_match": false,
+          "overlap_f1": 0.10256410256410256
+        },
+        {
+          "id": "http:0",
+          "question": "What is HTTP?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the South American American , and the South American American American , and the South American American , and the American American American American American",
+          "reference": "HTTP is a protocol for exchanging requests and responses between clients and servers.",
+          "exact_match": false,
+          "overlap_f1": 0.1111111111111111
+        },
+        {
+          "id": "json:0",
+          "question": "What is JSON?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and the South South South American , and the South American Company of the Secret . The September 2007 , the South American Company was the first first of the",
+          "reference": "JSON is a text format for exchanging structured data using objects, arrays and simple values.",
+          "exact_match": false,
+          "overlap_f1": 0.047619047619047616
+        },
+        {
+          "id": "legacy:python_json:0:0",
+          "question": "How do I parse a JSON string in Python?",
+          "evaluation_kind": "trained_prompt_regression_check",
+          "generated": " , and Indian Indian Indian Indian Indian . The first time , the South American American American American , the South American American American , and the September 1",
+          "reference": "Use json.loads() to parse a JSON string.",
+          "exact_match": false,
+          "overlap_f1": 0.0
+        }
+      ]
+    }
+  },
+  "training": {
+    "loss": 2.9677967775634766,
+    "optimizer_updates": 2442,
+    "tokens": 10000000,
+    "duration_seconds": 4198.248563700006,
+    "tokens_per_second": 2381.9456728847863,
+    "peak_gpu_memory_mb": 501.34033203125
+  },
+  "checkpoint": "experiments\\wikitext_31m\\minigpt-medium_wikipedia_31m.pt",
+  "checkpoint_sha256": "bc4f78ee131fb75ca69029ef95aadeb226bf46c11719edfa5089e926fc041dfe",
+  "source_checkpoint_unchanged": true,
+  "eligible_for_serving_by_frozen_rule": false,
+  "serving_checkpoint_automatically_changed": false
+}

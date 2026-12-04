@@ -1,0 +1,17 @@
+{
+  "seed": 131,
+  "source": "experiments/wikitext_31m/minigpt-medium_wikipedia_31m.pt",
+  "source_sha256": "bc4f78ee131fb75ca69029ef95aadeb226bf46c11719edfa5089e926fc041dfe",
+  "dataset_sha256": "fa03b383c540bafe0ad32a52f1de2c6abc3a0dc64c9dbdc6abec409095b260fc",
+  "epochs": 4,
+  "learning_rate": 0.0001,
+  "min_learning_rate": 1e-06,
+  "warmup_updates": 32,
+  "replay_intervals": [
+    4
+  ],
+  "replay_sequence_length": 256,
+  "wikipedia_pretraining_targets": 31000000,
+  "selection": "Per-epoch QA validation loss plus penalty 0.5*max(0, wiki_loss-baseline_wiki_loss-log(1.5)); candidate comparison uses the same criterion. Test never selects settings. Final decoding greedy, 96-token maximum.",
+  "warning": "Small bounded pilot; public answer annotations and normalized question families do not establish global semantic independence or expert-verified accuracy. Multiple-choice science is separate from open QA."
+}

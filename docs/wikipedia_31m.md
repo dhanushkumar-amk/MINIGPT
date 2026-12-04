@@ -5,6 +5,20 @@ positions** to the raw 21M checkpoint. It uses the same 13,891,584 parameters,
 8,192-token vocabulary and 256-token context. Training changes the weights,
 not the number of parameters or vocabulary entries.
 
+**Completed:** validation perplexity improved from **18.79 to 16.24** and test
+perplexity from **19.64 to 17.18**. Known QA regression prompts remained **0/13
+exact**. The raw checkpoint therefore failed the frozen QA-preservation serving
+gate. See [the measured report](../evaluation/results/wikitext_31m/report.md).
+
+Recorded training duration was **4,198.25 seconds (69 minutes 58 seconds)** and
+elapsed-time throughput was **2,381.9 targets/second**, including an
+application-requested Windows sleep. The System log records sleep at 16:01:58
+and resume at 16:48:49 on December 4, 2026 (Asia/Calcutta). The training process
+resumed without restarting. The largest training temperature-sample gap was
+2,810.83 seconds; GPU samples outside the gap ranged from **35 to 58 C** across
+training/evaluation. These are sampled temperatures, not a measured continuous
+maximum. The interruption remains in the timings rather than being removed.
+
 The source is WikiText-103 raw, a Wikipedia-derived corpus, pinned at revision
 `b08601e04326c79dfdd32d625aee71d232d685c3`. This is not all of Wikipedia.
 The prepared sample contains **28,832 paragraphs from 1,237 articles**. All

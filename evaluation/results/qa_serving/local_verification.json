@@ -1,0 +1,128 @@
+{
+  "frontend": "http://127.0.0.1:5173",
+  "backend": "http://127.0.0.1:8003",
+  "model": {
+    "name": "minigpt-medium",
+    "parameters": 13891584,
+    "config": {
+      "name": "minigpt-medium",
+      "vocab_size": 8192,
+      "context_length": 256,
+      "hidden_size": 384,
+      "num_layers": 6,
+      "num_heads": 6,
+      "intermediate_size": 1536,
+      "dropout": 0.1,
+      "bias": true,
+      "tie_embeddings": true,
+      "activation": "gelu",
+      "normalization": "layernorm",
+      "positional_encoding": "learned",
+      "feedforward_type": "mlp",
+      "attention_backend": "manual",
+      "num_kv_heads": null
+    },
+    "context_length": 256,
+    "max_context_tokens": 256,
+    "max_generation_tokens": 512,
+    "device": "cpu",
+    "checkpoint": "experiments\\qa_recovery_31m\\replay_every_4\\best.pt",
+    "checkpoint_metadata": {
+      "stage": "qa_recovery",
+      "qa_finetuned": true,
+      "wikipedia_pretraining_targets": 31000000,
+      "cumulative_wikipedia_training_targets": 31000000,
+      "replay_every": 4,
+      "selection_score": 2.5549113075388057
+    },
+    "techqa_retrieval_available": true,
+    "technical_retrieval_available": true
+  },
+  "checkpoint_sha256": "8c8f532528c5940498fe54b5165d09014fae07cb9df0df7b68f0655a7d59c3da",
+  "ready": {
+    "status": "ready",
+    "model_loaded": true
+  },
+  "concurrent_streams": [
+    {
+      "question": "hi",
+      "text": "Hello! How can I help you with a technical question?",
+      "metrics": {
+        "prompt_tokens": 8,
+        "generated_tokens": 25,
+        "elapsed_seconds": 0.3654028999735601,
+        "tokens_per_second": 68.41762887434378,
+        "finish_reason": "eos"
+      },
+      "events": 25,
+      "observed_first_event_seconds": 0.01093719998607412,
+      "stream_matches_nonstream": true
+    },
+    {
+      "question": "What is Python?",
+      "text": "Python is a high-level programming language used for scripting, automation, web development and data analysis.",
+      "metrics": {
+        "prompt_tokens": 16,
+        "generated_tokens": 54,
+        "elapsed_seconds": 0.8038118000258692,
+        "tokens_per_second": 67.1799045476343,
+        "finish_reason": "eos"
+      },
+      "events": 54,
+      "observed_first_event_seconds": 0.022832299990113825,
+      "stream_matches_nonstream": true
+    },
+    {
+      "question": "How do I parse a JSON string in Python?",
+      "text": "Use json.loads() to parse a JSON string.",
+      "metrics": {
+        "prompt_tokens": 32,
+        "generated_tokens": 24,
+        "elapsed_seconds": 0.3839942999766208,
+        "tokens_per_second": 62.50092775195158,
+        "finish_reason": "eos"
+      },
+      "events": 24,
+      "observed_first_event_seconds": 0.042934800032526255,
+      "stream_matches_nonstream": true
+    }
+  ],
+  "cancellation": {
+    "question": "Explain the difference between a process and a thread.",
+    "client_disconnected_after_first_event": true,
+    "first_event": {
+      "token_id": 72,
+      "text": "A",
+      "done": false,
+      "metrics": {
+        "prompt_tokens": 28,
+        "generated_tokens": 1,
+        "elapsed_seconds": 0.008306399977300316,
+        "tokens_per_second": 120.38909789232332,
+        "finish_reason": null
+      }
+    }
+  },
+  "followup_after_cancel": {
+    "question": "What is an API?",
+    "text": "An API is an interface that lets software components communicate.",
+    "metrics": {
+      "prompt_tokens": 17,
+      "generated_tokens": 31,
+      "elapsed_seconds": 0.1678422999684699,
+      "tokens_per_second": 184.69718304517707,
+      "finish_reason": "eos"
+    },
+    "events": 31,
+    "observed_first_event_seconds": 0.0142547000432387,
+    "stream_matches_nonstream": true
+  },
+  "native_chat_matches_generate": true,
+  "openai_chat_matches_generate": true,
+  "ready_after_cancel": {
+    "status": "ready",
+    "model_loaded": true
+  },
+  "prometheus_reachable": true,
+  "scope": "Small real HTTP smoke check on CPU through the frontend proxy; not a load benchmark or general QA accuracy test. Disconnect/followup is observed over HTTP, not direct scheduler-memory inspection. Weight hash is verified on disk against the frozen serving choice before checking the independently launched server path/metadata."
+}

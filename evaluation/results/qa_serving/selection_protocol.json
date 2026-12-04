@@ -1,0 +1,8 @@
+{
+  "candidates": [
+    "qa_recovery",
+    "qa_recovery_31m"
+  ],
+  "rule": "Among retention-eligible QA candidates, choose the highest frozen validation_generation_score; break exact ties in favor of the 31M branch. No test, known-prompt test or semantic-review outcome enters this choice.",
+  "scope": "Experimental local serving selection, not evidence of general answer reliability. Same validation questions and decoding for both branches."
+}

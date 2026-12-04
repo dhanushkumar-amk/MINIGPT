@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { formatGenerationPrompt, resolvePromptMode } from '../src/generation.ts'
+import { formatGenerationPrompt, resolvePromptMode, wikipediaTrainingTokens } from '../src/generation.ts'
 
 const wiki = { checkpoint_metadata: { cumulative_wikipedia_training_targets: 11000000 } }
 
@@ -30,4 +30,7 @@ test('QA adaptation takes precedence over inherited Wikipedia provenance in auto
   assert.equal(resolvePromptMode('auto', adapted), 'chat')
   assert.equal(formatGenerationPrompt('hi', 'auto', adapted), '<bos>\n<user>\nhi\n<assistant>\n')
   assert.equal(resolvePromptMode('completion', adapted), 'completion')
+  const olderAdaptation = { checkpoint_metadata: { qa_finetuned: true, wikipedia_pretraining_targets: 21000000 } }
+  assert.equal(resolvePromptMode('auto', olderAdaptation), 'chat')
+  assert.equal(wikipediaTrainingTokens(olderAdaptation), 21000000)
 })

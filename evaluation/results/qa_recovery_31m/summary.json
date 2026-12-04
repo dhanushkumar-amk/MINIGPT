@@ -1,0 +1,142 @@
+{
+  "selection": {
+    "selected": "replay_every_4",
+    "checkpoint": "experiments\\qa_recovery_31m\\replay_every_4\\best.pt",
+    "checkpoint_sha256": "8c8f532528c5940498fe54b5165d09014fae07cb9df0df7b68f0655a7d59c3da",
+    "retention_eligible": true,
+    "validation_generation_score": 0.12591035228134842,
+    "selection_protocol": "validation_selection_protocol.json"
+  },
+  "models": {
+    "wiki_source": {
+      "known_prompt_checks": {
+        "examples": 13,
+        "loss": 3.1299539855818628,
+        "perplexity": 22.872927033797154,
+        "exact_match_rate": 0.0,
+        "mean_overlap_f1": 0.03739687164147832,
+        "repeated_trigram_rate": 0.3293517095440172
+      },
+      "science_multiple_choice_generation": {
+        "examples": 40,
+        "loss": 4.933081630865733,
+        "perplexity": 138.80660464880492,
+        "exact_match_rate": 0.0,
+        "mean_overlap_f1": 0.04009739748797695,
+        "repeated_trigram_rate": 0.3725782087719208
+      },
+      "public_direct_qa": {
+        "examples": 28,
+        "loss": 4.450232031457711,
+        "perplexity": 85.6468144520323,
+        "exact_match_rate": 0.0,
+        "mean_overlap_f1": 0.06941662645470818,
+        "repeated_trigram_rate": 0.300560388605525
+      },
+      "authored_repeated_holdout_diagnostics": {
+        "examples": 8,
+        "loss": 3.8833315449376262,
+        "perplexity": 48.58581155342972,
+        "exact_match_rate": 0.0,
+        "mean_overlap_f1": 0.03676633444075304,
+        "repeated_trigram_rate": 0.24743423243423243
+      },
+      "science_choice_ranking": {
+        "eligible_examples": 39,
+        "accuracy": 0.20512820512820512,
+        "method": "Mean conditional NLL of each complete choice, including EOS; not free-generation accuracy."
+      }
+    },
+    "earlier_narrow_qa": {
+      "known_prompt_checks": {
+        "examples": 13,
+        "loss": 0.004993434876093722,
+        "perplexity": 1.0050059228493327,
+        "exact_match_rate": 1.0,
+        "mean_overlap_f1": 1.0,
+        "repeated_trigram_rate": 0.0
+      },
+      "science_multiple_choice_generation": {
+        "examples": 40,
+        "loss": 7.30456762711207,
+        "perplexity": 1487.0768511152387,
+        "exact_match_rate": 0.0,
+        "mean_overlap_f1": 0.0,
+        "repeated_trigram_rate": 0.0
+      },
+      "public_direct_qa": {
+        "examples": 28,
+        "loss": 7.379146409492426,
+        "perplexity": 1602.22154286365,
+        "exact_match_rate": 0.0,
+        "mean_overlap_f1": 0.024686923352336885,
+        "repeated_trigram_rate": 0.0
+      },
+      "authored_repeated_holdout_diagnostics": {
+        "examples": 8,
+        "loss": 5.4485071653960855,
+        "perplexity": 232.41095569144565,
+        "exact_match_rate": 0.0,
+        "mean_overlap_f1": 0.14608688413036242,
+        "repeated_trigram_rate": 0.0
+      },
+      "science_choice_ranking": {
+        "eligible_examples": 39,
+        "accuracy": 0.1282051282051282,
+        "method": "Mean conditional NLL of each complete choice, including EOS; not free-generation accuracy."
+      }
+    },
+    "selected_qa": {
+      "known_prompt_checks": {
+        "examples": 13,
+        "loss": 0.06059588899079905,
+        "perplexity": 1.0624694718113445,
+        "exact_match_rate": 0.9230769230769231,
+        "mean_overlap_f1": 0.9973474801061007,
+        "repeated_trigram_rate": 0.0
+      },
+      "science_multiple_choice_generation": {
+        "examples": 40,
+        "loss": 2.860885896285375,
+        "perplexity": 17.47700289246385,
+        "exact_match_rate": 0.025,
+        "mean_overlap_f1": 0.08988491373397876,
+        "repeated_trigram_rate": 0.14936087798970846
+      },
+      "public_direct_qa": {
+        "examples": 28,
+        "loss": 3.168365435242445,
+        "perplexity": 23.768601268653402,
+        "exact_match_rate": 0.0,
+        "mean_overlap_f1": 0.07379962290682854,
+        "repeated_trigram_rate": 0.35550634756101657
+      },
+      "authored_repeated_holdout_diagnostics": {
+        "examples": 8,
+        "loss": 3.087150710457969,
+        "perplexity": 21.914548042568885,
+        "exact_match_rate": 0.0,
+        "mean_overlap_f1": 0.12819145568072912,
+        "repeated_trigram_rate": 0.004310344827586207
+      },
+      "science_choice_ranking": {
+        "eligible_examples": 39,
+        "accuracy": 0.20512820512820512,
+        "method": "Mean conditional NLL of each complete choice, including EOS; not free-generation accuracy."
+      }
+    }
+  },
+  "temperatures": {
+    "minimum": 53.0,
+    "maximum": 57.0,
+    "samples": 697,
+    "maximum_sample_gap_seconds_by_stage": {
+      "replay_every_4": 2.25,
+      "test": 2.577999999979511,
+      "validation_generation": 2.469000000040978
+    }
+  },
+  "semantic_review_counts": {
+    "incorrect_or_irrelevant": 20
+  }
+}

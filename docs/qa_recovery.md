@@ -6,6 +6,20 @@ documented in the [training diagnosis](../evaluation/results/training_diagnosis/
 The separately requested next 10M raw-text stage continues the Wikipedia branch
 from 21M to 31M, preserving this QA branch rather than overwriting it again.
 
+```mermaid
+flowchart TD
+    W21[Raw Wikipedia foundation: 21M targets] --> Q8[QA pilot: replay every 8 batches]
+    W21 --> Q4[QA pilot: replay every 4 batches]
+    Q8 --> V[Validation selects replay every 4]
+    Q4 --> V
+    W21 --> W31[Add exactly 10M new raw targets: 31M foundation]
+    W31 --> F[Four QA epochs with the frozen replay recipe]
+    V --> F
+    V --> S[Compare QA branches by validation only]
+    F --> S
+    S --> P[Experimental local playground]
+```
+
 ## Data
 
 The prepared training set contains 7,381 records:

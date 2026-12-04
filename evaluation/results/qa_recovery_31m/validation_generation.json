@@ -1,0 +1,508 @@
+[
+  {
+    "name": "replay_every_4",
+    "checkpoint": "experiments\\qa_recovery_31m\\replay_every_4\\best.pt",
+    "checkpoint_sha256": "8c8f532528c5940498fe54b5165d09014fae07cb9df0df7b68f0655a7d59c3da",
+    "epoch": 4,
+    "validation_generation_score": 0.12591035228134842,
+    "wiki_perplexity_ratio": 1.0991691222127287,
+    "retention_eligible": true,
+    "groups": {
+      "public_direct_qa": {
+        "examples": 24,
+        "loss": 3.4543477910809814,
+        "perplexity": 31.6376475959174,
+        "exact_match_rate": 0.0,
+        "mean_overlap_f1": 0.09599899111920551,
+        "results": [
+          {
+            "id": "dolly:10026",
+            "question": "What does \u201cthat\u2019s sus\u201d mean?",
+            "evaluation_kind": "direct_qa",
+            "generated": "A specific is a specific programming that can be stored to the process of a specific programming and user concepts.",
+            "reference": "\u201cSus\u201d is slang for \u201csuspicious\u201d or \u201csuspect\u201d and the phrase is used by young people to express skepticism, as in \u201cthat new kid who started a fight is sus.\u201d",
+            "exact_match": false,
+            "overlap_f1": 0.24489795918367346
+          },
+          {
+            "id": "dolly:10264",
+            "question": "Why do people like traveling for leisure?",
+            "evaluation_kind": "direct_qa",
+            "generated": "South is a typical of a small experimental language that can be used to be used to be incorrect.",
+            "reference": "Moving around the world seems to be part of human beings nature. Traveling represents a great opportunity. It is a relaxing and educational experience at the same time. Traveling is a great leaning opportunity.",
+            "exact_match": false,
+            "overlap_f1": 0.22641509433962265
+          },
+          {
+            "id": "dolly:10574",
+            "question": "At a college graduation ceremony, each graduate is handed a diploma and sunflower. Aaron, Fiona, and Noor are three graduates. Only Fiona is allergic to sunflowers. As she exits the stage, Fiona sneezes but Aaron and Noor do not. Why does Fiona sneeze but not the other two?",
+            "evaluation_kind": "direct_qa",
+            "generated": "A human interact is the most popular than the most popular and the most popular interactive interact in the world that is the most popular in the world of the world in the world and the most popular in the world is the most popular",
+            "reference": "Fiona is allergic to sunflowers while the other two are not. After she received a sunflower on the stage, it caused her to sneeze.",
+            "exact_match": false,
+            "overlap_f1": 0.11594202898550725
+          },
+          {
+            "id": "dolly:10670",
+            "question": "When was Belgium founded?",
+            "evaluation_kind": "direct_qa",
+            "generated": "Barz was a first first year in 1999 and was the first 199999 in 19999 and 199999 in 1999999 in 199999 in 1999999 in 19999999 in 1",
+            "reference": "4th of October 1830",
+            "exact_match": false,
+            "overlap_f1": 0.0
+          },
+          {
+            "id": "dolly:10696",
+            "question": "On which day did Theodore Roosevelt lose both his first wife and his mother?",
+            "evaluation_kind": "direct_qa",
+            "generated": "The first first first first year of the first year of the 197 and 199 was the first 1999 in the 19999 and 19999 in the 199999 in the 19999 in 19999 in the ",
+            "reference": "February 14, 1884.",
+            "exact_match": false,
+            "overlap_f1": 0.0
+          },
+          {
+            "id": "dolly:10793",
+            "question": "Who invented Boltzmann Machines?",
+            "evaluation_kind": "direct_qa",
+            "generated": "The Manchester Manchester is the most popular of the American American American American American American American American American American American American is the American Americ",
+            "reference": "Boltzmann machines were invented in 1985 by Geoffrey Hinton and Terrence Sejnowski.",
+            "exact_match": false,
+            "overlap_f1": 0.0
+          },
+          {
+            "id": "dolly:10977",
+            "question": "Who owns the best dog in the world?",
+            "evaluation_kind": "direct_qa",
+            "generated": "The first first first year in the 1999 is the first 1999 in the 1999 in the 1999 in the 19999 in the 199999 in the 1999 in the 199999999 in the ",
+            "reference": "Reedo does because his little legend loves an away day and has great chat with the fam",
+            "exact_match": false,
+            "overlap_f1": 0.04081632653061224
+          },
+          {
+            "id": "dolly:10978",
+            "question": "What year was the first pizzeria in New York founded?",
+            "evaluation_kind": "direct_qa",
+            "generated": "The first first year of the United States was the first 19999 in 19999 and 19999 in 19999999 in 199999 in 1999999 in 19999999 in 199999",
+            "reference": "Lombardi's Pizzeria in Little Italy in New York City claims to be the oldest NYC pizzeria and was opened in 1905.",
+            "exact_match": false,
+            "overlap_f1": 0.25
+          },
+          {
+            "id": "dolly:11114",
+            "question": "What is the best selling book in history?",
+            "evaluation_kind": "direct_qa",
+            "generated": "The first first first year in the 197 is the first first year of the 197 in the 19999 in the 199 century of the 1999 in the 1999 in the 19999 in the 19999 ",
+            "reference": "The Bible",
+            "exact_match": false,
+            "overlap_f1": 0.05405405405405406
+          },
+          {
+            "id": "dolly:11233",
+            "question": "List some of the extinct houses in the series \"A Song of Ice and Fire.\"",
+            "evaluation_kind": "direct_qa",
+            "generated": "The South American Service in the September 19999 and 1999 is the most popular of the September 19999 in the September 1999 and 19999 in the 199999 in ",
+            "reference": "Greystark, Fisher, Lothston, Qoherys, Caron, Toyne, Durrendon, Gardener",
+            "exact_match": false,
+            "overlap_f1": 0.0
+          },
+          {
+            "id": "dolly:1134",
+            "question": "How many keys are in a standard piano?",
+            "evaluation_kind": "direct_qa",
+            "generated": "The most popular popular language is the most popular in the most popular season of the most popular season of the most popular season of the most popular in the world in the world of the world in the world of the world in the world in",
+            "reference": "There are 88 keys in a standard piano. It has been the standard since Steinway built their pianos in the 1880s. There are 52 white keys and 36 black keys.",
+            "exact_match": false,
+            "overlap_f1": 0.1038961038961039
+          },
+          {
+            "id": "dolly:11399",
+            "question": "What is economics?",
+            "evaluation_kind": "direct_qa",
+            "generated": "A profession is a definitional of a process that shares the process's memory.",
+            "reference": "Economics is the study of the ALLOCATION of SCARCE resources to meet UNLIMITED\nhuman wants.",
+            "exact_match": false,
+            "overlap_f1": 0.20689655172413793
+          },
+          {
+            "id": "dolly:11804",
+            "question": "How many stories is the Empire State Building?",
+            "evaluation_kind": "direct_qa",
+            "generated": "The Common of the Conference of the Conference of the Conference of the Conference of the Conference of the Conference of the Conference of the Conference of the Conference ",
+            "reference": "The Empire State Building is 102 stories",
+            "exact_match": false,
+            "overlap_f1": 0.05555555555555555
+          },
+          {
+            "id": "dolly:11951",
+            "question": "When do Muslims fast?",
+            "evaluation_kind": "direct_qa",
+            "generated": "The Michael Manchester is a small experimental language model for the American American American American American American is the American American American American American is a proce",
+            "reference": "Muslims fast during the holy month of Ramadan from dawn until dusk.",
+            "exact_match": false,
+            "overlap_f1": 0.05128205128205128
+          },
+          {
+            "id": "dolly:11982",
+            "question": "Name the novel for which Douglas Stuart won the Booker.",
+            "evaluation_kind": "direct_qa",
+            "generated": "The September 1999 was the first 1999 in 19999 in 1999 in 19999 in 199999 in 199999 in 1999999 in 1999999 in 1999999 in ",
+            "reference": "Shuggie Bain",
+            "exact_match": false,
+            "overlap_f1": 0.0
+          },
+          {
+            "id": "dolly:1210",
+            "question": "What are the primary colors?",
+            "evaluation_kind": "direct_qa",
+            "generated": "The most popular number of the most popular number of the most popular number of the most popular number of the most popular in the most popular season of the most popular in the world in the world in the 1988 area of the United",
+            "reference": "Red, Blue and Yellow",
+            "exact_match": false,
+            "overlap_f1": 0.0
+          },
+          {
+            "id": "oasst:19b6d4ed-e7d3-43c5-87ce-8767a0456faf",
+            "question": "I have an almost irrational hatred for the American version of \"The Office\". I've never really watched it though, nor the original British version. Give me a plausible explanation that I can use when/if people ask me why I dislike it.",
+            "evaluation_kind": "direct_qa",
+            "generated": "I can be able to help you with a good data for your question?",
+            "reference": "The last thing I want to think about after working in an office all day is a bunch of dysfunctional office workers engaging in office shenanigans.",
+            "exact_match": false,
+            "overlap_f1": 0.15
+          },
+          {
+            "id": "oasst:20ec37f0-2c58-4aae-b1e2-fe26986286a4",
+            "question": "What's the current date?",
+            "evaluation_kind": "direct_qa",
+            "generated": "The date of the data is the data of the data is the data that are storage to the data area of data and the data",
+            "reference": "You can visit at The World Clock website, which gives you accurate time of timezone where you currently are.\nLink to this site is: https://www.timeanddate.com/worldclock/",
+            "exact_match": false,
+            "overlap_f1": 0.18181818181818182
+          },
+          {
+            "id": "oasst:2e2cff5a-341b-489b-9f1e-94d74d5b920f",
+            "question": "Mike's mother had four kids. Three of them are named Luis, Drake, and Matilda. What is the name of the fourth kid?",
+            "evaluation_kind": "direct_qa",
+            "generated": "The first first first of the first year of the United States is the first first first year of the United States in 194 and the United States of the United States of the United States in 1944 ",
+            "reference": "This sounds like a riddle. If Mike's mother had four kids, then that means that Mike must be one of them. However, Mike was not listed as one of the first three kids, so therefore the fourth kid must be Mike.",
+            "exact_match": false,
+            "overlap_f1": 0.125
+          },
+          {
+            "id": "oasst:47134e1a-0883-4fb6-8b3a-55c7c093fc1d",
+            "question": "draw a man using ASCII characters in your code terminal with a guided text mnemonic along with a passage that will help me to memorize answers to questions on the topic- coordination quickly without tips.",
+            "evaluation_kind": "direct_qa",
+            "generated": "\n\n\nI can be able to be able to be able to be able to be able to be able to be able to be able to be more than your own or to the best of the best of the best of the same time of the",
+            "reference": "O\n====\n   ||\n  / \\\n /   \\\nAce the roles by SMART goals.",
+            "exact_match": false,
+            "overlap_f1": 0.037037037037037035
+          },
+          {
+            "id": "oasst:5bf2ab6a-819c-4057-a6c8-6b527c4574f4",
+            "question": "Bob has two sons. John and Jay. Jay has one brother and father. The father has two sons.\nJay's brother has a brother and a father. Who is Jay's brother.",
+            "evaluation_kind": "direct_qa",
+            "generated": "The first first first place was a new in the world with a small place of the world in the world in the world and the world was the first first first year of the world in the world in the world in the world in the world ",
+            "reference": "Jay's brother is John.",
+            "exact_match": false,
+            "overlap_f1": 0.0
+          },
+          {
+            "id": "oasst:6c091e97-c3ce-4794-aa08-eff6f2e00db1",
+            "question": "Hello there Obi One Kenobi",
+            "evaluation_kind": "direct_qa",
+            "generated": "The American American American American is the American American American American American American American American American American American American American American ",
+            "reference": "Greetings, young one. The Force is strong with you. How may I be of assistance?",
+            "exact_match": false,
+            "overlap_f1": 0.1111111111111111
+          },
+          {
+            "id": "oasst:7d3aa7cc-059e-42d2-a17b-ea2ba0d4320a",
+            "question": "Do you know how to speak German?",
+            "evaluation_kind": "direct_qa",
+            "generated": "German is a way to be a way to be a way to be a good to be a good to be a new interface that can be a specific programming and a specific programming to the process of ",
+            "reference": "Yes, I am capable of replying to a task in German. How can I help you?\n\nJa, Ich kann eine Antwort auf Deutsch verfassen. Wie kann ich helfen?",
+            "exact_match": false,
+            "overlap_f1": 0.14925373134328357
+          },
+          {
+            "id": "oasst:89fbf68b-df48-4011-b9ff-f57bc35895c9",
+            "question": "can you write code?",
+            "evaluation_kind": "direct_qa",
+            "generated": "I can try to explain basic programming and computing concepts. Ask me a specific question.",
+            "reference": "Yes, I can write code. What programming language or task do you need help with?",
+            "exact_match": false,
+            "overlap_f1": 0.2
+          }
+        ]
+      },
+      "science_choice_generation": {
+        "examples": 12,
+        "loss": 3.339513730194609,
+        "perplexity": 28.205407931940247,
+        "exact_match_rate": 0.0,
+        "mean_overlap_f1": 0.09406504065040651,
+        "results": [
+          {
+            "id": "arc:ACTAAP_2007_7_19",
+            "question": "Which instrument measures atmospheric pressure?\nChoices:\n1. barometer\n2. hygrometer\n3. thermometer\n4. magnetometer",
+            "evaluation_kind": "science_multiple_choice",
+            "generated": "genetic genetic",
+            "reference": "barometer",
+            "exact_match": false,
+            "overlap_f1": 0.0
+          },
+          {
+            "id": "arc:ACTAAP_2007_7_25",
+            "question": "Which is not a safety rule for the science lab?\nChoices:\n1. Measure liquids accurately into a beaker.\n2. Never cut objects while holding them in your hands.\n3. Wear safety goggles when handling dangerous substances.\n4. When noting odors, wave fumes toward your nose instead of putting your face over the source.",
+            "evaluation_kind": "science_multiple_choice",
+            "generated": "William is a good level of the same day that is not a good program of the same time.",
+            "reference": "Measure liquids accurately into a beaker.",
+            "exact_match": false,
+            "overlap_f1": 0.08
+          },
+          {
+            "id": "arc:ACTAAP_2007_7_5",
+            "question": "An experiment is performed with a sealed container. The container starts out with a temperature of 70 degrees F and an air pressure of 20 psi. The container is heated, and the pressure inside the container rises evenly with increased temperature. If the container is cooled back to 70 degrees F, what will the air pressure be?\nChoices:\n1. 10 psi\n2. 20 psi\n3. 30 psi\n4. 40 psi",
+            "evaluation_kind": "science_multiple_choice",
+            "generated": "10 m/s",
+            "reference": "20 psi",
+            "exact_match": false,
+            "overlap_f1": 0.0
+          },
+          {
+            "id": "arc:ACTAAP_2009_5_14",
+            "question": "Joyce is conducting a traffic survey and needs to find out how many cars cross the crosswalk in the morning before the school bell rings. How should she collect this data?\nChoices:\n1. Make a tally chart\n2. Draw a pictograph\n3. Take a picture of each passing car\n4. Write down the cars' license plate numbers",
+            "evaluation_kind": "science_multiple_choice",
+            "generated": "Division of the Sun",
+            "reference": "Make a tally chart",
+            "exact_match": false,
+            "overlap_f1": 0.0
+          },
+          {
+            "id": "arc:ACTAAP_2009_5_5",
+            "question": "Janet has been given some minerals to identify. One of her samples is yellow. Which of these minerals is most likely to be yellow?\nChoices:\n1. Talc\n2. Sulfur\n3. Gypsum\n4. Hematite",
+            "evaluation_kind": "science_multiple_choice",
+            "generated": "German",
+            "reference": "Sulfur",
+            "exact_match": false,
+            "overlap_f1": 0.0
+          },
+          {
+            "id": "arc:ACTAAP_2010_5_10",
+            "question": "Sara tums on a flashlight and holds an object up to the light. How will she be able to tell if the object is opaque?\nChoices:\n1. No light will shine through.\n2. Some light will be reflected.\n3. The light will bend at an angle.\n4. Light will shine clearly through.",
+            "evaluation_kind": "science_multiple_choice",
+            "generated": "The water will be require.",
+            "reference": "No light will shine through.",
+            "exact_match": false,
+            "overlap_f1": 0.2
+          },
+          {
+            "id": "arc:ACTAAP_2010_7_11",
+            "question": "The major organ systems in the human body interact in many ways. Which of the following statements describes one way that the skeletal system interacts with the circulatory system?\nChoices:\n1. The skull protects the brain from injury.\n2. Red blood cells carry oxygen to the bones.\n3. The skull supports the eyes in their sockets.\n4. Red blood cells carry oxygen to the muscles.",
+            "evaluation_kind": "science_multiple_choice",
+            "generated": "The water will be reflected by the water and the water and the water and the water and the water and the water and the water and the water and the water and",
+            "reference": "Red blood cells carry oxygen to the bones.",
+            "exact_match": false,
+            "overlap_f1": 0.04878048780487805
+          },
+          {
+            "id": "arc:ACTAAP_2011_5_10",
+            "question": "During a walk through the Arkansas River Valley, Alex found a rock that she determined was a sedimentary rock. Which characteristics of the rock would lead Alex to this conclusion?\nChoices:\n1. thin flaky sheets and very hard\n2. glassy texture and a shiny black color\n3. very rough texture with obvious crystals\n4. sand-sized particles and a light brown color",
+            "evaluation_kind": "science_multiple_choice",
+            "generated": "water and water and water and water",
+            "reference": "sand-sized particles and a light brown color",
+            "exact_match": false,
+            "overlap_f1": 0.13333333333333333
+          },
+          {
+            "id": "arc:ACTAAP_2011_5_12",
+            "question": "There are many different processes that take place in plant and animal cells. Cellular respiration is one of those processes. What is the purpose of cellular respiration?\nChoices:\n1. To make and store food\n2. To add oxygen to the atmosphere\n3. To release energy from stored food\n4. To remove carbon dioxide from the atmosphere",
+            "evaluation_kind": "science_multiple_choice",
+            "generated": "to reflects to production to production",
+            "reference": "To release energy from stored food",
+            "exact_match": false,
+            "overlap_f1": 0.16666666666666666
+          },
+          {
+            "id": "arc:ACTAAP_2011_5_2",
+            "question": "Which process uses carbon from the air to make food for plants?\nChoices:\n1. growth\n2. respiration\n3. decomposition\n4. photosynthesis",
+            "evaluation_kind": "science_multiple_choice",
+            "generated": "reproduction",
+            "reference": "photosynthesis",
+            "exact_match": false,
+            "overlap_f1": 0.0
+          },
+          {
+            "id": "arc:ACTAAP_2011_5_7",
+            "question": "In the 1600s Sir Isaac Newton discovered that sunlight is made up of all the colors of the rainbow. What tool did Sir Isaac Newton most likely use to make his discovery?\nChoices:\n1. A lens\n2. A mirror\n3. A prism\n4. A telescope",
+            "evaluation_kind": "science_multiple_choice",
+            "generated": "A galia",
+            "reference": "A prism",
+            "exact_match": false,
+            "overlap_f1": 0.5
+          },
+          {
+            "id": "arc:ACTAAP_2012_7_16",
+            "question": "How many chromosomes are found in a fertilized human egg cell?\nChoices:\n1. 22\n2. 23\n3. 44\n4. 46",
+            "evaluation_kind": "science_multiple_choice",
+            "generated": "3",
+            "reference": "46",
+            "exact_match": false,
+            "overlap_f1": 0.0
+          }
+        ]
+      },
+      "authored_diagnostics": {
+        "examples": 16,
+        "loss": 0.10891323992349569,
+        "perplexity": 1.115065602967583,
+        "exact_match_rate": 0.75,
+        "mean_overlap_f1": 0.8722806607448964,
+        "results": [
+          {
+            "id": "404:paraphrase",
+            "question": "In simple terms, What does HTTP 404 mean?",
+            "evaluation_kind": "seen_concept_paraphrase",
+            "generated": "HTTP 500 means the server encountered an internal error.",
+            "reference": "HTTP 404 means the server did not find the requested resource.",
+            "exact_match": false,
+            "overlap_f1": 0.4
+          },
+          {
+            "id": "500:paraphrase",
+            "question": "In simple terms, What does HTTP 500 mean?",
+            "evaluation_kind": "seen_concept_paraphrase",
+            "generated": "HTTP 500 means the server encountered an internal error.",
+            "reference": "HTTP 500 means the server encountered an internal error.",
+            "exact_match": true,
+            "overlap_f1": 1.0
+          },
+          {
+            "id": "ai:paraphrase",
+            "question": "In simple terms, What is artificial intelligence?",
+            "evaluation_kind": "seen_concept_paraphrase",
+            "generated": "Artificial intelligence is the field of building systems that performs the field of a specific task.",
+            "reference": "Artificial intelligence is the field of building systems that perform tasks associated with human intelligence.",
+            "exact_match": false,
+            "overlap_f1": 0.5806451612903226
+          },
+          {
+            "id": "algorithm:paraphrase",
+            "question": "In simple terms, What is an algorithm?",
+            "evaluation_kind": "seen_concept_paraphrase",
+            "generated": "An algorithm is a sequence of steps for solving a problem.",
+            "reference": "An algorithm is a sequence of steps for solving a problem.",
+            "exact_match": true,
+            "overlap_f1": 1.0
+          },
+          {
+            "id": "api:paraphrase",
+            "question": "In simple terms, What is an API?",
+            "evaluation_kind": "seen_concept_paraphrase",
+            "generated": "An API is an interface that lets software components communicate.",
+            "reference": "An API is an interface that lets software components communicate.",
+            "exact_match": true,
+            "overlap_f1": 1.0
+          },
+          {
+            "id": "attention:paraphrase",
+            "question": "In simple terms, What is attention in a Transformer?",
+            "evaluation_kind": "seen_concept_paraphrase",
+            "generated": "A Transformer is a neural network architecture that uses attention to process sequences.",
+            "reference": "Attention combines information from sequence positions using learned relevance weights.",
+            "exact_match": false,
+            "overlap_f1": 0.08695652173913043
+          },
+          {
+            "id": "authentication:paraphrase",
+            "question": "In simple terms, What is authentication?",
+            "evaluation_kind": "seen_concept_paraphrase",
+            "generated": "Artification verifies the identity of a user or system.",
+            "reference": "Authentication verifies the identity of a user or system.",
+            "exact_match": false,
+            "overlap_f1": 0.8888888888888888
+          },
+          {
+            "id": "backend:paraphrase",
+            "question": "In simple terms, What is a backend?",
+            "evaluation_kind": "seen_concept_paraphrase",
+            "generated": "The backend handles server-side logic, data processing and storage for an application.",
+            "reference": "The backend handles server-side logic, data processing and storage for an application.",
+            "exact_match": true,
+            "overlap_f1": 1.0
+          },
+          {
+            "id": "binary:paraphrase",
+            "question": "In simple terms, What is binary?",
+            "evaluation_kind": "seen_concept_paraphrase",
+            "generated": "Binary is a base-two number system using the digits 0 and 1.",
+            "reference": "Binary is a base-two number system using the digits 0 and 1.",
+            "exact_match": true,
+            "overlap_f1": 1.0
+          },
+          {
+            "id": "bit:paraphrase",
+            "question": "In simple terms, What is a bit?",
+            "evaluation_kind": "seen_concept_paraphrase",
+            "generated": "A bit is a binary digit with a value of 0 or 1.",
+            "reference": "A bit is a binary digit with a value of 0 or 1.",
+            "exact_match": true,
+            "overlap_f1": 1.0
+          },
+          {
+            "id": "boolean:paraphrase",
+            "question": "In simple terms, What is a boolean?",
+            "evaluation_kind": "seen_concept_paraphrase",
+            "generated": "A boolean is a value that is either true or false.",
+            "reference": "A boolean is a value that is either true or false.",
+            "exact_match": true,
+            "overlap_f1": 1.0
+          },
+          {
+            "id": "branch:paraphrase",
+            "question": "In simple terms, What is a Git branch?",
+            "evaluation_kind": "seen_concept_paraphrase",
+            "generated": "A branch is a movable reference to a line of development in a Git repository.",
+            "reference": "A branch is a movable reference to a line of development in a Git repository.",
+            "exact_match": true,
+            "overlap_f1": 1.0
+          },
+          {
+            "id": "byte:paraphrase",
+            "question": "In simple terms, How many bits are in a byte?",
+            "evaluation_kind": "seen_concept_paraphrase",
+            "generated": "A byte contains 8 bits.",
+            "reference": "A byte contains 8 bits.",
+            "exact_match": true,
+            "overlap_f1": 1.0
+          },
+          {
+            "id": "cache:paraphrase",
+            "question": "In simple terms, What is a cache?",
+            "evaluation_kind": "seen_concept_paraphrase",
+            "generated": "A cache stores reusable data so later requests can be served faster.",
+            "reference": "A cache stores reusable data so later requests can be served faster.",
+            "exact_match": true,
+            "overlap_f1": 1.0
+          },
+          {
+            "id": "class:paraphrase",
+            "question": "In simple terms, What is a class?",
+            "evaluation_kind": "seen_concept_paraphrase",
+            "generated": "A class is a definition used to create objects with related data and behavior.",
+            "reference": "A class is a definition used to create objects with related data and behavior.",
+            "exact_match": true,
+            "overlap_f1": 1.0
+          },
+          {
+            "id": "client:paraphrase",
+            "question": "In simple terms, What is a client?",
+            "evaluation_kind": "seen_concept_paraphrase",
+            "generated": "A client is software or a device that requests services from a server.",
+            "reference": "A client is software or a device that requests services from a server.",
+            "exact_match": true,
+            "overlap_f1": 1.0
+          }
+        ]
+      }
+    }
+  }
+]

@@ -2,7 +2,7 @@ export type PromptMode = 'auto' | 'chat' | 'completion'
 type ModelHint = Record<string, any> | null
 
 export function wikipediaTrainingTokens(model: ModelHint): number {
-  return Number(model?.checkpoint_metadata?.cumulative_wikipedia_training_targets ?? 0)
+  return Number(model?.checkpoint_metadata?.cumulative_wikipedia_training_targets ?? model?.checkpoint_metadata?.wikipedia_pretraining_targets ?? 0)
 }
 
 export function resolvePromptMode(mode: PromptMode, model: ModelHint): 'chat' | 'completion' {

@@ -1,0 +1,68 @@
+{
+  "rows": [
+    {
+      "cumulative_millions": 1,
+      "stage_targets": 1000000,
+      "validation_perplexity": 51.54846209636421,
+      "test_perplexity": 53.79432990972474,
+      "training_targets_per_second": 7241.396063937746,
+      "known_prompt_exact_rate": 0.0
+    },
+    {
+      "cumulative_millions": 6,
+      "stage_targets": 5000000,
+      "validation_perplexity": 29.86415553037544,
+      "test_perplexity": 31.127477043633906,
+      "training_targets_per_second": 7190.909839019929,
+      "known_prompt_exact_rate": 0.0
+    },
+    {
+      "cumulative_millions": 11,
+      "stage_targets": 5000000,
+      "validation_perplexity": 24.1590944069562,
+      "test_perplexity": 25.195887654019096,
+      "training_targets_per_second": 7133.0305047651855,
+      "known_prompt_exact_rate": 0.0
+    },
+    {
+      "cumulative_millions": 21,
+      "stage_targets": 10000000,
+      "validation_perplexity": 18.793067719565588,
+      "test_perplexity": 19.641795897470384,
+      "training_targets_per_second": 7201.323416124638,
+      "known_prompt_exact_rate": 0.0
+    },
+    {
+      "cumulative_millions": 31,
+      "stage_targets": 10000000,
+      "validation_perplexity": 16.23601329509561,
+      "test_perplexity": 17.17776768907499,
+      "training_targets_per_second": 2381.9456728847863,
+      "known_prompt_exact_rate": 0.0
+    }
+  ],
+  "sources": [
+    {
+      "path": "evaluation/results/wikitext_1m/summary.json",
+      "sha256": "27586f26c8c3d81141554a05d0625cda5f5a6ca0c528ca1f4ccd16a7c1e73e84"
+    },
+    {
+      "path": "evaluation/results/wikitext_5m/summary.json",
+      "sha256": "6fda48af19a6b1d304c81120fdd2639c6f6b10bbee3816ace5720cc6261616f4"
+    },
+    {
+      "path": "evaluation/results/wikitext_11m/summary.json",
+      "sha256": "19d6c5d3b5bec33b779815f34dd654ffb5d0e835681875a30f9f27932780047d"
+    },
+    {
+      "path": "evaluation/results/wikitext_21m/summary.json",
+      "sha256": "7872996b284fbd4f2e6fe3bac89805df1b7afcfb49d057dee5a4ba81a6d71d42"
+    },
+    {
+      "path": "evaluation/results/wikitext_31m/summary.json",
+      "sha256": "3c2b6f4bd40779af718b518997d9d21d78ad275dfe7d88fc4a75c61fe908d7e2"
+    }
+  ],
+  "figure_sha256": "6f89ad67c2ec1e34184ccdd0ef192bea6a031ffdb8b6e7c7e3a8a171acf24a59",
+  "scope": "Raw Wikipedia branches only. No QA/replay targets included. Throughput includes pacing, checkpoint saves and any interruption inside the training loop; excludes preparation and evaluation. The 31M stage includes an application-requested Windows sleep; see its environment_events.json. Repeated validation/test streams are not new untouched tests. Lower perplexity is not factual QA accuracy."
+}

@@ -1,0 +1,19 @@
+{
+  "checked_utc": "2026-12-04T11:58:25.464949+00:00",
+  "python_tests": {
+    "passed": 52,
+    "log": "experiments/qa_workflow_tests.log",
+    "junit": "experiments/qa_workflow_tests.xml"
+  },
+  "frontend": {
+    "prompt_tests_passed": 5,
+    "production_build_passed": true
+  },
+  "checkpoint_sha256": {
+    "experiments/wikitext_21m/minigpt-medium_wikipedia_21m.pt": "32f1a5abca22401fe757f9db4ba3a3538d7a4a51800175f9ac58d663eeacb931",
+    "experiments/wikitext_31m/minigpt-medium_wikipedia_31m.pt": "bc4f78ee131fb75ca69029ef95aadeb226bf46c11719edfa5089e926fc041dfe",
+    "experiments\\qa_recovery_31m\\replay_every_4\\best.pt": "8c8f532528c5940498fe54b5165d09014fae07cb9df0df7b68f0655a7d59c3da"
+  },
+  "local_http_receipt": "local_verification.json",
+  "scope": "Actual local checks; does not assert remote GitHub Actions status or general answer quality."
+}

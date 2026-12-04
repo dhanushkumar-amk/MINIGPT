@@ -8,7 +8,7 @@ from fastapi import HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from api.server_types import ChatMessage
+from api.server_types import ChatMessage, format_chat_prompt
 
 
 class Completion(BaseModel):
@@ -37,7 +37,7 @@ def install(app, prepare_ids, generation_options, submit, generation_request):
     async def execute(body, request, chat):
         if body.model != request.app.state.config.name:
             raise HTTPException(404, 'Unknown model')
-        prompt = '\n'.join(f'<{m.role}> {m.content.strip()}' for m in body.messages)+'\n<assistant>' if chat else body.prompt
+        prompt = format_chat_prompt(body.messages, qa_finetuned=bool(request.app.state.model_info.get('qa_finetuned'))) if chat else body.prompt
         model, tokenizer, ids, count = prepare_ids(request, prompt)
         options = generation_options(request, generation_request(prompt=prompt, max_new_tokens=body.max_tokens,
             temperature=body.temperature, top_p=body.top_p, seed=body.seed))

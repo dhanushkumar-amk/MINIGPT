@@ -14,11 +14,11 @@ The published baseline uses pre-LayerNorm, learned positional embeddings and tie
 
 MiniGPT covers data preparation, a custom byte-level BPE tokenizer, decoder-only Transformer training, full fine-tuning and LoRA, evaluation, and serving through FastAPI and a React playground. The main model has **13.9 million parameters**, an **8,192-token vocabulary**, and a **256-token context**.
 
-> **Research status:** generated technical answers remain unreliable. The latest fresh test had **0/16 exact matches on answerable questions**. Useful demo answers come from a separate, attributed **91-fact catalog**. Catalog lookup results are not the model's answer accuracy.
+> **Research status:** generated answers remain unreliable. The current local QA model recovered **12/13 known prompts**, but scored **0/28 exact matches on held-out public questions**, and all **20 reviewed held-out outputs were incorrect or irrelevant**. These are repeated small diagnostics. The separately published v3 model scored 0/16 on its fresh answerable test. The optional **91-fact catalog** is a separate lookup system, not model accuracy.
 
-**Local direct-answer follow-up:** separate training runs adapt the custom model to greetings and technical questions without a reference passage. See the [training and startup guide](docs/general_technical_training.md), [first-phase results](evaluation/results/general_technical_v1/report.md) and [refinement results](evaluation/results/general_technical_refined/report.md). The new checkpoint is local; the published v3 release above remains unchanged. The playground now defaults to model generation; enable catalog mode explicitly when you want lookup answers.
+**Latest local training:** **31M Wikipedia-derived targets**, followed by four QA epochs on **7,381 complete short examples** with Wikipedia replay. See the [local model card](docs/qa_recovery_model_card.md), [methodology](docs/qa_recovery.md) and [measured QA results](evaluation/results/qa_recovery_31m/report.md). These weights are local; the linked Hugging Face release is the earlier v3 checkpoint.
 
-**Current local playground:** the 11M Wikipedia checkpoint is explicitly selected on port 8002. See the [setup and switch-back instructions](docs/wikipedia_11m.md#playground-setup). Auto input format uses text completion for this raw-text checkpoint; QA and repetition remain unresolved model-quality issues.
+**Current local playground:** the validation-selected **31M + QA checkpoint** runs on port **8003**, with the frontend at **http://127.0.0.1:5173**. Auto mode uses its trained chat template. See [startup commands](docs/local_qa_playground.md), the [frozen selection](evaluation/results/qa_serving/selection.json) and [live HTTP verification](evaluation/results/qa_serving/local_verification.json). Model generation is the default; catalog lookup is opt-in.
 
 ## Contents
 
@@ -231,7 +231,10 @@ Downloaded datasets and checkpoints are ignored by Git. Experiment commands requ
 | Five-million-token Wikipedia continuation | [Data selection and commands](docs/wikipedia_5m.md) · [Measured results](evaluation/results/wikitext_5m/report.md) |
 | Next 5M tokens: 11M cumulative Wikipedia targets | [All-stage exclusions and commands](docs/wikipedia_11m.md) · [Measured results](evaluation/results/wikitext_11m/report.md) |
 | Next 10M tokens: 21M cumulative Wikipedia targets | [Data and reproduction](docs/wikipedia_21m.md) · [Measured results](evaluation/results/wikitext_21m/report.md) |
+| Next 10M tokens: 31M cumulative Wikipedia targets | [Data and reproduction](docs/wikipedia_31m.md) · [Measured results](evaluation/results/wikitext_31m/report.md) |
 | Why answers did not improve | [Training diagnosis and evidence](evaluation/results/training_diagnosis/report.md) |
+| QA recovery with Wikipedia replay | [Data and frozen selection method](docs/qa_recovery.md) · [Two-candidate pilot results](evaluation/results/qa_recovery/report.md) |
+| QA adaptation on the 31M foundation | [Measured results and actual answers](evaluation/results/qa_recovery_31m/report.md) · [Local playground](docs/local_qa_playground.md) |
 | Main benchmark | `python -m evaluation.benchmark_suite` |
 | SFT/LoRA quality comparison | `python -m evaluation.benchmark_technical_quality` |
 | Training/inference profiling | `python -m evaluation.profile_runtime` |
@@ -247,11 +250,31 @@ The [following 5M-token stage](evaluation/results/wikitext_11m/report.md) adds 7
 
 The [next 10M-token stage](evaluation/results/wikitext_21m/report.md) adds 1,276 new articles while excluding all 1,721 earlier training articles, bringing the chain to **21M Wikipedia targets**. It completed in 23 minutes 9 seconds and reduced validation perplexity from 24.16 to 18.79. QA remained 0/13 exact, so this training run preserved the playground's explicitly selected 11M checkpoint.
 
+The [QA-recovery pilot](evaluation/results/qa_recovery/report.md) compares two four-epoch full-SFT runs on 7,381 complete short examples, with Wikipedia replay. Validation selected replay after every four QA batches. It recovered **12/13 known prompts**, but public direct QA remained **0/28 exact**, and all **20 reviewed held-out outputs were incorrect or irrelevant**. Wikipedia perplexity stayed at **19.79** versus 18.79 before QA. These results show learned-prompt recovery and limited forgetting, not reliable general answering.
+
+The [additional 10M-token continuation](evaluation/results/wikitext_31m/report.md) brings the raw Wikipedia lineage to **31M targets**, selecting 1,237 new articles and excluding all 2,997 earlier titles. Validation perplexity improved from **18.79 to 16.24**, and test perplexity from **19.64 to 17.18**. Known QA remained **0/13**. The measured 69-minute-58-second training duration includes an application-requested Windows sleep; the [interruption record](evaluation/results/wikitext_31m/environment_events.json) and report preserve that delay and the temperature-sampling gap.
+
+The [final QA adaptation](evaluation/results/qa_recovery_31m/report.md) adds **956,612 answer targets and 472,064 replay targets** across four epochs; these repeated presentations are separate from the 31M raw-text quota. QA validation loss improved from **4.22 to 2.55**, while Wikipedia perplexity moved from **16.24 to 17.85**. The final branch won the predeclared validation-only serving comparison. It recovered **12/13 known prompts**, but held-out public QA remained **0/28 exact**, with **20/20 reviewed outputs incorrect or irrelevant**. It is served locally as an experimental checkpoint, not a reliable general assistant. Final QA/evaluation GPU samples ranged **53–57°C**.
+
 Recent technical runs used four CPU threads, small batches, a memory cap and 100-ms pacing. The thermal guard pauses at 62°C, resumes at 52°C and stops at 72°C or telemetry failure. The v3 run sampled **41–47°C GPU temperature**. Sampling can miss peaks; CPU temperature is not measured.
 
 ## Measured results
 
 All figures below are generated with **Matplotlib from saved measurements**. They include real samples, units and workload captions. [Full visual gallery](docs/benchmark_visualizations.md) | [Source/figure hashes](docs/assets/benchmark_charts.json) | [Benchmark methodology](docs/benchmark_methodology.md).
+
+### Wikipedia training progress
+
+![Wikipedia perplexity and elapsed-time training throughput](evaluation/results/training_progress/wikipedia_progress.png)
+
+Same model dimensions and fixed evaluation streams across five raw-text stages. Throughput includes pacing, checkpoint saves and interruptions; the 31M stage includes the recorded Windows sleep. These language-model scores do not measure factual answering. [Plot inputs and hashes](evaluation/results/training_progress/measurements.json).
+
+### Latest QA adaptation
+
+![QA validation loss and Wikipedia retention on the 31M foundation](evaluation/results/qa_recovery_31m/training_comparison.png)
+
+![Known-prompt and held-out lexical overlap](evaluation/results/qa_recovery_31m/answer_comparison.png)
+
+Lexical overlap is not semantic accuracy. The [full report](evaluation/results/qa_recovery_31m/report.md) includes generated answers, the failed semantic checks, training counts and frozen protocols.
 
 ### Inference throughput
 
@@ -408,6 +431,7 @@ MINI-GPT/
 | Implementation sequence | [Build order and stage checks](docs/build_order.md) |
 | Architecture | [Detailed diagrams](docs/architecture.md) |
 | Training | [Methodology](docs/training_methodology.md) · [Verification](evaluation/training_infrastructure_report.md) |
+| Latest local model | [QA model card](docs/qa_recovery_model_card.md) · [Training and replay](docs/qa_recovery.md) · [Startup](docs/local_qa_playground.md) |
 | Technical adaptation | [v2 results](evaluation/results/technical_v2/report.md) · [v3 results](evaluation/results/technical_v3/report.md) |
 | Evaluation | [Benchmark methodology](docs/benchmark_methodology.md) |
 | Serving | [Runtime](evaluation/inference_runtime_report.md) · [Production API](evaluation/production_readiness_report.md) |

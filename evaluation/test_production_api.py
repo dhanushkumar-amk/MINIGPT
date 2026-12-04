@@ -78,6 +78,26 @@ def test_not_ready_without_lifespan(artifacts):
     assert client.get('/health/ready').status_code == 503
 
 
+@pytest.mark.parametrize('path', ['/chat','/v1/chat/completions'])
+@pytest.mark.parametrize('qa_finetuned', [True,False])
+def test_chat_routes_match_checkpoint_training_template(artifacts,path,qa_finetuned):
+    app=create_app(**artifacts,requests_per_minute=0)
+    tokenizer=BytePairTokenizer.load(artifacts['tokenizer_path'])
+    with TestClient(app) as client:
+        app.state.model_info={'qa_finetuned':qa_finetuned}
+        submitted=[];original=app.state.scheduler.submit
+        def capture(ids,options):
+            submitted.append(ids[0].tolist())
+            return original(ids,options)
+        app.state.scheduler.submit=capture
+        body=dict(messages=[dict(role='user',content='hello')],temperature=0)
+        body.update(dict(model='test-model',max_tokens=1) if path.startswith('/v1') else dict(max_new_tokens=1))
+        response=client.post(path,json=body)
+        assert response.status_code==200,response.text
+        expected='<bos>\n<user>\nhello\n<assistant>\n' if qa_finetuned else '<user> hello\n<assistant>'
+        assert submitted==[tokenizer.encode(expected)]
+
+
 @pytest.mark.parametrize('reason', ['eos', 'length', 'context_length'])
 def test_native_stream_reports_actual_stop_reason_and_throughput(artifacts, monkeypatch, reason):
     tokenizer = BytePairTokenizer.load(artifacts['tokenizer_path'])

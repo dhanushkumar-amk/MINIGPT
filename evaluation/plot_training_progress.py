@@ -35,14 +35,17 @@ def main():
         axes[0].set(title='Wikipedia text modeling', xlabel='Cumulative Wikipedia targets (millions)', ylabel='Perplexity (lower is better)')
         axes[0].legend(fontsize=8)
         axes[1].bar([str(n) for n in x], [r['training_targets_per_second'] for r in rows], color='#5375b9')
-        axes[1].set(title='Measured training throughput', xlabel='Cumulative Wikipedia targets (millions)', ylabel='Supervised targets per second')
+        axes[1].annotate('Includes recorded\nWindows sleep',
+                         (len(rows)-1, rows[-1]['training_targets_per_second']),
+                         xytext=(0, 8), textcoords='offset points', ha='center', fontsize=8)
+        axes[1].set(title='Elapsed-time training throughput', xlabel='Cumulative Wikipedia targets (millions)', ylabel='Supervised targets per second')
         fig.suptitle('Same 13.9M model, 8,192-token vocabulary and fixed 32,768-target evaluation streams', fontsize=10)
         figure = out/'wikipedia_progress.png'
         fig.savefig(figure, dpi=180)
         plt.close(fig)
     evidence = dict(rows=rows, sources=sources,
         figure_sha256=hashlib.sha256(figure.read_bytes()).hexdigest(),
-        scope='Raw Wikipedia branches only. No QA/replay targets included. Throughput includes pacing/checkpoint saves; excludes preparation and evaluation. Repeated validation/test streams are not new untouched tests. Lower perplexity is not factual QA accuracy.')
+        scope='Raw Wikipedia branches only. No QA/replay targets included. Throughput includes pacing, checkpoint saves and any interruption inside the training loop; excludes preparation and evaluation. The 31M stage includes an application-requested Windows sleep; see its environment_events.json. Repeated validation/test streams are not new untouched tests. Lower perplexity is not factual QA accuracy.')
     (out/'measurements.json').write_text(json.dumps(evidence, indent=2)+'\n', encoding='utf8')
     print(json.dumps(evidence, indent=2))
 

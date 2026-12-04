@@ -1,0 +1,8 @@
+{
+  "selected": "replay_every_4",
+  "checkpoint": "experiments\\qa_recovery_31m\\replay_every_4\\best.pt",
+  "checkpoint_sha256": "8c8f532528c5940498fe54b5165d09014fae07cb9df0df7b68f0655a7d59c3da",
+  "retention_eligible": true,
+  "validation_generation_score": 0.12591035228134842,
+  "selection_protocol": "validation_selection_protocol.json"
+}

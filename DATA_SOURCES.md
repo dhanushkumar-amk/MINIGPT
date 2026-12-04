@@ -177,8 +177,21 @@ conversation groups and normalized question families are protected across splits
 global semantic/pretraining overlap is not fully audited. Raw text and public
 source-message user IDs remain local and ignored by Git.
 
-Wikipedia replay uses only the 21M training token stream. Its repeated positions
+The pilot's Wikipedia replay uses only the 21M training token stream. The final
+post-continuation QA run uses the new 31M stage's training stream. Their repeated positions
 are logged separately and are not counted as new unique Wikipedia data in the
 additional 10M raw-text stage. This QA branch is preserved separately from the
 subsequent 31M raw-pretraining branch, preventing another silent overwrite of
 the recovered QA model. See [QA methodology](docs/qa_recovery.md).
+
+## Continuation to 31 million Wikipedia targets
+
+The next raw-text sample adds 10,000,000 targets from 28,832 paragraphs and 1,237
+articles, initialized from the raw 21M model. All four ancestor manifests are
+provided for exclusion, protecting 2,997 prior selected training article titles
+and their normalized paragraph hashes. The five-stage lineage contains 4,234
+distinct selected article titles and 31,000,000 raw Wikipedia target positions.
+Article selections can be partial and these counts do not measure independent
+facts. The WikiText revision, tokenizer, source terms and fixed validation/test
+streams remain unchanged. QA/replay targets are separate from this raw-text quota.
+See [the 31M stage guide](docs/wikipedia_31m.md).

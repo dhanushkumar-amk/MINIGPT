@@ -1,0 +1,47 @@
+{
+  "protocol": {
+    "candidates": [
+      "qa_recovery",
+      "qa_recovery_31m"
+    ],
+    "rule": "Among retention-eligible QA candidates, choose the highest frozen validation_generation_score; break exact ties in favor of the 31M branch. No test, known-prompt test or semantic-review outcome enters this choice.",
+    "scope": "Experimental local serving selection, not evidence of general answer reliability. Same validation questions and decoding for both branches."
+  },
+  "candidates": [
+    {
+      "experiment": "qa_recovery",
+      "selection_file": "evaluation/results/qa_recovery/selection_frozen.json",
+      "validation_protocol_sha256": "62082709dcb1afeed86736d927ef264e477bf1259dc9992a6268e7d53b1f5329",
+      "selected": "replay_every_4",
+      "checkpoint": "experiments\\qa_recovery\\replay_every_4\\best.pt",
+      "checkpoint_sha256": "19d83a6db47e3eaa447d68aee3a41a1ffd25ae24a0d6c9504e83aeaf13b40306",
+      "retention_eligible": true,
+      "validation_generation_score": 0.06599508569944564,
+      "selection_protocol": "validation_selection_protocol.json"
+    },
+    {
+      "experiment": "qa_recovery_31m",
+      "selection_file": "evaluation/results/qa_recovery_31m/selection_frozen.json",
+      "validation_protocol_sha256": "62082709dcb1afeed86736d927ef264e477bf1259dc9992a6268e7d53b1f5329",
+      "selected": "replay_every_4",
+      "checkpoint": "experiments\\qa_recovery_31m\\replay_every_4\\best.pt",
+      "checkpoint_sha256": "8c8f532528c5940498fe54b5165d09014fae07cb9df0df7b68f0655a7d59c3da",
+      "retention_eligible": true,
+      "validation_generation_score": 0.12591035228134842,
+      "selection_protocol": "validation_selection_protocol.json"
+    }
+  ],
+  "selected": {
+    "experiment": "qa_recovery_31m",
+    "selection_file": "evaluation/results/qa_recovery_31m/selection_frozen.json",
+    "validation_protocol_sha256": "62082709dcb1afeed86736d927ef264e477bf1259dc9992a6268e7d53b1f5329",
+    "selected": "replay_every_4",
+    "checkpoint": "experiments\\qa_recovery_31m\\replay_every_4\\best.pt",
+    "checkpoint_sha256": "8c8f532528c5940498fe54b5165d09014fae07cb9df0df7b68f0655a7d59c3da",
+    "retention_eligible": true,
+    "validation_generation_score": 0.12591035228134842,
+    "selection_protocol": "validation_selection_protocol.json"
+  },
+  "checkpoint": "experiments\\qa_recovery_31m\\replay_every_4\\best.pt",
+  "checkpoint_sha256": "8c8f532528c5940498fe54b5165d09014fae07cb9df0df7b68f0655a7d59c3da"
+}

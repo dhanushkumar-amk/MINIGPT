@@ -17,7 +17,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import Response
 from prometheus_client import generate_latest, CONTENT_TYPE_LATEST
 from api.production import AccessMiddleware, Telemetry
-from api.server_types import ChatMessage
+from api.server_types import ChatMessage, format_chat_prompt
 from api.openai_compat import install as install_openai
 from fastapi.responses import JSONResponse
 from fastapi.responses import StreamingResponse
@@ -380,16 +380,9 @@ def create_app(
             },
         }
 
-    def format_chat(messages: list[ChatMessage]) -> str:
-        parts = []
-        for message in messages:
-            parts.append(f"<{message.role}> {message.content.strip()}")
-        parts.append("<assistant>")
-        return "\n".join(parts)
-
     @app.post("/chat")
     async def chat(body: ChatRequest, request: Request) -> dict[str, Any]:
-        prompt = format_chat(body.messages)
+        prompt = format_chat_prompt(body.messages, qa_finetuned=bool(request.app.state.model_info.get('qa_finetuned')))
         if body.prompt:
             prompt = body.prompt + "\n" + prompt
         model, tokenizer, input_ids, prompt_tokens = prepare_ids(request, prompt)
