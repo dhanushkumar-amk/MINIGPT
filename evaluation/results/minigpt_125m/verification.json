@@ -1,0 +1,30 @@
+{
+  "verified_utc": "2026-12-04T13:18:13.675198+00:00",
+  "python_tests": {
+    "tests": 73,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "checkpoint_sha256_verified": true,
+  "checkpoint_bytes": 1496526203,
+  "existing_qa_backend": {
+    "status": "ready",
+    "parameters": 13891584,
+    "checkpoint": "experiments\\qa_recovery_31m\\replay_every_4\\best.pt"
+  },
+  "frontend": {
+    "reachable": false,
+    "error": "[WinError 10061] No connection could be made because the target machine actively refused it",
+    "configuration_target": "http://127.0.0.1:8003"
+  },
+  "artifact_sha256": {
+    "memory.json": "f2b6122e017cc4e0f3b61bf57632f57093c9da7e7091e6a5b496d365fdb494cc",
+    "overfit.json": "67ee6987afe5e88710b22b711a211eb49a41cfaf25ace9420ed94b7ace6d8a8f",
+    "pretrain.json": "a60660cf3e7aafd0ba798b43f08f9bedb3e501375133bbe8e479e732eae228c6",
+    "protocol.json": "490194c91d0fa6d3d7228c55137cb0325df15112f1d7e036347a13cad8562b52",
+    "data_selection.json": "b69f1da1984170f932cd4db75c26ce061d4d24812f24cb10957f844d714576b2",
+    "learning_checks.png": "b6f6b347ded2a8cea7939b1ab6bf172fbcc2dc289a8fddfbb191864fb9992dcc"
+  },
+  "scope": "Pilot checkpoint verified locally; older QA backend remains selected and ready. Frontend process is not currently reachable; its target configuration is unchanged. No QA quality or remote publication claim for the new125M model."
+}

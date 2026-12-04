@@ -1,0 +1,16 @@
+model:
+  name: minigpt-125m
+  vocab_size: 8192
+  context_length: 256
+  hidden_size: 896
+  num_layers: 12
+  num_heads: 14
+  intermediate_size: 3648
+  dropout: 0.1
+  bias: true
+  tie_embeddings: true
+  activation: gelu
+  normalization: layernorm
+  positional_encoding: learned
+  feedforward_type: mlp
+  attention_backend: sdpa

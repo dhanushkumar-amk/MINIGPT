@@ -1,0 +1,23 @@
+{
+  "train": {
+    "source": "data\\processed\\wikitext_31m\\train.bin",
+    "source_sha256": "03784c4dde84587539df11296a22985e093ba8a0d89f7c8dc094cfcca088e5e6",
+    "target_tokens": 262144,
+    "stored_ids": 262145,
+    "sha256": "91457331f8ab6873ab4d6413334dfe505a099412b221de7186d774a94fa52db2"
+  },
+  "validation": {
+    "source": "data\\processed\\wikitext_31m\\validation.bin",
+    "source_sha256": "761612b614704f12dbf853b9e3efb80a132b7df03eeda8cef1e7ecbe1568205f",
+    "target_tokens": 8192,
+    "stored_ids": 8193,
+    "sha256": "4179aefcdc907bd970fbbd2e9e70765fcb45a1a222ba90c0ce964ba6685a386b"
+  },
+  "test": {
+    "source": "data\\processed\\wikitext_31m\\test.bin",
+    "source_sha256": "77c823631ef67421831d8d0017646edc4f840da2c7af1c1078f80a539258de52",
+    "target_tokens": 8192,
+    "stored_ids": 8193,
+    "sha256": "fcf221d65ad1ac9991b9126d4b58c7fcb9c7ea84a5f5a4dd7214bba64e4b3c17"
+  }
+}

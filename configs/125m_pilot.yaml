@@ -1,0 +1,32 @@
+training:
+  seed: 223
+  device: cuda
+  cpu_threads: 4
+  gpu_memory_fraction: 0.55
+  micro_batch_size: 1
+  gradient_accumulation_steps: 8
+  precision: bf16
+  learning_rate: 0.0003
+  min_learning_rate: 0.00003
+  warmup_steps: 16
+  weight_decay: 0.1
+  max_grad_norm: 1.0
+  checkpoint_interval: 64
+  adamw_foreach: false
+  thermal:
+    pause_c: 62
+    resume_c: 52
+    stop_c: 72
+    poll_seconds: 2.0
+    batch_delay_seconds: 0.15
+    max_cooldown_seconds: 300
+pilot:
+  training_targets: 262144
+  validation_targets: 8192
+  test_targets: 8192
+  memory_updates: 3
+  overfit_max_updates: 160
+  overfit_check_interval: 16
+  overfit_learning_rate: 0.0003
+  overfit_max_loss: 0.2
+  overfit_min_token_accuracy: 0.95

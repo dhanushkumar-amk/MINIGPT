@@ -1,0 +1,45 @@
+{
+  "stage": "pretrain",
+  "parameters": 124693504,
+  "initial_weights_digest": "7d544c901139e8ec3452cca03e7c675ef6b631fbaf19fa8c54917c6c11d17071",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3050",
+    "gpu_total_mib": 8191.5,
+    "pytorch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cpu_threads": 4
+  },
+  "passed": true,
+  "before": {
+    "validation": {
+      "loss": 9.552070617675781,
+      "perplexity": 14073.805993348245
+    },
+    "test": {
+      "loss": 9.556083679199219,
+      "perplexity": 14130.39852136655
+    }
+  },
+  "after": {
+    "validation": {
+      "loss": 4.020162425935268,
+      "perplexity": 55.71015386580322
+    },
+    "test": {
+      "loss": 4.053093709051609,
+      "perplexity": 57.575303037877816
+    }
+  },
+  "training_loss": 4.395875599002466,
+  "training": {
+    "tokens": 262144,
+    "duration_seconds": 513.6447606000002,
+    "tokens_per_second": 510.36050614783574,
+    "peak_gpu_memory_mb": 2297.56005859375
+  },
+  "optimizer_updates": 128,
+  "checkpoint": "experiments\\minigpt_125m\\pilot_checkpoint.pt",
+  "checkpoint_sha256": "8f20393872ae31c23027e845394dc1b0e8047cad68ac36d8b453c08bc20eff6c",
+  "qa_finetuned": false,
+  "cumulative_wikipedia_training_targets": 262144
+}

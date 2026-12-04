@@ -1,0 +1,63 @@
+{
+  "model_config": {
+    "name": "minigpt-125m",
+    "vocab_size": 8192,
+    "context_length": 256,
+    "hidden_size": 896,
+    "num_layers": 12,
+    "num_heads": 14,
+    "intermediate_size": 3648,
+    "dropout": 0.1,
+    "bias": true,
+    "tie_embeddings": true,
+    "activation": "gelu",
+    "normalization": "layernorm",
+    "positional_encoding": "learned",
+    "feedforward_type": "mlp",
+    "attention_backend": "sdpa",
+    "num_kv_heads": null
+  },
+  "settings": {
+    "training": {
+      "seed": 223,
+      "device": "cuda",
+      "cpu_threads": 4,
+      "gpu_memory_fraction": 0.55,
+      "micro_batch_size": 1,
+      "gradient_accumulation_steps": 8,
+      "precision": "bf16",
+      "learning_rate": 0.0003,
+      "min_learning_rate": 3e-05,
+      "warmup_steps": 16,
+      "weight_decay": 0.1,
+      "max_grad_norm": 1.0,
+      "checkpoint_interval": 64,
+      "adamw_foreach": false,
+      "thermal": {
+        "pause_c": 62,
+        "resume_c": 52,
+        "stop_c": 72,
+        "poll_seconds": 2.0,
+        "batch_delay_seconds": 0.15,
+        "max_cooldown_seconds": 300
+      }
+    },
+    "pilot": {
+      "training_targets": 262144,
+      "validation_targets": 8192,
+      "test_targets": 8192,
+      "memory_updates": 3,
+      "overfit_max_updates": 160,
+      "overfit_check_interval": 16,
+      "overfit_learning_rate": 0.0003,
+      "overfit_max_loss": 0.2,
+      "overfit_min_token_accuracy": 0.95
+    }
+  },
+  "dataset": "data\\processed\\wikitext_31m",
+  "dataset_manifest_sha256": "fb84c5a50b7aee797c7ffff8fdb8ce62ddc3426585e0645a3391744d0975c35b",
+  "tokenizer_sha256": "afd99884d9a886c22edae5c74eaa0063822b4a7f5fad2fb8d54c8de8e71f0bd1",
+  "initialization": "fresh random weights per stage; no 13.9M checkpoint loaded",
+  "selection": "Memory gate: finite real updates; memorization gate: loss<=0.2 and token accuracy>=0.95 on one training window; pilot: fixed budget and before/after validation/test, no test tuning.",
+  "scope": "Training-pipeline pilot, not a QA-trained or serving-ready model. Reuses existing training-only corpus prefixes; no new data download. The old model training count is not inherited."
+}

@@ -1,0 +1,24 @@
+{
+  "stage": "memory",
+  "parameters": 124693504,
+  "initial_weights_digest": "7d544c901139e8ec3452cca03e7c675ef6b631fbaf19fa8c54917c6c11d17071",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3050",
+    "gpu_total_mib": 8191.5,
+    "pytorch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cpu_threads": 4
+  },
+  "passed": true,
+  "before_loss": 9.3985595703125,
+  "after_loss": 7.48858642578125,
+  "training_loss": 9.909187316894531,
+  "training": {
+    "tokens": 768,
+    "duration_seconds": 0.8177034999825992,
+    "tokens_per_second": 939.2157426455227,
+    "peak_gpu_memory_mb": 1978.33056640625
+  },
+  "optimizer_updates": 3,
+  "peak_reserved_mib": 2260.0
+}

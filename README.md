@@ -215,6 +215,7 @@ See [production API details](evaluation/production_readiness_report.md) for supp
 | [Medium](configs/medium.yaml) | 6 | 384 | 6 / 6 | 256 | ~13.89M |
 | [Large](configs/large.yaml) | 8 | 512 | 8 / 8 | 512 | ~29.7M |
 | [Modern debug](configs/experimental.yaml) | 2 | 128 | 4 / 2 | 128 | ~1.44M |
+| [125M pilot](configs/125m.yaml) | 12 | 896 | 14 / 14 | 256 | 124.69M |
 
 The baseline uses learned positions, LayerNorm, GELU MLPs and tied embeddings. YAML options enable RoPE, RMSNorm, SwiGLU, GQA and SDPA. Published v3 weights use the **medium baseline**, not the modern debug architecture. Changes to tensor shapes require matching checkpoints.
 
@@ -237,12 +238,15 @@ Downloaded datasets and checkpoints are ignored by Git. Experiment commands requ
 | Why answers did not improve | [Training diagnosis and evidence](evaluation/results/training_diagnosis/report.md) |
 | QA recovery with Wikipedia replay | [Data and frozen selection method](docs/qa_recovery.md) · [Two-candidate pilot results](evaluation/results/qa_recovery/report.md) |
 | QA adaptation on the 31M foundation | [Measured results and actual answers](evaluation/results/qa_recovery_31m/report.md) · [Local playground](docs/local_qa_playground.md) |
+| New 125M architecture: staged training pilot | [Configuration and reproduction](docs/scaling_125m.md) · [Memory, learning and pilot measurements](evaluation/results/minigpt_125m/report.md) |
 | Main benchmark | `python -m evaluation.benchmark_suite` |
 | SFT/LoRA quality comparison | `python -m evaluation.benchmark_technical_quality` |
 | Training/inference profiling | `python -m evaluation.profile_runtime` |
 | Optional CUDA kernels/graphs | [CUDA guide](docs/cuda_kernel_guide.md) |
 
 Exact checkpoint resumption is verified for fixed-order loaders; shuffled/distributed sampler resumption is not implemented. Early stopping saves the best qualifying snapshot separately from the final checkpoint.
+
+The separate **124,693,504-parameter pilot** passed real GPU update/memory checks, a one-window memorization check and **262,144 targets of pretraining from random initialization**. Validation loss fell from **9.55 to 4.02**, with **2.24 GiB peak allocated GPU tensors** during the pilot. The new branch has this short training history, has not received QA adaptation and is not selected for the playground. [Measured results and limits](evaluation/results/minigpt_125m/report.md).
 
 The separate **1,000,000-token Wikipedia pilot** completed in 138 seconds. Wikipedia validation perplexity fell from 1,391 to 51.55, but known QA exact matches fell from 13/13 to 0/13. Its candidate is saved separately and was not deployed; raw-text learning and conversational answering require separate evaluation. See the [full pilot report](evaluation/results/wikitext_1m/report.md).
 

@@ -1,0 +1,56 @@
+{
+  "parameters": 124693504,
+  "gates": {
+    "memory": true,
+    "overfit": true,
+    "pretrain": true
+  },
+  "overfit_final": {
+    "update": 112,
+    "train_loss": 0.1715962397865951,
+    "evaluation_loss": 0.03217792510986328,
+    "token_accuracy": 0.99609375
+  },
+  "pilot_training": {
+    "tokens": 262144,
+    "duration_seconds": 513.6447606000002,
+    "tokens_per_second": 510.36050614783574,
+    "peak_gpu_memory_mb": 2297.56005859375
+  },
+  "before": {
+    "validation": {
+      "loss": 9.552070617675781,
+      "perplexity": 14073.805993348245
+    },
+    "test": {
+      "loss": 9.556083679199219,
+      "perplexity": 14130.39852136655
+    }
+  },
+  "after": {
+    "validation": {
+      "loss": 4.020162425935268,
+      "perplexity": 55.71015386580322
+    },
+    "test": {
+      "loss": 4.053093709051609,
+      "perplexity": 57.575303037877816
+    }
+  },
+  "checkpoint": "experiments\\minigpt_125m\\pilot_checkpoint.pt",
+  "checkpoint_sha256": "8f20393872ae31c23027e845394dc1b0e8047cad68ac36d8b453c08bc20eff6c",
+  "temperatures": {
+    "minimum": 41.0,
+    "maximum": 62.0,
+    "samples": 271,
+    "maximum_sample_gap_seconds_by_stage": {
+      "memory": 0.0,
+      "overfit": 2.1570000000065193,
+      "pretrain": 2.25
+    }
+  },
+  "cumulative_wikipedia_training_targets": 262144,
+  "qa_finetuned": false,
+  "serving_changed": false,
+  "scope": "New random-initialized larger model; infrastructure and learning pilot only. No inherited 31M training or general-answer quality claim."
+}

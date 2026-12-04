@@ -1,0 +1,68 @@
+{
+  "stage": "overfit",
+  "parameters": 124693504,
+  "initial_weights_digest": "7d544c901139e8ec3452cca03e7c675ef6b631fbaf19fa8c54917c6c11d17071",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3050",
+    "gpu_total_mib": 8191.5,
+    "pytorch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cpu_threads": 4
+  },
+  "passed": true,
+  "before_loss": 9.3985595703125,
+  "history": [
+    {
+      "update": 16,
+      "train_loss": 6.631035327911377,
+      "evaluation_loss": 4.132568359375,
+      "token_accuracy": 0.32421875
+    },
+    {
+      "update": 32,
+      "train_loss": 3.62849223613739,
+      "evaluation_loss": 2.936901569366455,
+      "token_accuracy": 0.3515625
+    },
+    {
+      "update": 48,
+      "train_loss": 2.5659417510032654,
+      "evaluation_loss": 2.1181278228759766,
+      "token_accuracy": 0.46484375
+    },
+    {
+      "update": 64,
+      "train_loss": 1.8130579739809036,
+      "evaluation_loss": 1.5519930124282837,
+      "token_accuracy": 0.59375
+    },
+    {
+      "update": 80,
+      "train_loss": 1.1502927914261818,
+      "evaluation_loss": 0.6796037554740906,
+      "token_accuracy": 0.84375
+    },
+    {
+      "update": 96,
+      "train_loss": 0.5158435385674238,
+      "evaluation_loss": 0.5000605583190918,
+      "token_accuracy": 0.859375
+    },
+    {
+      "update": 112,
+      "train_loss": 0.1715962397865951,
+      "evaluation_loss": 0.03217792510986328,
+      "token_accuracy": 0.99609375
+    }
+  ],
+  "optimizer_updates": 112,
+  "training_seconds": 23.716048100031912,
+  "peak_gpu_tensor_mib": 1978.33056640625,
+  "supervised_target_presentations": 28672,
+  "memorized_example": {
+    "prefix": "<bos>A short distance northwest of the",
+    "generated": " interchange , NY 132 reaches a junction with the eastern end of East Main Street ( un",
+    "reference": " interchange , NY 132 reaches a junction with the eastern end of East Main Street ( un"
+  },
+  "scope": "Deliberate memorization of one 256-target training window; not validation, factual QA or generalization."
+}
