@@ -22,6 +22,8 @@ MiniGPT covers data preparation, a custom byte-level BPE tokenizer, decoder-only
 
 ## Contents
 
+**Project checklist:** [156/158 items complete](checklist.md), with reliable generated answers still unfinished and the demo video deferred. [Evidence audit and 68-test verification](evaluation/results/checklist_audit/report.md). This is an engineering completion count, not model accuracy.
+
 - [Features](#features)
 - [Build order](#build-order)
 - [Architecture](#architecture)

@@ -73,12 +73,18 @@ binds to localhost and requires the existing medium full-SFT checkpoint. Adjust
 the mount and config together to serve another model. The image has no baked-in
 checkpoint and cannot serve requests without supplied artifacts.
 
-Compose configuration was validated. The local Docker Linux engine was not
-running, so the image was not built or run locally. The GitHub Actions workflow
-tests on CPU, uploads JUnit results, then builds the image. On main it publishes
+The initial attempt validated Compose while the local Linux engine was stopped.
+A later [container smoke check](results/production/container_validation.json)
+successfully verified liveness, readiness, authentication, completion, metrics,
+non-root execution, the read-only checkpoint mount and the health-check command.
+That receipt uses the earlier full-SFT checkpoint, not the current 31M QA weights.
+The GitHub Actions workflow tests on CPU, uploads JUnit results, then builds the image. On main it publishes
 SHA-tagged and latest images to GHCR with GITHUB_TOKEN; PRs build without publishing.
 This is container delivery, not automatic deployment to a running host. A remote
-workflow result is not claimed by the local tests.
+workflow result is not inferred from local tests. [Run 19](https://github.com/dhanushkumar-amk/MINIGPT/actions/runs/47330111661)
+was separately verified successful for commit `cdcd811` across test, frontend and
+container delivery jobs. The [checklist audit](results/checklist_audit/report.md)
+records the latest local verification and its scope.
 
 ## Verification
 

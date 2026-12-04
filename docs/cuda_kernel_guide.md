@@ -96,12 +96,19 @@ does not establish downstream model quality or overall token-throughput gains.
 
 ## NVIDIA profiling status
 
-`nvidia-smi` was used to record GPU/driver information. It supplies device telemetry,
-not per-kernel occupancy or a CUDA timeline. NVIDIA Nsight Systems/Compute were not
-installed, so **no Nsight capture is claimed**. The checklist retains that item.
-The existing PyTorch CUDA profiler evidence in Phase 18 is a separate experiment.
+The completed follow-up used a portable Nsight Systems 2026.4.0.0 extraction to
+capture CUDA/NVTX activity. The saved `kernels.nsys-rep` trace is 219,956 bytes;
+its SHA256 was checked against the [capture receipt](../evaluation/results/cuda_kernels/nvidia_profile.json).
+Custom-kernel statistics are saved in [CSV](../evaluation/results/cuda_kernels/nsight_kernel_stats.csv).
+This satisfies the checklist's NVIDIA-tool profiling experiment. The portable
+installation does not imply the system-wide installer completed.
 
-After installing an NVIDIA profiler, the workload can be captured with:
+CPU sampling/context-switch tracing was disabled without administrator privileges,
+and Nsight Compute hardware counters were denied by Windows performance-counter
+permissions. No occupancy/counter analysis is claimed. `nvidia-smi` telemetry and
+the Phase 18 PyTorch CUDA profiler are separate evidence sources.
+
+To capture another workload with an available NVIDIA profiler:
 
 ```powershell
 python -m evaluation.profile_nvidia --tool nsys --executable 'C:/path/to/nsys.exe'

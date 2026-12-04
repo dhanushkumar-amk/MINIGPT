@@ -2,6 +2,18 @@
 
 Based on `plan.md`, this checklist breaks the project into phases. Check off each item as you complete it.
 
+**Audited December 4, 2026: 156 of 158 items complete.** Reliable generated
+technical answers remain unfinished; the demonstration video is deferred by the
+user. See the [evidence and verification audit](evaluation/results/checklist_audit/report.md).
+
+A checked item means a capability was implemented or an experiment was completed
+within its documented scope. It does not mean every option is enabled in the
+current model or that generated answers are reliable. The current local model is
+the 13.9M-parameter baseline, with 31M Wikipedia targets followed by QA adaptation;
+it serves CPU FP32 on port 8003. Modern architectures, quantization and GPU kernels
+have separate experiments. The published Hugging Face checkpoint is the older v3
+release; the current QA weights remain local.
+
 ## Phase 1: Set Up the Project
 
 - [x] Create the project folders for `data`, `tokenizer`, `model`, `training`, `inference`, `evaluation`, `api`, and `frontend`.
@@ -118,11 +130,11 @@ Build the frontend after training and inference work:
 
 ## Phase 13: Package and Document
 
-- [ ] Document how to prepare data, train, fine-tune, evaluate, and run the API.
-- [ ] Include reproducible configurations and experiment results.
-- [ ] Add automated tests and code-quality checks.
-- [ ] Optionally package the project with Docker.
-- [ ] Publish the code and any shareable model artifacts.
+- [x] Document how to prepare data, train, fine-tune, evaluate, and run the API ([development guide](docs/development_guide.md), [QA methodology](docs/qa_recovery.md), [local startup](docs/local_qa_playground.md)).
+- [x] Include reproducible configurations and experiment results ([configurations](configs), [latest training report](evaluation/results/qa_recovery_31m/report.md)).
+- [x] Add automated tests and code-quality checks ([CI workflow](.github/workflows/ci.yml): pytest, Python compilation and frontend TypeScript/build checks).
+- [x] Optionally package the project with Docker ([Dockerfile](Dockerfile), [successful container verification](evaluation/results/production/container_validation.json)).
+- [x] Publish the code and any shareable model artifacts ([GitHub](https://github.com/dhanushkumar-amk/MINIGPT), [v3 Hugging Face publication receipt](evaluation/results/technical_v3/huggingface_upload.json)).
 
 ## Phase 14: Model Quality Improvement
 
@@ -141,7 +153,7 @@ Build the frontend after training and inference work:
 - [x] Add temperature monitoring, paced batches and cooldown/stop controls.
 - [x] Complete technical continuation and matched full-SFT/LoRA runs.
 - [x] Save held-out evaluations, temperature logs and [training results](evaluation/results/technical_v2/report.md).
-- [ ] Achieve reliable technical answers: the latest fresh test has zero exact matches on 16 answerable examples ([v3 report](evaluation/results/technical_v3/report.md)).
+- [ ] Achieve reliable technical answers: the current 31M + QA model scores 0/28 exact on repeated held-out public QA, with all 20 reviewed public/authored outputs incorrect or irrelevant; 12/13 known prompts are correct ([current QA report](evaluation/results/qa_recovery_31m/report.md)). The older v3 fresh test was 0/16 ([v3 report](evaluation/results/technical_v3/report.md)).
 
 ### Technical v3 follow-up
 
@@ -241,7 +253,7 @@ Implementation details, supported devices, and checks: [inference runtime](evalu
 [Implementation guide](docs/cuda_kernel_guide.md) and [measured kernel/graph comparisons](evaluation/results/cuda_kernels/report.md).
 
 - [x] Provide CUDA programming fundamentals and runnable kernel examples ([guide](docs/cuda_kernel_guide.md)).
-- [ ] Profile GPU operations using NVIDIA Nsight tools (runner ready; Nsight is not installed; [status](evaluation/results/cuda_kernels/nvidia_profile.json)).
+- [x] Profile GPU operations using NVIDIA Nsight tools (Nsight Systems CUDA/NVTX capture saved and trace hash verified; [evidence](evaluation/results/cuda_kernels/nvidia_profile.json)). Nsight Compute hardware counters remain unavailable under the current Windows permissions; they are not claimed as captured.
 - [x] Implement custom Triton kernels.
 - [x] Implement optimized RMSNorm kernel.
 - [x] Implement optimized SwiGLU kernel.
@@ -261,19 +273,3 @@ For a manageable first milestone, focus on the early pipeline:
 6. Generate a sample and calculate validation loss.
 
 Then expand to MiniGPT-M, fine-tuning, evaluation, and deployment.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -1,0 +1,1827 @@
+{
+  "audited_utc": "2026-12-04T12:29:17.518630+00:00",
+  "reviewed_code_commit": "cdcd811e831f8919f1cf48251df6d25e4af6ad69",
+  "checklist_sha256": "443e6e2c236eff77192950be888173fff666ef48443be23da2a2debec6c9096d",
+  "counts": {
+    "total": 158,
+    "complete": 156,
+    "remaining": 2
+  },
+  "items": [
+    {
+      "line": 19,
+      "phase": 1,
+      "checked": true,
+      "description": "Create the project folders for `data`, `tokenizer`, `model`, `training`, `inference`, `evaluation`, `api`, and `frontend`.",
+      "phase_evidence": [
+        "README.md",
+        "requirements.txt",
+        "configs/medium.yaml",
+        "DATA_SOURCES.md"
+      ]
+    },
+    {
+      "line": 20,
+      "phase": 1,
+      "checked": true,
+      "description": "Set up Python 3.11 and install the core dependencies: PyTorch, NumPy, Hugging Face Datasets, FastAPI, and Pytest.",
+      "phase_evidence": [
+        "README.md",
+        "requirements.txt",
+        "configs/medium.yaml",
+        "DATA_SOURCES.md"
+      ]
+    },
+    {
+      "line": 21,
+      "phase": 1,
+      "checked": true,
+      "description": "Add configuration files for the debug, small, medium, and large models.",
+      "phase_evidence": [
+        "README.md",
+        "requirements.txt",
+        "configs/medium.yaml",
+        "DATA_SOURCES.md"
+      ]
+    },
+    {
+      "line": 22,
+      "phase": 1,
+      "checked": true,
+      "description": "Add a README with setup instructions and an overview of the project.",
+      "phase_evidence": [
+        "README.md",
+        "requirements.txt",
+        "configs/medium.yaml",
+        "DATA_SOURCES.md"
+      ]
+    },
+    {
+      "line": 23,
+      "phase": 1,
+      "checked": true,
+      "description": "Record the data sources and their licenses.",
+      "phase_evidence": [
+        "README.md",
+        "requirements.txt",
+        "configs/medium.yaml",
+        "DATA_SOURCES.md"
+      ]
+    },
+    {
+      "line": 27,
+      "phase": 2,
+      "checked": true,
+      "description": "Download TinyStories as the initial dataset.",
+      "phase_evidence": [
+        "data/load_documents.py",
+        "data/split_dataset.py",
+        "docs/development_guide.md"
+      ]
+    },
+    {
+      "line": 28,
+      "phase": 2,
+      "checked": true,
+      "description": "Support loading text, JSON, and JSONL files.",
+      "phase_evidence": [
+        "data/load_documents.py",
+        "data/split_dataset.py",
+        "docs/development_guide.md"
+      ]
+    },
+    {
+      "line": 29,
+      "phase": 2,
+      "checked": true,
+      "description": "Normalize Unicode text and clean unnecessary whitespace.",
+      "phase_evidence": [
+        "data/load_documents.py",
+        "data/split_dataset.py",
+        "docs/development_guide.md"
+      ]
+    },
+    {
+      "line": 30,
+      "phase": 2,
+      "checked": true,
+      "description": "Remove empty documents and duplicates.",
+      "phase_evidence": [
+        "data/load_documents.py",
+        "data/split_dataset.py",
+        "docs/development_guide.md"
+      ]
+    },
+    {
+      "line": 31,
+      "phase": 2,
+      "checked": true,
+      "description": "Split the data into training, validation, and test sets.",
+      "phase_evidence": [
+        "data/load_documents.py",
+        "data/split_dataset.py",
+        "docs/development_guide.md"
+      ]
+    },
+    {
+      "line": 32,
+      "phase": 2,
+      "checked": true,
+      "description": "Make the split reproducible with a fixed random seed.",
+      "phase_evidence": [
+        "data/load_documents.py",
+        "data/split_dataset.py",
+        "docs/development_guide.md"
+      ]
+    },
+    {
+      "line": 33,
+      "phase": 2,
+      "checked": true,
+      "description": "Save the processed data and dataset statistics.",
+      "phase_evidence": [
+        "data/load_documents.py",
+        "data/split_dataset.py",
+        "docs/development_guide.md"
+      ]
+    },
+    {
+      "line": 37,
+      "phase": 3,
+      "checked": true,
+      "description": "Implement a basic Byte Pair Encoding tokenizer.",
+      "phase_evidence": [
+        "tokenizer/bpe.py",
+        "tokenizer/tokenizer.json",
+        "evaluation/results/tokenizer_efficiency.json"
+      ]
+    },
+    {
+      "line": 38,
+      "phase": 3,
+      "checked": true,
+      "description": "Train it on the prepared text.",
+      "phase_evidence": [
+        "tokenizer/bpe.py",
+        "tokenizer/tokenizer.json",
+        "evaluation/results/tokenizer_efficiency.json"
+      ]
+    },
+    {
+      "line": 39,
+      "phase": 3,
+      "checked": true,
+      "description": "Add special tokens such as `<bos>`, `<eos>`, `<pad>`, `<user>`, and `<assistant>`.",
+      "phase_evidence": [
+        "tokenizer/bpe.py",
+        "tokenizer/tokenizer.json",
+        "evaluation/results/tokenizer_efficiency.json"
+      ]
+    },
+    {
+      "line": 40,
+      "phase": 3,
+      "checked": true,
+      "description": "Implement text encoding and decoding.",
+      "phase_evidence": [
+        "tokenizer/bpe.py",
+        "tokenizer/tokenizer.json",
+        "evaluation/results/tokenizer_efficiency.json"
+      ]
+    },
+    {
+      "line": 41,
+      "phase": 3,
+      "checked": true,
+      "description": "Save and reload the tokenizer configuration and vocabulary.",
+      "phase_evidence": [
+        "tokenizer/bpe.py",
+        "tokenizer/tokenizer.json",
+        "evaluation/results/tokenizer_efficiency.json"
+      ]
+    },
+    {
+      "line": 42,
+      "phase": 3,
+      "checked": true,
+      "description": "Measure how efficiently the tokenizer represents the dataset.",
+      "phase_evidence": [
+        "tokenizer/bpe.py",
+        "tokenizer/tokenizer.json",
+        "evaluation/results/tokenizer_efficiency.json"
+      ]
+    },
+    {
+      "line": 48,
+      "phase": 4,
+      "checked": true,
+      "description": "Create the model configuration and parameter-count calculation.",
+      "phase_evidence": [
+        "model/transformer.py",
+        "model/attention.py",
+        "model/config.py"
+      ]
+    },
+    {
+      "line": 49,
+      "phase": 4,
+      "checked": true,
+      "description": "Implement token embeddings.",
+      "phase_evidence": [
+        "model/transformer.py",
+        "model/attention.py",
+        "model/config.py"
+      ]
+    },
+    {
+      "line": 50,
+      "phase": 4,
+      "checked": true,
+      "description": "Implement learned positional embeddings.",
+      "phase_evidence": [
+        "model/transformer.py",
+        "model/attention.py",
+        "model/config.py"
+      ]
+    },
+    {
+      "line": 51,
+      "phase": 4,
+      "checked": true,
+      "description": "Implement causal self-attention.",
+      "phase_evidence": [
+        "model/transformer.py",
+        "model/attention.py",
+        "model/config.py"
+      ]
+    },
+    {
+      "line": 52,
+      "phase": 4,
+      "checked": true,
+      "description": "Extend attention to multiple heads.",
+      "phase_evidence": [
+        "model/transformer.py",
+        "model/attention.py",
+        "model/config.py"
+      ]
+    },
+    {
+      "line": 53,
+      "phase": 4,
+      "checked": true,
+      "description": "Implement the feed-forward network.",
+      "phase_evidence": [
+        "model/transformer.py",
+        "model/attention.py",
+        "model/config.py"
+      ]
+    },
+    {
+      "line": 54,
+      "phase": 4,
+      "checked": true,
+      "description": "Add layer normalization and residual connections.",
+      "phase_evidence": [
+        "model/transformer.py",
+        "model/attention.py",
+        "model/config.py"
+      ]
+    },
+    {
+      "line": 55,
+      "phase": 4,
+      "checked": true,
+      "description": "Combine the components into decoder blocks and a GPT model.",
+      "phase_evidence": [
+        "model/transformer.py",
+        "model/attention.py",
+        "model/config.py"
+      ]
+    },
+    {
+      "line": 56,
+      "phase": 4,
+      "checked": true,
+      "description": "Start with the debug configuration and confirm that the model can produce next-token logits.",
+      "phase_evidence": [
+        "model/transformer.py",
+        "model/attention.py",
+        "model/config.py"
+      ]
+    },
+    {
+      "line": 60,
+      "phase": 5,
+      "checked": true,
+      "description": "Create the dataset loader that forms input and next-token target sequences.",
+      "phase_evidence": [
+        "training/pretrain.py",
+        "training/trainer.py",
+        "evaluation/results/lm_metrics.json"
+      ]
+    },
+    {
+      "line": 61,
+      "phase": 5,
+      "checked": true,
+      "description": "Implement the training loop and validation-loss calculation.",
+      "phase_evidence": [
+        "training/pretrain.py",
+        "training/trainer.py",
+        "evaluation/results/lm_metrics.json"
+      ]
+    },
+    {
+      "line": 62,
+      "phase": 5,
+      "checked": true,
+      "description": "Add the optimizer, learning-rate schedule, and gradient clipping.",
+      "phase_evidence": [
+        "training/pretrain.py",
+        "training/trainer.py",
+        "evaluation/results/lm_metrics.json"
+      ]
+    },
+    {
+      "line": 63,
+      "phase": 5,
+      "checked": true,
+      "description": "Add mixed-precision training and gradient accumulation.",
+      "phase_evidence": [
+        "training/pretrain.py",
+        "training/trainer.py",
+        "evaluation/results/lm_metrics.json"
+      ]
+    },
+    {
+      "line": 64,
+      "phase": 5,
+      "checked": true,
+      "description": "Log losses, learning rate, throughput, and GPU memory usage.",
+      "phase_evidence": [
+        "training/pretrain.py",
+        "training/trainer.py",
+        "evaluation/results/lm_metrics.json"
+      ]
+    },
+    {
+      "line": 65,
+      "phase": 5,
+      "checked": true,
+      "description": "Train the debug model first.",
+      "phase_evidence": [
+        "training/pretrain.py",
+        "training/trainer.py",
+        "evaluation/results/lm_metrics.json"
+      ]
+    },
+    {
+      "line": 66,
+      "phase": 5,
+      "checked": true,
+      "description": "Once the pipeline works, train the recommended MiniGPT-M configuration.",
+      "phase_evidence": [
+        "training/pretrain.py",
+        "training/trainer.py",
+        "evaluation/results/lm_metrics.json"
+      ]
+    },
+    {
+      "line": 67,
+      "phase": 5,
+      "checked": true,
+      "description": "Save checkpoints so training can resume after interruption.",
+      "phase_evidence": [
+        "training/pretrain.py",
+        "training/trainer.py",
+        "evaluation/results/lm_metrics.json"
+      ]
+    },
+    {
+      "line": 71,
+      "phase": 6,
+      "checked": true,
+      "description": "Prepare instruction and response examples in the planned chat format.",
+      "phase_evidence": [
+        "data/sft_dataset.py",
+        "training/sft.py",
+        "training/lora.py",
+        "evaluation/results/technical_quality/report.md"
+      ]
+    },
+    {
+      "line": 72,
+      "phase": 6,
+      "checked": true,
+      "description": "Add a technical-support Q&A dataset with supporting documentation and fixed train/validation/test splits.",
+      "phase_evidence": [
+        "data/sft_dataset.py",
+        "training/sft.py",
+        "training/lora.py",
+        "evaluation/results/technical_quality/report.md"
+      ]
+    },
+    {
+      "line": 73,
+      "phase": 6,
+      "checked": true,
+      "description": "Implement supervised fine-tuning (SFT).",
+      "phase_evidence": [
+        "data/sft_dataset.py",
+        "training/sft.py",
+        "training/lora.py",
+        "evaluation/results/technical_quality/report.md"
+      ]
+    },
+    {
+      "line": 74,
+      "phase": 6,
+      "checked": true,
+      "description": "Mask loss on prompt tokens so the model learns from assistant responses.",
+      "phase_evidence": [
+        "data/sft_dataset.py",
+        "training/sft.py",
+        "training/lora.py",
+        "evaluation/results/technical_quality/report.md"
+      ]
+    },
+    {
+      "line": 75,
+      "phase": 6,
+      "checked": true,
+      "description": "Compare fine-tuned results with the pretrained model.",
+      "phase_evidence": [
+        "data/sft_dataset.py",
+        "training/sft.py",
+        "training/lora.py",
+        "evaluation/results/technical_quality/report.md"
+      ]
+    },
+    {
+      "line": 76,
+      "phase": 6,
+      "checked": true,
+      "description": "Experiment with LoRA to reduce the number of trainable parameters.",
+      "phase_evidence": [
+        "data/sft_dataset.py",
+        "training/sft.py",
+        "training/lora.py",
+        "evaluation/results/technical_quality/report.md"
+      ]
+    },
+    {
+      "line": 80,
+      "phase": 7,
+      "checked": true,
+      "description": "Implement autoregressive generation.",
+      "phase_evidence": [
+        "inference/generation.py",
+        "model/cache.py",
+        "evaluation/results/performance_benchmark.json"
+      ]
+    },
+    {
+      "line": 81,
+      "phase": 7,
+      "checked": true,
+      "description": "Add temperature, top-k, top-p, and repetition-penalty sampling.",
+      "phase_evidence": [
+        "inference/generation.py",
+        "model/cache.py",
+        "evaluation/results/performance_benchmark.json"
+      ]
+    },
+    {
+      "line": 82,
+      "phase": 7,
+      "checked": true,
+      "description": "Support end-of-sequence stopping and maximum generation length.",
+      "phase_evidence": [
+        "inference/generation.py",
+        "model/cache.py",
+        "evaluation/results/performance_benchmark.json"
+      ]
+    },
+    {
+      "line": 83,
+      "phase": 7,
+      "checked": true,
+      "description": "Add KV caching to speed up token-by-token generation.",
+      "phase_evidence": [
+        "inference/generation.py",
+        "model/cache.py",
+        "evaluation/results/performance_benchmark.json"
+      ]
+    },
+    {
+      "line": 84,
+      "phase": 7,
+      "checked": true,
+      "description": "Measure generation latency, tokens per second, and memory use.",
+      "phase_evidence": [
+        "inference/generation.py",
+        "model/cache.py",
+        "evaluation/results/performance_benchmark.json"
+      ]
+    },
+    {
+      "line": 88,
+      "phase": 8,
+      "checked": true,
+      "description": "Calculate validation and test loss and perplexity.",
+      "phase_evidence": [
+        "evaluation/results/lm_metrics.json",
+        "evaluation/results/generation_quality.json",
+        "evaluation/results/phase17/report.md"
+      ]
+    },
+    {
+      "line": 89,
+      "phase": 8,
+      "checked": true,
+      "description": "Evaluate generated text for coherence, repetition, prompt relevance, and EOS behavior.",
+      "phase_evidence": [
+        "evaluation/results/lm_metrics.json",
+        "evaluation/results/generation_quality.json",
+        "evaluation/results/phase17/report.md"
+      ]
+    },
+    {
+      "line": 90,
+      "phase": 8,
+      "checked": true,
+      "description": "Record model and generation settings for each evaluation.",
+      "phase_evidence": [
+        "evaluation/results/lm_metrics.json",
+        "evaluation/results/generation_quality.json",
+        "evaluation/results/phase17/report.md"
+      ]
+    },
+    {
+      "line": 91,
+      "phase": 8,
+      "checked": true,
+      "description": "Benchmark training speed, inference speed, and GPU memory usage.",
+      "phase_evidence": [
+        "evaluation/results/lm_metrics.json",
+        "evaluation/results/generation_quality.json",
+        "evaluation/results/phase17/report.md"
+      ]
+    },
+    {
+      "line": 92,
+      "phase": 8,
+      "checked": true,
+      "description": "Compare experiments such as KV cache on/off, FP32/FP16, and full fine-tuning/LoRA.",
+      "phase_evidence": [
+        "evaluation/results/lm_metrics.json",
+        "evaluation/results/generation_quality.json",
+        "evaluation/results/phase17/report.md"
+      ]
+    },
+    {
+      "line": 93,
+      "phase": 8,
+      "checked": true,
+      "description": "Save results in JSON and CSV.",
+      "phase_evidence": [
+        "evaluation/results/lm_metrics.json",
+        "evaluation/results/generation_quality.json",
+        "evaluation/results/phase17/report.md"
+      ]
+    },
+    {
+      "line": 99,
+      "phase": 9,
+      "checked": true,
+      "description": "Add configurable alternatives such as RoPE, RMSNorm, SwiGLU, and PyTorch SDPA.",
+      "phase_evidence": [
+        "evaluation/modern_architecture_report.md",
+        "evaluation/results/modern_architecture_comparison.json"
+      ]
+    },
+    {
+      "line": 100,
+      "phase": 9,
+      "checked": true,
+      "description": "Change one major component per experiment.",
+      "phase_evidence": [
+        "evaluation/modern_architecture_report.md",
+        "evaluation/results/modern_architecture_comparison.json"
+      ]
+    },
+    {
+      "line": 101,
+      "phase": 9,
+      "checked": true,
+      "description": "Keep the data split, tokenizer, and training token budget consistent when comparing.",
+      "phase_evidence": [
+        "evaluation/modern_architecture_report.md",
+        "evaluation/results/modern_architecture_comparison.json"
+      ]
+    },
+    {
+      "line": 102,
+      "phase": 9,
+      "checked": true,
+      "description": "Record each configuration and its quality and speed results.",
+      "phase_evidence": [
+        "evaluation/modern_architecture_report.md",
+        "evaluation/results/modern_architecture_comparison.json"
+      ]
+    },
+    {
+      "line": 106,
+      "phase": 10,
+      "checked": true,
+      "description": "Give every run a unique experiment ID.",
+      "phase_evidence": [
+        "training/experiment_tracking.py",
+        "evaluation/results/run_comparison.json"
+      ]
+    },
+    {
+      "line": 107,
+      "phase": 10,
+      "checked": true,
+      "description": "Save model, training, and dataset configuration with each run.",
+      "phase_evidence": [
+        "training/experiment_tracking.py",
+        "evaluation/results/run_comparison.json"
+      ]
+    },
+    {
+      "line": 108,
+      "phase": 10,
+      "checked": true,
+      "description": "Track training and validation loss, learning rate, throughput, and memory.",
+      "phase_evidence": [
+        "training/experiment_tracking.py",
+        "evaluation/results/run_comparison.json"
+      ]
+    },
+    {
+      "line": 109,
+      "phase": 10,
+      "checked": true,
+      "description": "Save checkpoints and sample generations.",
+      "phase_evidence": [
+        "training/experiment_tracking.py",
+        "evaluation/results/run_comparison.json"
+      ]
+    },
+    {
+      "line": 110,
+      "phase": 10,
+      "checked": true,
+      "description": "Make it possible to compare runs.",
+      "phase_evidence": [
+        "training/experiment_tracking.py",
+        "evaluation/results/run_comparison.json"
+      ]
+    },
+    {
+      "line": 114,
+      "phase": 11,
+      "checked": true,
+      "description": "Build a FastAPI server that loads the model at startup.",
+      "phase_evidence": [
+        "api/server.py",
+        "evaluation/production_readiness_report.md"
+      ]
+    },
+    {
+      "line": 115,
+      "phase": 11,
+      "checked": true,
+      "description": "Add endpoints for health, model information, generation, chat, and tokenization.",
+      "phase_evidence": [
+        "api/server.py",
+        "evaluation/production_readiness_report.md"
+      ]
+    },
+    {
+      "line": 116,
+      "phase": 11,
+      "checked": true,
+      "description": "Validate inputs and enforce context and generation limits.",
+      "phase_evidence": [
+        "api/server.py",
+        "evaluation/production_readiness_report.md"
+      ]
+    },
+    {
+      "line": 117,
+      "phase": 11,
+      "checked": true,
+      "description": "Support streaming generation.",
+      "phase_evidence": [
+        "api/server.py",
+        "evaluation/production_readiness_report.md"
+      ]
+    },
+    {
+      "line": 118,
+      "phase": 11,
+      "checked": true,
+      "description": "Return structured errors and generation metrics.",
+      "phase_evidence": [
+        "api/server.py",
+        "evaluation/production_readiness_report.md"
+      ]
+    },
+    {
+      "line": 119,
+      "phase": 11,
+      "checked": true,
+      "description": "Add optional TechQA lookup to ground matching technical questions and show the source record.",
+      "phase_evidence": [
+        "api/server.py",
+        "evaluation/production_readiness_report.md"
+      ]
+    },
+    {
+      "line": 125,
+      "phase": 12,
+      "checked": true,
+      "description": "Add a model playground for prompts and generation settings.",
+      "phase_evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/generation.ts",
+        "evaluation/results/qa_serving/local_verification.json"
+      ]
+    },
+    {
+      "line": 126,
+      "phase": 12,
+      "checked": true,
+      "description": "Add streaming output, stop, regenerate, and copy controls.",
+      "phase_evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/generation.ts",
+        "evaluation/results/qa_serving/local_verification.json"
+      ]
+    },
+    {
+      "line": 127,
+      "phase": 12,
+      "checked": true,
+      "description": "Add a tokenizer visualizer showing token IDs and boundaries.",
+      "phase_evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/generation.ts",
+        "evaluation/results/qa_serving/local_verification.json"
+      ]
+    },
+    {
+      "line": 128,
+      "phase": 12,
+      "checked": true,
+      "description": "Add training and benchmark dashboards.",
+      "phase_evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/generation.ts",
+        "evaluation/results/qa_serving/local_verification.json"
+      ]
+    },
+    {
+      "line": 129,
+      "phase": 12,
+      "checked": true,
+      "description": "Add a model information page with configuration, data, and limitations.",
+      "phase_evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/generation.ts",
+        "evaluation/results/qa_serving/local_verification.json"
+      ]
+    },
+    {
+      "line": 133,
+      "phase": 13,
+      "checked": true,
+      "description": "Document how to prepare data, train, fine-tune, evaluate, and run the API ([development guide](docs/development_guide.md), [QA methodology](docs/qa_recovery.md), [local startup](docs/local_qa_playground.md)).",
+      "phase_evidence": [
+        "docs/development_guide.md",
+        ".github/workflows/ci.yml",
+        "Dockerfile",
+        "evaluation/results/production/container_validation.json",
+        "evaluation/results/technical_v3/huggingface_upload.json"
+      ]
+    },
+    {
+      "line": 134,
+      "phase": 13,
+      "checked": true,
+      "description": "Include reproducible configurations and experiment results ([configurations](configs), [latest training report](evaluation/results/qa_recovery_31m/report.md)).",
+      "phase_evidence": [
+        "docs/development_guide.md",
+        ".github/workflows/ci.yml",
+        "Dockerfile",
+        "evaluation/results/production/container_validation.json",
+        "evaluation/results/technical_v3/huggingface_upload.json"
+      ]
+    },
+    {
+      "line": 135,
+      "phase": 13,
+      "checked": true,
+      "description": "Add automated tests and code-quality checks ([CI workflow](.github/workflows/ci.yml): pytest, Python compilation and frontend TypeScript/build checks).",
+      "phase_evidence": [
+        "docs/development_guide.md",
+        ".github/workflows/ci.yml",
+        "Dockerfile",
+        "evaluation/results/production/container_validation.json",
+        "evaluation/results/technical_v3/huggingface_upload.json"
+      ]
+    },
+    {
+      "line": 136,
+      "phase": 13,
+      "checked": true,
+      "description": "Optionally package the project with Docker ([Dockerfile](Dockerfile), [successful container verification](evaluation/results/production/container_validation.json)).",
+      "phase_evidence": [
+        "docs/development_guide.md",
+        ".github/workflows/ci.yml",
+        "Dockerfile",
+        "evaluation/results/production/container_validation.json",
+        "evaluation/results/technical_v3/huggingface_upload.json"
+      ]
+    },
+    {
+      "line": 137,
+      "phase": 13,
+      "checked": true,
+      "description": "Publish the code and any shareable model artifacts ([GitHub](https://github.com/dhanushkumar-amk/MINIGPT), [v3 Hugging Face publication receipt](evaluation/results/technical_v3/huggingface_upload.json)).",
+      "phase_evidence": [
+        "docs/development_guide.md",
+        ".github/workflows/ci.yml",
+        "Dockerfile",
+        "evaluation/results/production/container_validation.json",
+        "evaluation/results/technical_v3/huggingface_upload.json"
+      ]
+    },
+    {
+      "line": 141,
+      "phase": 14,
+      "checked": true,
+      "description": "Investigate repetitive text generation ([findings](evaluation/repetition_investigation.md)).",
+      "phase_evidence": [
+        "evaluation/results/technical_quality/report.md",
+        "evaluation/results/technical_v3/report.md",
+        "evaluation/results/qa_recovery_31m/report.md"
+      ]
+    },
+    {
+      "line": 142,
+      "phase": 14,
+      "checked": true,
+      "description": "Verify instruction formatting and prompt-loss masking ([findings](evaluation/repetition_investigation.md)).",
+      "phase_evidence": [
+        "evaluation/results/technical_quality/report.md",
+        "evaluation/results/technical_v3/report.md",
+        "evaluation/results/qa_recovery_31m/report.md"
+      ]
+    },
+    {
+      "line": 143,
+      "phase": 14,
+      "checked": true,
+      "description": "Improve technical pretraining data with leakage-aware TechQA documentation splits and TinyStories replay ([report](evaluation/technical_continuation_report.md)).",
+      "phase_evidence": [
+        "evaluation/results/technical_quality/report.md",
+        "evaluation/results/technical_v3/report.md",
+        "evaluation/results/qa_recovery_31m/report.md"
+      ]
+    },
+    {
+      "line": 144,
+      "phase": 14,
+      "checked": true,
+      "description": "Implement and run continued pretraining on technical documents ([report](evaluation/technical_continuation_report.md)).",
+      "phase_evidence": [
+        "evaluation/results/technical_quality/report.md",
+        "evaluation/results/technical_v3/report.md",
+        "evaluation/results/qa_recovery_31m/report.md"
+      ]
+    },
+    {
+      "line": 145,
+      "phase": 14,
+      "checked": true,
+      "description": "Compare full fine-tuning and LoRA ([benchmark](evaluation/results/technical_quality/report.md)).",
+      "phase_evidence": [
+        "evaluation/results/technical_quality/report.md",
+        "evaluation/results/technical_v3/report.md",
+        "evaluation/results/qa_recovery_31m/report.md"
+      ]
+    },
+    {
+      "line": 146,
+      "phase": 14,
+      "checked": true,
+      "description": "Tune temperature, top-k, top-p and repetition penalty on validation data ([benchmark](evaluation/results/technical_quality/report.md)).",
+      "phase_evidence": [
+        "evaluation/results/technical_quality/report.md",
+        "evaluation/results/technical_v3/report.md",
+        "evaluation/results/qa_recovery_31m/report.md"
+      ]
+    },
+    {
+      "line": 147,
+      "phase": 14,
+      "checked": true,
+      "description": "Evaluate technical answers on held-out test data ([benchmark](evaluation/results/technical_quality/report.md)).",
+      "phase_evidence": [
+        "evaluation/results/technical_quality/report.md",
+        "evaluation/results/technical_v3/report.md",
+        "evaluation/results/qa_recovery_31m/report.md"
+      ]
+    },
+    {
+      "line": 148,
+      "phase": 14,
+      "checked": true,
+      "description": "Evaluate retrieval accuracy proxies, coverage, answer overlap and confidence thresholds ([benchmark](evaluation/results/technical_quality/report.md)).",
+      "phase_evidence": [
+        "evaluation/results/technical_quality/report.md",
+        "evaluation/results/technical_v3/report.md",
+        "evaluation/results/qa_recovery_31m/report.md"
+      ]
+    },
+    {
+      "line": 152,
+      "phase": 14,
+      "checked": true,
+      "description": "Prepare source-grouped Python/SQL technical data and context-grounded QA.",
+      "phase_evidence": [
+        "evaluation/results/technical_quality/report.md",
+        "evaluation/results/technical_v3/report.md",
+        "evaluation/results/qa_recovery_31m/report.md"
+      ]
+    },
+    {
+      "line": 153,
+      "phase": 14,
+      "checked": true,
+      "description": "Add temperature monitoring, paced batches and cooldown/stop controls.",
+      "phase_evidence": [
+        "evaluation/results/technical_quality/report.md",
+        "evaluation/results/technical_v3/report.md",
+        "evaluation/results/qa_recovery_31m/report.md"
+      ]
+    },
+    {
+      "line": 154,
+      "phase": 14,
+      "checked": true,
+      "description": "Complete technical continuation and matched full-SFT/LoRA runs.",
+      "phase_evidence": [
+        "evaluation/results/technical_quality/report.md",
+        "evaluation/results/technical_v3/report.md",
+        "evaluation/results/qa_recovery_31m/report.md"
+      ]
+    },
+    {
+      "line": 155,
+      "phase": 14,
+      "checked": true,
+      "description": "Save held-out evaluations, temperature logs and [training results](evaluation/results/technical_v2/report.md).",
+      "phase_evidence": [
+        "evaluation/results/technical_quality/report.md",
+        "evaluation/results/technical_v3/report.md",
+        "evaluation/results/qa_recovery_31m/report.md"
+      ]
+    },
+    {
+      "line": 156,
+      "phase": 14,
+      "checked": false,
+      "description": "Achieve reliable technical answers: the current 31M + QA model scores 0/28 exact on repeated held-out public QA, with all 20 reviewed public/authored outputs incorrect or irrelevant; 12/13 known prompts are correct ([current QA report](evaluation/results/qa_recovery_31m/report.md)). The older v3 fresh test was 0/16 ([v3 report](evaluation/results/technical_v3/report.md)).",
+      "phase_evidence": [
+        "evaluation/results/technical_quality/report.md",
+        "evaluation/results/technical_v3/report.md",
+        "evaluation/results/qa_recovery_31m/report.md"
+      ]
+    },
+    {
+      "line": 160,
+      "phase": 14,
+      "checked": true,
+      "description": "Review validation failures and reduce repetitive refusal training.",
+      "phase_evidence": [
+        "evaluation/results/technical_quality/report.md",
+        "evaluation/results/technical_v3/report.md",
+        "evaluation/results/qa_recovery_31m/report.md"
+      ]
+    },
+    {
+      "line": 161,
+      "phase": 14,
+      "checked": true,
+      "description": "Expand short-answer data and reserve fresh source-held-out validation/test sets.",
+      "phase_evidence": [
+        "evaluation/results/technical_quality/report.md",
+        "evaluation/results/technical_v3/report.md",
+        "evaluation/results/qa_recovery_31m/report.md"
+      ]
+    },
+    {
+      "line": 162,
+      "phase": 14,
+      "checked": true,
+      "description": "Run a temperature-monitored controlled training experiment with early stopping.",
+      "phase_evidence": [
+        "evaluation/results/technical_quality/report.md",
+        "evaluation/results/technical_v3/report.md",
+        "evaluation/results/qa_recovery_31m/report.md"
+      ]
+    },
+    {
+      "line": 163,
+      "phase": 14,
+      "checked": true,
+      "description": "Add a finite source-backed technical catalog to the demo with explicit abstention.",
+      "phase_evidence": [
+        "evaluation/results/technical_quality/report.md",
+        "evaluation/results/technical_v3/report.md",
+        "evaluation/results/qa_recovery_31m/report.md"
+      ]
+    },
+    {
+      "line": 164,
+      "phase": 14,
+      "checked": true,
+      "description": "Publish the experimental checkpoint and [verification receipt](evaluation/results/technical_v3/huggingface_upload.json).",
+      "phase_evidence": [
+        "evaluation/results/technical_quality/report.md",
+        "evaluation/results/technical_v3/report.md",
+        "evaluation/results/qa_recovery_31m/report.md"
+      ]
+    },
+    {
+      "line": 170,
+      "phase": 15,
+      "checked": true,
+      "description": "Implement KV cache.",
+      "phase_evidence": [
+        "inference/runtime.py",
+        "inference/scheduler.py",
+        "evaluation/inference_runtime_report.md"
+      ]
+    },
+    {
+      "line": 171,
+      "phase": 15,
+      "checked": true,
+      "description": "Implement separate prefill and decode phases.",
+      "phase_evidence": [
+        "inference/runtime.py",
+        "inference/scheduler.py",
+        "evaluation/inference_runtime_report.md"
+      ]
+    },
+    {
+      "line": 172,
+      "phase": 15,
+      "checked": true,
+      "description": "Implement efficient KV cache memory management.",
+      "phase_evidence": [
+        "inference/runtime.py",
+        "inference/scheduler.py",
+        "evaluation/inference_runtime_report.md"
+      ]
+    },
+    {
+      "line": 173,
+      "phase": 15,
+      "checked": true,
+      "description": "Integrate PyTorch Scaled Dot-Product Attention (SDPA).",
+      "phase_evidence": [
+        "inference/runtime.py",
+        "inference/scheduler.py",
+        "evaluation/inference_runtime_report.md"
+      ]
+    },
+    {
+      "line": 174,
+      "phase": 15,
+      "checked": true,
+      "description": "Implement FP16 and BF16 inference.",
+      "phase_evidence": [
+        "inference/runtime.py",
+        "inference/scheduler.py",
+        "evaluation/inference_runtime_report.md"
+      ]
+    },
+    {
+      "line": 175,
+      "phase": 15,
+      "checked": true,
+      "description": "Implement INT8 weight quantization.",
+      "phase_evidence": [
+        "inference/runtime.py",
+        "inference/scheduler.py",
+        "evaluation/inference_runtime_report.md"
+      ]
+    },
+    {
+      "line": 176,
+      "phase": 15,
+      "checked": true,
+      "description": "Implement INT4 quantization (optional).",
+      "phase_evidence": [
+        "inference/runtime.py",
+        "inference/scheduler.py",
+        "evaluation/inference_runtime_report.md"
+      ]
+    },
+    {
+      "line": 177,
+      "phase": 15,
+      "checked": true,
+      "description": "Implement request queuing.",
+      "phase_evidence": [
+        "inference/runtime.py",
+        "inference/scheduler.py",
+        "evaluation/inference_runtime_report.md"
+      ]
+    },
+    {
+      "line": 178,
+      "phase": 15,
+      "checked": true,
+      "description": "Implement continuous batching.",
+      "phase_evidence": [
+        "inference/runtime.py",
+        "inference/scheduler.py",
+        "evaluation/inference_runtime_report.md"
+      ]
+    },
+    {
+      "line": 179,
+      "phase": 15,
+      "checked": true,
+      "description": "Implement concurrent request handling.",
+      "phase_evidence": [
+        "inference/runtime.py",
+        "inference/scheduler.py",
+        "evaluation/inference_runtime_report.md"
+      ]
+    },
+    {
+      "line": 180,
+      "phase": 15,
+      "checked": true,
+      "description": "Implement streaming request cancellation.",
+      "phase_evidence": [
+        "inference/runtime.py",
+        "inference/scheduler.py",
+        "evaluation/inference_runtime_report.md"
+      ]
+    },
+    {
+      "line": 186,
+      "phase": 16,
+      "checked": true,
+      "description": "Implement Rotary Positional Embeddings (RoPE).",
+      "phase_evidence": [
+        "evaluation/modern_architecture_report.md",
+        "evaluation/results/modern_architecture_comparison.json"
+      ]
+    },
+    {
+      "line": 187,
+      "phase": 16,
+      "checked": true,
+      "description": "Implement RMSNorm.",
+      "phase_evidence": [
+        "evaluation/modern_architecture_report.md",
+        "evaluation/results/modern_architecture_comparison.json"
+      ]
+    },
+    {
+      "line": 188,
+      "phase": 16,
+      "checked": true,
+      "description": "Implement SwiGLU feed-forward network.",
+      "phase_evidence": [
+        "evaluation/modern_architecture_report.md",
+        "evaluation/results/modern_architecture_comparison.json"
+      ]
+    },
+    {
+      "line": 189,
+      "phase": 16,
+      "checked": true,
+      "description": "Implement Grouped Query Attention (GQA).",
+      "phase_evidence": [
+        "evaluation/modern_architecture_report.md",
+        "evaluation/results/modern_architecture_comparison.json"
+      ]
+    },
+    {
+      "line": 190,
+      "phase": 16,
+      "checked": true,
+      "description": "Implement configurable baseline and modern architectures.",
+      "phase_evidence": [
+        "evaluation/modern_architecture_report.md",
+        "evaluation/results/modern_architecture_comparison.json"
+      ]
+    },
+    {
+      "line": 191,
+      "phase": 16,
+      "checked": true,
+      "description": "Train and compare both architectures under matched budgets.",
+      "phase_evidence": [
+        "evaluation/modern_architecture_report.md",
+        "evaluation/results/modern_architecture_comparison.json"
+      ]
+    },
+    {
+      "line": 197,
+      "phase": 17,
+      "checked": true,
+      "description": "Measure Time to First Token (TTFT).",
+      "phase_evidence": [
+        "evaluation/results/phase17/report.md",
+        "evaluation/results/phase17/benchmark.json"
+      ]
+    },
+    {
+      "line": 198,
+      "phase": 17,
+      "checked": true,
+      "description": "Measure Time per Output Token (TPOT).",
+      "phase_evidence": [
+        "evaluation/results/phase17/report.md",
+        "evaluation/results/phase17/benchmark.json"
+      ]
+    },
+    {
+      "line": 199,
+      "phase": 17,
+      "checked": true,
+      "description": "Measure inference tokens per second.",
+      "phase_evidence": [
+        "evaluation/results/phase17/report.md",
+        "evaluation/results/phase17/benchmark.json"
+      ]
+    },
+    {
+      "line": 200,
+      "phase": 17,
+      "checked": true,
+      "description": "Measure training tokens per second.",
+      "phase_evidence": [
+        "evaluation/results/phase17/report.md",
+        "evaluation/results/phase17/benchmark.json"
+      ]
+    },
+    {
+      "line": 201,
+      "phase": 17,
+      "checked": true,
+      "description": "Measure P50, P95 and P99 latency.",
+      "phase_evidence": [
+        "evaluation/results/phase17/report.md",
+        "evaluation/results/phase17/benchmark.json"
+      ]
+    },
+    {
+      "line": 202,
+      "phase": 17,
+      "checked": true,
+      "description": "Measure peak GPU memory consumption.",
+      "phase_evidence": [
+        "evaluation/results/phase17/report.md",
+        "evaluation/results/phase17/benchmark.json"
+      ]
+    },
+    {
+      "line": 203,
+      "phase": 17,
+      "checked": true,
+      "description": "Benchmark KV cache enabled vs disabled.",
+      "phase_evidence": [
+        "evaluation/results/phase17/report.md",
+        "evaluation/results/phase17/benchmark.json"
+      ]
+    },
+    {
+      "line": 204,
+      "phase": 17,
+      "checked": true,
+      "description": "Benchmark manual attention vs SDPA.",
+      "phase_evidence": [
+        "evaluation/results/phase17/report.md",
+        "evaluation/results/phase17/benchmark.json"
+      ]
+    },
+    {
+      "line": 205,
+      "phase": 17,
+      "checked": true,
+      "description": "Benchmark FP32 vs FP16 vs INT8.",
+      "phase_evidence": [
+        "evaluation/results/phase17/report.md",
+        "evaluation/results/phase17/benchmark.json"
+      ]
+    },
+    {
+      "line": 206,
+      "phase": 17,
+      "checked": true,
+      "description": "Compare model size and quality after quantization.",
+      "phase_evidence": [
+        "evaluation/results/phase17/report.md",
+        "evaluation/results/phase17/benchmark.json"
+      ]
+    },
+    {
+      "line": 207,
+      "phase": 17,
+      "checked": true,
+      "description": "Measure concurrent request throughput.",
+      "phase_evidence": [
+        "evaluation/results/phase17/report.md",
+        "evaluation/results/phase17/benchmark.json"
+      ]
+    },
+    {
+      "line": 208,
+      "phase": 17,
+      "checked": true,
+      "description": "Measure validation loss and perplexity.",
+      "phase_evidence": [
+        "evaluation/results/phase17/report.md",
+        "evaluation/results/phase17/benchmark.json"
+      ]
+    },
+    {
+      "line": 209,
+      "phase": 17,
+      "checked": true,
+      "description": "Measure repetition rate and technical answer accuracy.",
+      "phase_evidence": [
+        "evaluation/results/phase17/report.md",
+        "evaluation/results/phase17/benchmark.json"
+      ]
+    },
+    {
+      "line": 210,
+      "phase": 17,
+      "checked": true,
+      "description": "Generate reproducible benchmark reports.",
+      "phase_evidence": [
+        "evaluation/results/phase17/report.md",
+        "evaluation/results/phase17/benchmark.json"
+      ]
+    },
+    {
+      "line": 216,
+      "phase": 18,
+      "checked": true,
+      "description": "Verify learning rate warmup and cosine scheduling.",
+      "phase_evidence": [
+        "evaluation/training_infrastructure_report.md",
+        "evaluation/results/training_infrastructure/verification.json"
+      ]
+    },
+    {
+      "line": 217,
+      "phase": 18,
+      "checked": true,
+      "description": "Verify gradient accumulation and mixed precision.",
+      "phase_evidence": [
+        "evaluation/training_infrastructure_report.md",
+        "evaluation/results/training_infrastructure/verification.json"
+      ]
+    },
+    {
+      "line": 218,
+      "phase": 18,
+      "checked": true,
+      "description": "Verify checkpoint resumption correctness.",
+      "phase_evidence": [
+        "evaluation/training_infrastructure_report.md",
+        "evaluation/results/training_infrastructure/verification.json"
+      ]
+    },
+    {
+      "line": 219,
+      "phase": 18,
+      "checked": true,
+      "description": "Implement early stopping.",
+      "phase_evidence": [
+        "evaluation/training_infrastructure_report.md",
+        "evaluation/results/training_infrastructure/verification.json"
+      ]
+    },
+    {
+      "line": 220,
+      "phase": 18,
+      "checked": true,
+      "description": "Implement configurable training experiments.",
+      "phase_evidence": [
+        "evaluation/training_infrastructure_report.md",
+        "evaluation/results/training_infrastructure/verification.json"
+      ]
+    },
+    {
+      "line": 221,
+      "phase": 18,
+      "checked": true,
+      "description": "Implement automatic benchmark logging.",
+      "phase_evidence": [
+        "evaluation/training_infrastructure_report.md",
+        "evaluation/results/training_infrastructure/verification.json"
+      ]
+    },
+    {
+      "line": 222,
+      "phase": 18,
+      "checked": true,
+      "description": "Implement training and inference GPU profiling.",
+      "phase_evidence": [
+        "evaluation/training_infrastructure_report.md",
+        "evaluation/results/training_infrastructure/verification.json"
+      ]
+    },
+    {
+      "line": 228,
+      "phase": 19,
+      "checked": true,
+      "description": "Implement OpenAI-compatible completion endpoints.",
+      "phase_evidence": [
+        "evaluation/production_readiness_report.md",
+        "evaluation/results/production/container_validation.json",
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "line": 229,
+      "phase": 19,
+      "checked": true,
+      "description": "Implement API authentication and rate limiting.",
+      "phase_evidence": [
+        "evaluation/production_readiness_report.md",
+        "evaluation/results/production/container_validation.json",
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "line": 230,
+      "phase": 19,
+      "checked": true,
+      "description": "Implement request validation and error handling.",
+      "phase_evidence": [
+        "evaluation/production_readiness_report.md",
+        "evaluation/results/production/container_validation.json",
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "line": 231,
+      "phase": 19,
+      "checked": true,
+      "description": "Implement health and readiness endpoints.",
+      "phase_evidence": [
+        "evaluation/production_readiness_report.md",
+        "evaluation/results/production/container_validation.json",
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "line": 232,
+      "phase": 19,
+      "checked": true,
+      "description": "Implement Prometheus metrics.",
+      "phase_evidence": [
+        "evaluation/production_readiness_report.md",
+        "evaluation/results/production/container_validation.json",
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "line": 233,
+      "phase": 19,
+      "checked": true,
+      "description": "Implement unit and integration tests.",
+      "phase_evidence": [
+        "evaluation/production_readiness_report.md",
+        "evaluation/results/production/container_validation.json",
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "line": 234,
+      "phase": 19,
+      "checked": true,
+      "description": "Implement inference load testing.",
+      "phase_evidence": [
+        "evaluation/production_readiness_report.md",
+        "evaluation/results/production/container_validation.json",
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "line": 235,
+      "phase": 19,
+      "checked": true,
+      "description": "Add Docker support.",
+      "phase_evidence": [
+        "evaluation/production_readiness_report.md",
+        "evaluation/results/production/container_validation.json",
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "line": 236,
+      "phase": 19,
+      "checked": true,
+      "description": "Implement GitHub Actions CI/CD.",
+      "phase_evidence": [
+        "evaluation/production_readiness_report.md",
+        "evaluation/results/production/container_validation.json",
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "line": 242,
+      "phase": 20,
+      "checked": true,
+      "description": "Create detailed system architecture diagrams.",
+      "phase_evidence": [
+        "docs/architecture.md",
+        "docs/qa_recovery_model_card.md",
+        "docs/resume_bullets.md",
+        "evaluation/results/technical_v3/huggingface_upload.json"
+      ]
+    },
+    {
+      "line": 243,
+      "phase": 20,
+      "checked": true,
+      "description": "Document training and fine-tuning methodology.",
+      "phase_evidence": [
+        "docs/architecture.md",
+        "docs/qa_recovery_model_card.md",
+        "docs/resume_bullets.md",
+        "evaluation/results/technical_v3/huggingface_upload.json"
+      ]
+    },
+    {
+      "line": 244,
+      "phase": 20,
+      "checked": true,
+      "description": "Publish a research checkpoint on Hugging Face ([technical v3](https://huggingface.co/Dhanushkumaramk/minigpt-techqa/tree/main/technical-v3); remote weight hash verified).",
+      "phase_evidence": [
+        "docs/architecture.md",
+        "docs/qa_recovery_model_card.md",
+        "docs/resume_bullets.md",
+        "evaluation/results/technical_v3/huggingface_upload.json"
+      ]
+    },
+    {
+      "line": 245,
+      "phase": 20,
+      "checked": true,
+      "description": "Create a model card with limitations.",
+      "phase_evidence": [
+        "docs/architecture.md",
+        "docs/qa_recovery_model_card.md",
+        "docs/resume_bullets.md",
+        "evaluation/results/technical_v3/huggingface_upload.json"
+      ]
+    },
+    {
+      "line": 246,
+      "phase": 20,
+      "checked": true,
+      "description": "Document benchmark methodology and results.",
+      "phase_evidence": [
+        "docs/architecture.md",
+        "docs/qa_recovery_model_card.md",
+        "docs/resume_bullets.md",
+        "evaluation/results/technical_v3/huggingface_upload.json"
+      ]
+    },
+    {
+      "line": 247,
+      "phase": 20,
+      "checked": true,
+      "description": "Add benchmark comparison charts to README.",
+      "phase_evidence": [
+        "docs/architecture.md",
+        "docs/qa_recovery_model_card.md",
+        "docs/resume_bullets.md",
+        "evaluation/results/technical_v3/huggingface_upload.json"
+      ]
+    },
+    {
+      "line": 248,
+      "phase": 20,
+      "checked": false,
+      "description": "Record a project demonstration video (deferred by user).",
+      "phase_evidence": [
+        "docs/architecture.md",
+        "docs/qa_recovery_model_card.md",
+        "docs/resume_bullets.md",
+        "evaluation/results/technical_v3/huggingface_upload.json"
+      ]
+    },
+    {
+      "line": 249,
+      "phase": 20,
+      "checked": true,
+      "description": "Write resume bullets using measured improvements.",
+      "phase_evidence": [
+        "docs/architecture.md",
+        "docs/qa_recovery_model_card.md",
+        "docs/resume_bullets.md",
+        "evaluation/results/technical_v3/huggingface_upload.json"
+      ]
+    },
+    {
+      "line": 255,
+      "phase": 21,
+      "checked": true,
+      "description": "Provide CUDA programming fundamentals and runnable kernel examples ([guide](docs/cuda_kernel_guide.md)).",
+      "phase_evidence": [
+        "inference/triton_kernels.py",
+        "evaluation/results/cuda_kernels/report.md",
+        "evaluation/results/cuda_kernels/nvidia_profile.json"
+      ]
+    },
+    {
+      "line": 256,
+      "phase": 21,
+      "checked": true,
+      "description": "Profile GPU operations using NVIDIA Nsight tools (Nsight Systems CUDA/NVTX capture saved and trace hash verified; [evidence](evaluation/results/cuda_kernels/nvidia_profile.json)). Nsight Compute hardware counters remain unavailable under the current Windows permissions; they are not claimed as captured.",
+      "phase_evidence": [
+        "inference/triton_kernels.py",
+        "evaluation/results/cuda_kernels/report.md",
+        "evaluation/results/cuda_kernels/nvidia_profile.json"
+      ]
+    },
+    {
+      "line": 257,
+      "phase": 21,
+      "checked": true,
+      "description": "Implement custom Triton kernels.",
+      "phase_evidence": [
+        "inference/triton_kernels.py",
+        "evaluation/results/cuda_kernels/report.md",
+        "evaluation/results/cuda_kernels/nvidia_profile.json"
+      ]
+    },
+    {
+      "line": 258,
+      "phase": 21,
+      "checked": true,
+      "description": "Implement optimized RMSNorm kernel.",
+      "phase_evidence": [
+        "inference/triton_kernels.py",
+        "evaluation/results/cuda_kernels/report.md",
+        "evaluation/results/cuda_kernels/nvidia_profile.json"
+      ]
+    },
+    {
+      "line": 259,
+      "phase": 21,
+      "checked": true,
+      "description": "Implement optimized SwiGLU kernel.",
+      "phase_evidence": [
+        "inference/triton_kernels.py",
+        "evaluation/results/cuda_kernels/report.md",
+        "evaluation/results/cuda_kernels/nvidia_profile.json"
+      ]
+    },
+    {
+      "line": 260,
+      "phase": 21,
+      "checked": true,
+      "description": "Implement kernel fusion.",
+      "phase_evidence": [
+        "inference/triton_kernels.py",
+        "evaluation/results/cuda_kernels/report.md",
+        "evaluation/results/cuda_kernels/nvidia_profile.json"
+      ]
+    },
+    {
+      "line": 261,
+      "phase": 21,
+      "checked": true,
+      "description": "Experiment with CUDA Graphs.",
+      "phase_evidence": [
+        "inference/triton_kernels.py",
+        "evaluation/results/cuda_kernels/report.md",
+        "evaluation/results/cuda_kernels/nvidia_profile.json"
+      ]
+    },
+    {
+      "line": 262,
+      "phase": 21,
+      "checked": true,
+      "description": "Benchmark custom kernels against PyTorch operations.",
+      "phase_evidence": [
+        "inference/triton_kernels.py",
+        "evaluation/results/cuda_kernels/report.md",
+        "evaluation/results/cuda_kernels/nvidia_profile.json"
+      ]
+    }
+  ],
+  "fresh_verification": {
+    "python": {
+      "tests": 68,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "python_command": "python -m pytest evaluation -q --junitxml=experiments/checklist_audit_tests.xml",
+    "frontend_tests_passed": 5,
+    "frontend_build_passed": true,
+    "health": {
+      "status": "ready",
+      "model_loaded": true
+    },
+    "model": {
+      "name": "minigpt-medium",
+      "parameters": 13891584,
+      "config": {
+        "name": "minigpt-medium",
+        "vocab_size": 8192,
+        "context_length": 256,
+        "hidden_size": 384,
+        "num_layers": 6,
+        "num_heads": 6,
+        "intermediate_size": 1536,
+        "dropout": 0.1,
+        "bias": true,
+        "tie_embeddings": true,
+        "activation": "gelu",
+        "normalization": "layernorm",
+        "positional_encoding": "learned",
+        "feedforward_type": "mlp",
+        "attention_backend": "manual",
+        "num_kv_heads": null
+      },
+      "context_length": 256,
+      "max_context_tokens": 256,
+      "max_generation_tokens": 512,
+      "device": "cpu",
+      "checkpoint": "experiments\\qa_recovery_31m\\replay_every_4\\best.pt",
+      "checkpoint_metadata": {
+        "stage": "qa_recovery",
+        "qa_finetuned": true,
+        "wikipedia_pretraining_targets": 31000000,
+        "cumulative_wikipedia_training_targets": 31000000,
+        "replay_every": 4,
+        "selection_score": 2.5549113075388057
+      },
+      "techqa_retrieval_available": true,
+      "technical_retrieval_available": true
+    },
+    "checkpoint_sha256": "8c8f532528c5940498fe54b5165d09014fae07cb9df0df7b68f0655a7d59c3da",
+    "nsight_trace_hash_verified": true
+  },
+  "repeated_prompt_diagnostics": {
+    "decoding": "Chat template; greedy;64-token output limit;no catalog",
+    "examples": [
+      {
+        "question": "WHAT IS AI",
+        "text": "ASA ASA AS AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "metrics": {
+          "prompt_tokens": 17,
+          "generated_tokens": 64,
+          "elapsed_seconds": 0.3349525999510661,
+          "tokens_per_second": 191.07181138271474,
+          "finish_reason": "length"
+        }
+      },
+      {
+        "question": "What is artificial intelligence?",
+        "text": "Artificial intelligence is the field of building systems that perform tasks associated with human intelligence.",
+        "metrics": {
+          "prompt_tokens": 19,
+          "generated_tokens": 44,
+          "elapsed_seconds": 0.2189119000104256,
+          "tokens_per_second": 200.99409852961176,
+          "finish_reason": "eos"
+        }
+      }
+    ],
+    "scope": "Reproduction of an already observed failure and a known trained wording; not a fresh held-out accuracy test."
+  },
+  "limitations": [
+    "Checked items are implementation or completed experiment claims, not proof all options are enabled in this checkpoint.",
+    "Phase-level evidence review plus fresh tests; historical training and benchmark runs were not repeated.",
+    "Current31M QA weights remain local; prior v3 publication receipt is historical and was not remotely rehashed in this audit.",
+    "Nsight Systems trace verified locally; Nsight Compute hardware counters remain permission-blocked.",
+    "Docker runtime receipt uses an older checkpoint; current QA model is served by the native local CPU backend.",
+    "Known-prompt recovery and lower perplexity do not satisfy the reliable-answer goal."
+  ]
+}
